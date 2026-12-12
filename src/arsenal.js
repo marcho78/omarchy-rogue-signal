@@ -142,7 +142,7 @@ function buildCaches() {
     rig.add(model);
     heldModels.push(model);
   }
-  districts.forEach((d, i) =>
+  zones.forEach((d, i) =>
     d.drops.forEach(([x, z, id]) => {
       const item = arsenal[id],
         pad = group(scene, x, 0, roofZ(i) + z);
@@ -174,7 +174,7 @@ function buildCaches() {
   renderer.domElement.addEventListener(
     "wheel",
     (e) => {
-      if (state !== "playing" || !e.deltaY) return;
+      if (state !== "playing" || computerOpen || !e.deltaY) return;
       e.preventDefault();
       for (let j = 1; j < arsenal.length; j++) {
         const pick = (slot + j * Math.sign(e.deltaY) + arsenal.length) % arsenal.length;

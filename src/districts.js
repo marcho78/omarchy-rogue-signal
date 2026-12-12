@@ -260,15 +260,13 @@ const districts = [
     ],
   },
 ];
-const sectors = districts.map((d) => d.name),
-  spawns = districts.map((d) => d.patrol);
 const lastRoof = districts.length - 1,
   roofWidth = 44,
   roofDepth = 40,
   halfWidth = roofWidth / 2,
   halfDepth = roofDepth / 2,
-  roofZ = (i) => -i * roofDepth,
+  roofZ = (i) => (i < districts.length ? -i * roofDepth : -1200 - (i - districts.length) * 140),
   gateAt = (i) => roofZ(i) - halfDepth + 1,
   mapCentre = roofZ(lastRoof) * 0.5,
   mapLength = roofDepth * districts.length,
-  maxAgents = Math.max(...spawns.map((a) => a.length));
+  maxAgents = Math.max(...districts.map((d) => d.patrol.length));

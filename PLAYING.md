@@ -12,6 +12,31 @@ Open **Maps** with **L**. Choose **Full campaign** to play all eight rooftops in
 
 A single mission starts with full armor and the VOLT-24. Collect local gear, clear the rooftop and reach the green exit. To leave a run and change maps, pause and choose **Main menu**.
 
+## Chapter II · Null Protocol
+
+Press **B** from the title to open the chapter briefing. Select **Null Protocol** to carry gear through all four worlds, or choose a world for a single mission. Press **B** inside Maps to switch chapters. You can also continue from the original campaign’s victory screen. Add `#chapter=2` to the game URL for a direct link to the briefing.
+
+![Four game views of the desert eclipse, mushroom forest, underwater vault and fractured horizon](previews/Null-Protocol.jpg)
+
+| World | Boss | Objective and hazard | Music |
+| --- | --- | --- | --- |
+| Sunfall | The Exile | Activate both sun dials with **X**. Jump or dash past the expanding solar wave. | Second Sun · 132 BPM |
+| Spore Choir | Mother Bloom | Walk through three spores. Move out of the red circle before the surge. | Firefly Waltz · 122 BPM |
+| Pelagic Vault | Undertow | Leave the red lanes. Clear the vault, then open the laptop. | Crush Depth · 168 BPM |
+| Event Horizon | Null Sovereign | Align both mirrors with **X**. Watch for all three hazards and solve the final desktop. | Redshift · 180 BPM |
+
+The marked dial, spore or mirror restores up to 12 armor and earns 175 points. The boss shield falls when all marked objects are active. Hazards come more often below half health. Defeat the remaining rogues to unlock the portal or start the laptop countdown.
+
+**Stasis** temporarily freezes nearby rogues and interrupts the red Siphons that repair a wounded boss. Each defeated Siphon drops a purple prism. Walk over it to summon a companion that pulses at nearby enemies for 12 seconds. A second prism adds another 12 seconds.
+
+### The Omarchy laptop
+
+![An in-world laptop and its interactive Hyprland desktop](previews/Logic-Bomb.jpg)
+
+After the last rogue falls in either vault mission, follow the laptop marker and press **X**. On the simulated Hyprland desktop, match the window icons to the numbered target pattern in the terminal. Select a pair of windows to swap them. Click, press their numbers, or move with the arrow keys and press **Enter**. A check mark confirms a correct position. Completing the pattern automatically defuses the logic bomb and opens the portal.
+
+Pelagic Vault gives you 60 seconds for four windows. Event Horizon gives you 48 seconds for six. Easy adds 50% and Nightmare cuts 20%. **Esc** closes the laptop and keeps your arrangement while time continues. **P** pauses the run. On timeout you can retry the current world from its checkpoint in a chapter run. A successful puzzle earns 500 points plus five per second left, rounded up.
+
 ## Settings
 
 Open **Settings** with **O** from the main menu, Maps or pause. You can also click the difficulty next to **Deploy** in Maps. Use **← / →** to change tabs, **Tab** to focus a control and **Enter** to activate a button. Adjust a focused slider with the arrow keys. **Done** and **Esc** return to the previous screen.
@@ -43,10 +68,13 @@ Normal preserves the original balance. Difficulty changes the wait before each w
 | Space | Jump |
 | E | Scan through cover |
 | R | Recharge current weapon |
+| G in Chapter II | Stasis grenade, 9-second cooldown |
+| Q in Chapter II | Phase dash in your movement direction or forward, 3.2-second cooldown |
+| X in Chapter II | Activate an objective or open the laptop |
 | M / N | Toggle all sound / music only |
 | Esc or P | Pause or resume |
 | / | Open controls from a menu or while paused |
-| T after defeat on campaign roofs 2–8 | Retry the current roof from its entrance |
+| T after a checkpoint defeat | Retry the current rooftop or world in a campaign |
 | Enter after defeat or victory | Restart the selected campaign or single map |
 
 In Game Vibes, **Q** from pause or **Esc** at the title or results screen returns to the previous page when one exists.

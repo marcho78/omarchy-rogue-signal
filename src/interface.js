@@ -23,6 +23,7 @@ function pauseGame() {
   trigger = scope = false;
   _held.clear();
   if (state === "playing") {
+    if (computerOpen) closeDesktop(false);
     show("paused");
     _pressed.delete("Escape");
     _pressed.delete("KeyP");
@@ -30,11 +31,12 @@ function pauseGame() {
 }
 function initUI() {
   initSetup();
+  initDesktop();
   menuLabels();
   if (typeof requestIdleCallback === "function")
     requestIdleCallback(() => {
       if (!musicSource && !musicBuffer && musicEnabled && !_muted) {
-        preparedTrack = singleRoof() ? selectedMap : 0;
+        preparedTrack = level ?? 0;
         musicBuffer = composeScore(preparedTrack);
       }
       if (!shotBank && !_muted) shotSamples = Array.from({ length: 5 }, (_, i) => pulseSound(i));
@@ -65,12 +67,12 @@ function initUI() {
       freeLook = false;
       if ((state === "paused" && !wasPressed("pause")) || state === "help") document.exitPointerLock();
     }
-    if (prev && !locked) pauseGame();
+    if (prev && !locked && !computerOpen) pauseGame();
   });
   addEventListener("blur", pauseGame);
   addEventListener("keydown", (e) => {
     if (e.repeat) return;
-    if (menuKey(e)) {
+    if ((computerOpen && state === "playing" && desktopKey(e)) || menuKey(e)) {
       e.preventDefault();
       _pressed.delete(e.code);
       _stepPressed.delete(e.code);
@@ -105,7 +107,7 @@ function initUI() {
       capture();
       return;
     }
-    if (state !== "playing") return;
+    if (state !== "playing" || computerOpen) return;
     if (!locked) capture();
     readButtons(e);
   });
@@ -121,7 +123,7 @@ function initUI() {
     trigger = scope = dragging = false;
   });
   addEventListener("mousemove", (e) => {
-    if (state !== "playing" || (!locked && !freeLook && !dragging)) return;
+    if (computerOpen || state !== "playing" || (!locked && !freeLook && !dragging)) return;
     const s = 0.00204 * sensitivity * (1 - P.ads * 0.52);
     P.yaw -= e.movementX * s;
     P.pitch = clamp(P.pitch - e.movementY * s * (invertLook ? -1 : 1), -1.37, 1.37);
@@ -162,9 +164,11 @@ function hud() {
     a.style.width = 100 * f + "%";
     a.style.background = c;
   }
-  $("sector").textContent = singleRoof()
-    ? sectors[level] + "  /  " + difficulty().name
-    : mapNumber(level) + " / " + mapNumber(lastRoof) + "   " + sectors[level];
+  $("sector").textContent = chapter()
+    ? (singleRoof() ? "" : mapNumber(relativeZone(level)) + "   ") + sectors[level]
+    : singleRoof()
+      ? sectors[level] + "  /  " + difficulty().name
+      : mapNumber(level) + " / " + mapNumber(lastRoof) + "   " + sectors[level];
   $("trackName").textContent = musicEnabled && !_muted ? "♫  " + tracks[level].name : "";
   $("time").textContent = clockText(elapsed);
   const active = agents.filter((a) => a.hp > 0).length;
@@ -235,27 +239,33 @@ function hud() {
           : a.heavy
             ? "WARDEN"
             : "";
+    if (chapter() && a.charge <= 0) {
+      if (a.boss) label = shielded() ? "SHIELD" : region().boss.toUpperCase();
+      if (a.siphon) label = "SIPHON";
+      if (a.frozen > 0) label = "STASIS";
+    }
     const tag = label + '<b><i style="width:' + Math.max(0, (a.hp / a.max) * 100) + '%"></i></b>';
     if (node.cache !== tag) {
       node.innerHTML = tag;
       node.cache = tag;
     }
   });
-  $("marker").style.display = opened ? "block" : "none";
-  if (opened) {
-    let u = V(0, 1.7, gateZ),
-      d = u.distanceTo(P.pos);
+  const goal = opened
+    ? { x: 0, z: gateZ, label: extractionRoof() ? "EXIT" : chapter() ? "PORTAL" : "GATE" }
+    : chapter()
+      ? realmGoal()
+      : null;
+  $("marker").style.display = goal ? "block" : "none";
+  if (goal) {
+    let u = V(goal.x, 1.7, goal.z),
+      d = rangeTo(goal.x, goal.z);
     u.project(camera);
     let on = u.z < 1 && Math.abs(u.x) < 0.87;
-    const right = c * -P.pos.x - s * (gateZ - P.pos.z) > 0;
+    const right = c * (goal.x - P.pos.x) - s * (goal.z - P.pos.z) > 0;
     $("marker").style.left = (on ? u.x * 50 + 50 : right ? 90 : 10) + "%";
     $("marker").style.top = (on ? clamp(50 - 50 * u.y - 7, 20, 72) : 50) + "%";
     $("marker").textContent =
-      (on ? "◇ " : right ? "▶ " : "◀ ") +
-      (extractionRoof() ? "EXIT" : "GATE") +
-      "  " +
-      Math.ceil(d) +
-      " m";
+      (on ? "◇ " : right ? "▶ " : "◀ ") + goal.label + "  " + Math.ceil(d) + " m";
   }
 }
 function draw(dt) {
@@ -274,28 +284,30 @@ function draw(dt) {
   }
   if (state === "playing" || title) tick.value += dt;
   const t = tick.value;
-  const preview = title && singleRoof() && browsingMaps();
+  const preview = title && (singleRoof() || selectedMap === PROTOCOL) && browsingMaps();
   drawDischarges(title);
-  animateDistrict(t);
+  if (chapter()) animateRealm(t, dt);
+  else animateDistrict(t);
   animateCaches(t, title);
   for (const a of agents) a.o.visible = !title && a.dead < 1.66;
   for (const a of medkits) if (title) a.visible = false;
   hero.visible = haloLight.visible = title && !preview;
   rig.visible = !title;
-  world.visible = deck.visible = !title || preview;
+  world.visible = deck.visible = !chapter() && (!title || preview);
+  sky.visible = rain.visible = !chapter();
   deck.material.uniforms.simple.value = quality === "Fast";
   if (preview) {
     // Frame the selected landmark to the right of the menu as the camera drifts.
     const x = Math.sin(t * 0.17) * 2.6;
-    const height = districts[level].previewHeight ?? 5.25;
+    const height = zones[level].previewHeight ?? 5.25;
     camera.position.set(x, height + 0.25 * Math.cos(t * 0.26), roofZ(level) + 16);
     camera.rotation.set(
-      districts[level].previewPitch ?? -0.03 * height,
+      zones[level].previewPitch ?? -0.03 * height,
       Math.atan2(x, 31) + Math.atan(0.175 * camera.aspect),
       0,
       "YXZ",
     );
-    camera.fov = districts[level].previewFov ?? 57;
+    camera.fov = zones[level].previewFov ?? 57;
     sun.position.z = roofZ(level) - 27;
     sun.target.position.z = roofZ(level);
   } else if (title) {
@@ -369,6 +381,7 @@ function draw(dt) {
   grade.uniforms.flash.value = title ? 0 : clamp(flash * 15);
   grade.uniforms.scan.value = title ? 0 : clamp(scanTime - 3.5);
   if (state === "playing") hud();
+  protocolHUD();
 }
 
 // A filtered stereo bed built once after a user gesture. Its gain follows the
@@ -400,7 +413,7 @@ function weatherAudio() {
     source.connect(eq).connect(ambience).connect(effectsOutput());
     source.start();
   }
-  const volume = _muted || state !== "playing" ? 0 : level === 1 ? 0.107 : 0.185;
+  const volume = _muted || state !== "playing" || chapter() ? 0 : level === 1 ? 0.107 : 0.185;
   if (ambience.lastVolume === volume) return;
   ambience.lastVolume = volume;
   ambience.gain.setTargetAtTime(volume, _audio.currentTime, 0.089);

@@ -95,6 +95,63 @@ const tracks = [
     chops: [0, 3, 6, 10, 14],
   },
 ];
+// Independent motifs for the four territories beyond Kernel Spire.
+tracks.push(
+  {
+    name: "Second Sun",
+    bpm: 132,
+    roots: [29, 30, 33, 28],
+    minor: [true, false, false, false],
+    kicks: [0, 3, 6, 10, 13],
+    snares: [4, 12],
+    bass: [0, 3, 6, 8, 10, 13],
+    keys: [0, 3, 7, 10, 14],
+    riff: [65, 66, 69, 70, 73, 69, 66, 64, 65],
+    voice: "pluck",
+    chops: [2, 8, 12],
+    swing: 0.13,
+  },
+  {
+    name: "Firefly Waltz",
+    bpm: 122,
+    roots: [26, 34, 29, 36],
+    minor: [true, false, false, false],
+    kicks: [0, 5, 8, 11, 14],
+    snares: [4, 12],
+    bass: [0, 3, 5, 8, 10, 14],
+    keys: [2, 5, 8, 11, 14],
+    riff: [74, 81, 86, 84, 77, 79, 81, 72, 77, 74],
+    voice: "bell",
+    chops: [0, 8],
+    swing: 0.22,
+  },
+  {
+    name: "Crush Depth",
+    bpm: 168,
+    roots: [28, 23, 31, 26],
+    minor: [true, true, false, false],
+    kicks: [0, 6, 10, 13],
+    snares: [4, 7, 12],
+    bass: [0, 2, 3, 7, 8, 11, 14],
+    keys: [1, 5, 7, 11, 15],
+    riff: [76, 71, 67, 64, 62, 66, 69, 74, 78, 71],
+    voice: "air",
+    chops: [3, 6, 11, 14],
+  },
+  {
+    name: "Redshift",
+    bpm: 180,
+    roots: [25, 24, 28, 21],
+    minor: [true, true, false, false],
+    kicks: [0, 2, 4, 6, 9, 10, 13, 15],
+    snares: [4, 11, 12],
+    bass: [0, 3, 5, 7, 8, 12, 14],
+    keys: [0, 4, 6, 10, 12, 15],
+    riff: [61, 73, 68, 64, 67, 72, 63, 60, 66, 67, 69, 75],
+    voice: "grind",
+    chops: [0, 4, 8, 10, 12],
+  },
+);
 function arrangeTrack(track, index, place) {
   for (let b = 0; b < musicBars; b++) {
     const start = b * 16,
@@ -493,7 +550,7 @@ function updateMusic() {
     musicSource.loop = true;
     musicSource.connect(musicBus).connect(_audio.destination);
     musicSource.start();
-    if (!singleRoof()) prepareNextTrack(level + 1);
+    if (!extractionRoof()) prepareNextTrack(level + 1);
   }
   const volume = playing ? (0.3 * musicVolume) / 100 : 0;
   if (musicBus.target === volume) return;

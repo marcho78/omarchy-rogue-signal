@@ -75,15 +75,15 @@ check(
   `
 show('playing');level=0;updateMusic();
 const scores=[scoreBuffer.data];let crossfades=0;
-for(let i=1;i<districts.length;i++){
+for(let i=1;i<zones.length;i++){
   const previous=musicSource,bus=musicBus;
   level=i;updateMusic();
   if(bus.gain.value===0&&previous.stopAt>0&&musicBus.gain.value>0&&musicSource.loop)crossfades++;
   scores.push(musicSource.buffer.data);
 }
-crossfades===7&&new Set(scores.map(s=>s[0].length)).size===8&&scores.every(s=>s.every(t=>rms(t)>.16&&t.every(n=>Math.abs(n)<1)))
+crossfades===zones.length-1&&new Set(scores.map(s=>s[0].length)).size===zones.length&&scores.every(s=>s.every(t=>rms(t)>.16&&t.every(n=>Math.abs(n)<1)))
 `,
-  "all eight scores are distinct and each transition retires the old loop",
+  "all twelve scores are distinct and each transition retires the old loop",
 );
 check(
   `
@@ -101,7 +101,7 @@ check(
 check(
   `
   _muted=false;show("paused");setPanel("settings");$("audioTab").click();$("listen").click();
-  previewMusic&&playingTrack===7&&musicBus.gain.value===.3
+  previewMusic&&playingTrack===zones.length-1&&musicBus.gain.value===.3
 `,
   "audio preview plays the active map track while paused",
 );
@@ -150,8 +150,9 @@ if (process.argv.includes("--preview")) {
   save(
     "Rooftop-Sampler",
     run(`[0,1].map(channel=>{
-    const n=4*musicRate,out=new Float32Array(n*scores.length);
-    scores.forEach((stereo,k)=>{
+    const cityTracks=scores.slice(0,districts.length);
+    const n=4*musicRate,out=new Float32Array(n*cityTracks.length);
+    cityTracks.forEach((stereo,k)=>{
       const samples=stereo[channel];
       const start=Math.round(samples.length*.5);
       for(let i=0;i<n;i++)out[k*n+i]=samples[start+i]*.7*Math.min(1,i/368,(n-i-1)/3900);

@@ -331,7 +331,7 @@ function resized() {
 renderer.autoClear = false;
 function renderGame() {
   const title = hero.visible;
-  if (!title && quality !== "Fast") {
+  if (!title && !chapter() && quality !== "Fast") {
     reflected.copy(camera);
     reflected.position.y *= -1;
     reflected.rotation.set(-camera.rotation.x, camera.rotation.y, -camera.rotation.z, "YXZ");

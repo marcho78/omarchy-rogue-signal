@@ -106,6 +106,7 @@ addEventListener('resize', () => {
 // Keys. isHeld() is what is down now. wasPressed() is what went down since it was last asked: once per
 // frame for the screens, and once per simulation step inside update(), so a press is never lost or doubled.
 const ACTIONS = {
+  interact:['KeyX'], stasis:['KeyG'], dash:['KeyQ'],
   slot0:['Digit1','Numpad1'],slot1:['Digit2','Numpad2'],slot2:['Digit3','Numpad3'],slot3:['Digit4','Numpad4'],
   left: ['KeyA'], right: ['KeyD'], lookL:['ArrowLeft'], lookR:['ArrowRight'], lookUp:['PageUp'],lookDown:['PageDown'], sprint:['ShiftLeft','ShiftRight'], reload:['KeyR'], scan:['KeyE'], fire:['KeyF'], aim:['KeyC'], up: ['ArrowUp', 'KeyW'], down: ['ArrowDown', 'KeyS'],
   action: ['Space', 'Enter'], pause: ['Escape', 'KeyP'], leave: ['KeyQ'], mute: ['KeyM'], help: ['Slash'],

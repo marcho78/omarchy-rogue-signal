@@ -24,8 +24,8 @@ check(
   "existing best belongs to Normal campaign",
 );
 check(
-  'tap("KeyL");panel==="maps"&&$("maps").classList.contains("show")&&!$("title").classList.contains("show")&&Object.keys(thumbnails).length===8',
-  "Maps replaces the home menu with eight embedded screenshots",
+  'tap("KeyL");panel==="maps"&&$("maps").classList.contains("show")&&!$("title").classList.contains("show")&&Object.keys(thumbnails).length===zones.length',
+  "Maps replaces the home menu with embedded screenshots for every map",
 );
 check(
   'tap("ArrowUp");selectedMap===7&&level===7&&hero.visible===false&&world.visible&&!rig.visible&&best===null&&selected(mapButtons)===8',
@@ -173,7 +173,7 @@ check(
   level===1&&state==="playing"&&difficultyIndex===3&&targetCount()===56&&gates[0].visible===false`,
   "campaign retries retain difficulty and progress",
 );
-global.gameStorage[key("map")] = "8";
+global.gameStorage[key("map")] = String(run("zones.length"));
 global.gameStorage[key("difficulty")] = "1.5";
 run = loadGame();
 check(

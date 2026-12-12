@@ -6,7 +6,11 @@
 
 A single-player first-person shooter built for the Omarchy community by [DevSecAI](https://x.com/devsec_ai). Start on the rain-slick roof of Relay Nine, hunt 56 rogue androids and reach the extraction gate at Kernel Spire.
 
-Each of the eight districts has its own landmark, patrol routes, illustrated banners and electronic soundtrack. The game builds the city and its characters with Three.js, animates the androids in code and synthesizes the music and effects with Web Audio.
+**Chapter II · Null Protocol** takes you beyond the city. Cross the desert under an eclipse, find a path through the Spore Choir, descend into Pelagic Vault and face the Null Sovereign beneath a black hole. Four new bosses lead a force of 26 rogues. Red Siphons heal their boss and drop a prism that can fight for you.
+
+![Sunfall, Spore Choir, Pelagic Vault and Event Horizon in the game](previews/Null-Protocol.jpg)
+
+All 12 maps have original soundtracks. Three.js renders the worlds, animated binary silhouettes and androids from code. Web Audio synthesizes the music and effects. The [Omarchy laptop puzzle](previews/Logic-Bomb.jpg) runs entirely inside the game.
 
 ## Play
 
@@ -29,11 +33,12 @@ xdg-open index.html
 | From the main menu | What happens |
 | --- | --- |
 | **Enter** · Play campaign | Start at Relay Nine and carry gear through all eight rooftops. |
+| **B** · Null Protocol | Start the second chapter or pick one of its four worlds. |
 | **L** · Maps | Preview a district, select it with the arrow keys and press Enter to deploy. |
 | **O** · Settings | Choose Easy, Normal, Hard or Nightmare. Adjust graphics, camera motion and sound. |
 | **/** · Controls | Review bindings and keyboard alternatives. |
 
-Move with **WASD**, look with the mouse, and press **E** to scan. Clear the rooftop and walk through the green gate. **Esc** pauses the run. See the [player guide](PLAYING.md) for controls, checkpoints, scoring and troubleshooting.
+Move with **WASD**, look with the mouse, and press **E** to scan. In Null Protocol, use **G** for stasis, **Q** to dash and **X** to interact. Clear the objectives and walk through the green portal. **Esc** pauses the run. See the [player guide](PLAYING.md) for controls, checkpoints, scoring and troubleshooting.
 
 ![Relay Nine with the Installed in seconds banner, We can fix everything billboard and Omarchy gate](previews/Rooftop-Posters.png)
 

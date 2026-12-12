@@ -19,20 +19,26 @@ const thumbnails = readdirSync("src/maps")
     return [name.slice(0, -4), "data:image/jpeg;base64," + data];
   });
 const template = src("game.html")
-  .replace("<!-- interface -->", () => src("interface.html"))
-  .replace("/* @menus */", () => src("menus.css"))
+  .replace("<!-- interface -->", () =>
+    src("interface.html").replace("<!-- protocol -->", () => src("protocol.html")),
+  )
+  .replace("/* @menus */", () => src("menus.css") + "\n" + src("protocol.css"))
   .replace("// @game", () =>
     [
       "graphics",
       "districts",
+      "protocol",
       "posters",
       "city",
       "landmarks",
+      "worlds",
       "models",
       "arsenal",
       "audio",
       "agentfx",
       "movement",
+      "encounters",
+      "desktop",
       "setup",
       "settings",
       "mission",

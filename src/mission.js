@@ -7,7 +7,7 @@ const aimRay = new T.Ray(),
   ball = new T.Sphere(),
   hitbox = new T.Box3(),
   tmp = V();
-const total = spawns.flat().length,
+const total = districts.reduce((n, d) => n + d.patrol.length, 0),
   eye = 1.61;
 let P,
   level,
@@ -41,6 +41,7 @@ let trigger = false,
 function build() {
   scene.add(threatLight);
   city();
+  buildFrontier();
   viewModel();
   buildCaches();
   initUI();
@@ -54,6 +55,8 @@ function build() {
     pool.push(pair);
     pair.forEach(registerEcho);
   }
+  // Allow links to the chapter briefing without deploying or changing saved maps.
+  if (launchParam("chapter") === "2") $("newChapter").click();
 }
 function reset() {
   if (FIXED_SEED) _seed = Number(launchParam("seed")) >>> 0;
@@ -98,15 +101,19 @@ function reset() {
   trigger = scope = false;
   turn = 0;
   pulseRadius.value = -100;
-  for (let m of medkits)
-    m.visible = !singleRoof() || Math.abs(m.position.z - roofZ(selectedMap)) < halfDepth;
+  for (let m of medkits) {
+    const inCity = m.position.z > roofZ(lastRoof) - halfDepth;
+    m.visible = singleRoof()
+      ? Math.abs(m.position.z - roofZ(selectedMap)) < halfDepth
+      : inCity === (selectedMap === CAMPAIGN);
+  }
   gates.forEach((d) => {
     d.visible = true;
     d.position.y = 0;
   });
   exitRing.visible = false;
   resetGear();
-  enter(singleRoof() ? selectedMap : 0);
+  enter(singleRoof() ? selectedMap : selectedMap === PROTOCOL ? districts.length : 0);
   announce("", 0);
 }
 let checkpoint;
@@ -143,24 +150,37 @@ function enter(index) {
   };
   level = index;
   opened = false;
-  gateZ = gateAt(level);
+  gateZ = chapter() ? portalZ(level) : gateAt(level);
+  enterRealm();
   exitRing.position.z = gateZ + 0.3;
   agents.length = 0;
   for (let pair of pool) for (let a of pair) a.visible = false;
   spawns[level].forEach(([x, z, heavy = 0], i) => {
     z += roofZ(level);
-    const o = pool[i][heavy];
+    const o = chapter() ? realmAgent(i) : pool[i][heavy];
     o.visible = true;
     o.position.set(x, 0, z);
     o.rotation.set(0, 0, 0);
-    const hp = heavy ? 205 : 100;
-    o.scale.setScalar(heavy ? 1.105 : 1);
+    const hp = chapter()
+      ? heavy
+        ? [570, 710, 840, 1050][relativeZone(level)]
+        : i % 3 === 0
+          ? 155
+          : 92
+      : heavy
+        ? 205
+        : 100;
+    o.scale.setScalar(chapter() ? (heavy ? 1.92 : i % 3 === 0 ? 1.22 : 1) : heavy ? 1.105 : 1);
     agents.push({
       o,
       p: o.position,
       hp,
       max: hp,
       heavy,
+      boss: chapter() && !!heavy,
+      siphon: chapter() && i > 0 && i % 3 === 0,
+      linkTimer: 0.65,
+      frozen: 0,
       home: V(x, 0, z),
       head: o.getObjectByName("head"),
       spine: o.getObjectByName("spine"),
@@ -179,10 +199,13 @@ function enter(index) {
     bindDischarge(agents.at(-1));
     prepareGait(agents.at(-1));
   });
-  if (level && !singleRoof()) {
+  if (level && level !== districts.length && !singleRoof()) {
     gates[level - 1].visible = false;
     P.hp = Math.min(100, P.hp + 25);
-    announce("0" + (level + 1) + "   /   " + sectors[level].toUpperCase(), 2.2);
+    announce(
+      mapNumber(chapter() ? relativeZone(level) : level) + "   /   " + sectors[level].toUpperCase(),
+      2.2,
+    );
     sound(185, 0.38, "triangle", 740);
   }
 }
@@ -208,7 +231,9 @@ function move(pos, dx, dz, r, isAI = false) {
   const lastX = pos.x,
     lastZ = pos.z;
   const front = gateZ + (isAI ? 2 : opened ? -1.43 : 1.21),
-    back = isAI ? gateZ + roofDepth - 6 : roofZ(singleRoof() ? selectedMap : 0) + halfDepth - 0.56;
+    back = isAI
+      ? gateZ + roofDepth - 6
+      : roofZ(chapter() ? level : singleRoof() ? selectedMap : 0) + halfDepth - 0.56;
   pos.x = clamp(pos.x + dx, -halfWidth + 0.52, halfWidth - 0.52);
   for (const a of walls)
     if (inside(pos.z, a.z, a.d) && inside(pos.x, a.x, a.w))
@@ -250,6 +275,7 @@ function reload() {
 }
 function terminate(a, head) {
   down++;
+  if (a.siphon) dropPrism(a);
   combo = elapsed - lastKill < 4.25 ? combo + 1 : 1;
   streak = Math.max(streak, combo);
   lastKill = elapsed;
@@ -262,6 +288,10 @@ function terminate(a, head) {
   sound(149, 0.42, "sine", 22, 0.35);
   sound(head ? 1290 : 890, 0.22, "sine", head ? 2050 : 1250, 0.092);
   if (agents.every((b) => b.hp <= 0)) {
+    if (chapter()) {
+      clearRealm();
+      return;
+    }
     opened = true;
     exitRing.visible = extractionRoof();
     announce(extractionRoof() ? "ROOF SECURE   /   EXTRACT" : "ROOF SECURE   /   GATE OPEN", 2.3);
@@ -300,9 +330,14 @@ function contacts(origin, dir) {
   return { range, list };
 }
 function impact(a, point, head, amount) {
+  if (a.boss && shielded()) {
+    sparks(point, 4, ice, 0.8);
+    if (timer < 0.3) announce("SHIELDED   /   " + nodeTip(), 1.35);
+    return;
+  }
   headHit = head;
   hitTime = 0.16;
-  a.hp -= amount;
+  a.hp -= amount * (a.frozen > 0 ? 1.4 : 1);
   a.flinch = 1;
   a.wake = true;
   if (a.hp <= 0) terminate(a, head);
@@ -410,7 +445,8 @@ function incoming(a) {
     dir = eyes().sub(from);
   const len = dir.length();
   dir.normalize();
-  const speed = ((a.heavy ? 16 : 12.5) + level * 0.25) * difficulty().speed;
+  const speed =
+    ((a.heavy ? 16 : 12.5) + (chapter() ? relativeZone(level) + 3 : level) * 0.25) * difficulty().speed;
   const o = group(scene, ...from.toArray());
   o.lookAt(from.clone().add(dir));
   boltVisual(o, a.heavy);
@@ -437,11 +473,17 @@ function updateAgent(a, dt) {
     if (a.dead > 1.66) a.o.visible = false;
     return;
   }
+  if (a.frozen > 0) {
+    a.frozen -= dt;
+    a.charge = 0;
+    a.cool = Math.max(0.55, a.cool);
+    return;
+  }
   const to = P.pos.clone().sub(a.p);
   to.y = 0;
   let dist = to.length();
   to.normalize();
-  const origin = a.p.clone().add(V(0, 1.52, 0)),
+  const origin = a.p.clone().add(V(0, 1.52 * a.o.scale.y, 0)),
     ray = eyes().sub(origin),
     len = ray.length();
   ray.normalize();
@@ -456,7 +498,7 @@ function updateAgent(a, dt) {
     if (a.moveTime <= 0) {
       a.moveTime = 1.45 + random() * 1.22;
       a.dir = random() < 0.68 ? -a.dir : a.dir;
-      const range = a.heavy ? 7 : 9;
+      const range = a.siphon ? 13 : a.heavy ? 7 : 9;
       const close = clamp(dist - range, -2.35, 3.6);
       const side = a.dir * (1.1 + random() * 1.65);
       a.destination.copy(a.p).addScaledVector(to, close);
@@ -473,7 +515,9 @@ function updateAgent(a, dt) {
       a.charge -= dt;
       if (a.charge <= 0) {
         release = true;
-        a.cool = (1.61 + random() * 1.5 - level * 0.05) * difficulty().delay;
+        a.cool =
+          (1.61 + random() * 1.5 - (chapter() ? relativeZone(level) : level) * 0.05) *
+          difficulty().delay;
       }
     }
   } else {
@@ -524,6 +568,8 @@ function updateAgent(a, dt) {
   if (release) incoming(a);
 }
 function finish(won) {
+  $("retryLabel").textContent = chapter() ? "Retry world" : "Retry roof";
+  $("nextChapter").hidden = !(won && selectedMap === CAMPAIGN);
   $("retry").hidden = won || level === 0 || singleRoof();
   $("again").classList.toggle("primary", $("retry").hidden);
   if (won) {
@@ -532,7 +578,19 @@ function finish(won) {
     sound(418, 0.95, "triangle", 1240, 0.23);
   } else sound(174, 1.15, "sawtooth", 24, 0.15);
   endRound(won, {
-    title: won ? (singleRoof() ? "ROOF SECURED" : "SIGNAL RESTORED") : "SIGNAL LOST",
+    title: chapter()
+      ? won
+        ? singleRoof()
+          ? "WORLD SECURED"
+          : "NULL PROTOCOL CLEARED"
+        : logicExpired
+          ? "LOGIC BOMB EXPIRED"
+          : "SIGNAL LOST"
+      : won
+        ? singleRoof()
+          ? "ROOF SECURED"
+          : "SIGNAL RESTORED"
+        : "SIGNAL LOST",
     detail:
       down +
       " / " +
@@ -548,6 +606,10 @@ function finish(won) {
 }
 function update(dt) {
   elapsed += dt;
+  if (computerOpen) {
+    tickDesktop(dt);
+    return;
+  }
   timer -= dt;
   killTime -= dt;
   hitTime -= dt;
@@ -621,6 +683,7 @@ function update(dt) {
     noise(0.121, 0.13, 820);
     sound(78, 0.12, "sine", 38, 0.118);
   }
+  if (chapter() && stepRealm(dt, moveVec)) return;
   if (trigger || wasClicked() || isHeld("fire")) fire();
   if (!P.ammo && P.fire < -0.067) reload();
   for (const a of agents) updateAgent(a, dt);

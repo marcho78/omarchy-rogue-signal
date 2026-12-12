@@ -17,20 +17,26 @@ function savedChoice(key, min, max, fallback) {
   return Number.isInteger(n) && n >= min && n <= max ? n : fallback;
 }
 // Remember the Maps cursor separately from the mission that Play or Restart will launch.
-let lastMap = savedChoice("map", CAMPAIGN, lastRoof, CAMPAIGN);
+let lastMap = savedChoice("map", PROTOCOL, zones.length - 1, CAMPAIGN);
 let selectedMap = CAMPAIGN;
 let difficultyIndex = savedChoice("difficulty", 0, difficulties.length - 1, 1);
 const difficulty = () => difficulties[difficultyIndex];
-const singleRoof = () => selectedMap !== CAMPAIGN;
-const extractionRoof = () => singleRoof() || level === lastRoof;
-const targetCount = () => (singleRoof() ? spawns[selectedMap].length : total);
+const singleRoof = () => selectedMap >= 0;
+const extractionRoof = () => singleRoof() || level === (chapter() ? zones.length - 1 : lastRoof);
+const targetCount = () =>
+  singleRoof() ? spawns[selectedMap].length : selectedMap === PROTOCOL ? protocolCount : total;
 const mapNumber = (i) => String(i + 1).padStart(2, "0");
-const runName = () => (singleRoof() ? sectors[selectedMap] : "Campaign") + "  /  " + difficulty().name;
+const runName = () =>
+  (singleRoof() ? sectors[selectedMap] : selectedMap === PROTOCOL ? "Null Protocol" : "Campaign") +
+  "  /  " +
+  difficulty().name;
 
 // Normal campaign retains the original record. Keep session records even if storage is blocked.
 const records = new Map();
 function scoreKey() {
-  return !singleRoof() && difficultyIndex === 1 ? "best" : "best:" + selectedMap + ":" + difficultyIndex;
+  return selectedMap === CAMPAIGN && difficultyIndex === 1
+    ? "best"
+    : "best:" + selectedMap + ":" + difficultyIndex;
 }
 function saveBest(points) {
   records.set(scoreKey(), points);
@@ -38,7 +44,8 @@ function saveBest(points) {
 }
 
 const thumbnails = /* @thumbnails */ {};
-const mapButtons = [],
+let mapButtons = [];
+const allMaps = [],
   difficultyButtons = [];
 let panel = "",
   settingsParent = "";
@@ -55,22 +62,50 @@ function refreshSetup() {
     $("pauseSetup").textContent =
     $("reportSetup").textContent =
       runName().toUpperCase();
-  $("objective").textContent = singleRoof()
-    ? "Clear " + sectors[selectedMap] + " and step into the green exit."
-    : "Clear each rooftop, pass through its gate and extract at Kernel Spire.";
-  const d = districts[selectedMap];
+  const second = isProtocol(selectedMap),
+    route = second ? frontier : districts,
+    d = zones[selectedMap];
+  $("objective").textContent = second
+    ? (d?.objective ?? "Clear four worlds and defuse the logic bombs.")
+    : singleRoof()
+      ? "Clear " + sectors[selectedMap] + " and step into the green exit."
+      : "Clear each rooftop, pass through its gate and extract at Kernel Spire.";
+  $("campaignLabel").textContent = second ? "Null Protocol" : "Full campaign";
+  $("campaignInfo").textContent =
+    route.length + " maps / " + (second ? protocolCount : total) + " agents";
+  $("campaign").mission = second ? PROTOCOL : CAMPAIGN;
+  $("changeChapter").textContent = second ? "[B]   I    /   Rooftops" : "[B]   II    /   Null Protocol";
+  $("heavyLabel").textContent = second ? "Bosses" : "Wardens";
+  $("maps").classList.toggle("protocol", second);
+  mapButtons = [$("campaign")];
+  allMaps.forEach((button, i) => {
+    button.hidden = isFrontier(i) !== second;
+    if (!button.hidden) mapButtons.push(button);
+  });
   $("maps").style.setProperty("--signal", d?.color ?? lime);
-  $("mapType").textContent = d
-    ? "Rooftop  /  " + mapNumber(selectedMap)
-    : "Route  /  " + districts.length + " rooftops";
-  $("mapName").textContent = d?.name ?? "Full campaign";
-  $("mapInfo").textContent = d
-    ? "Clear the roof and extract   /   ♫ " + tracks[selectedMap].name
-    : "Hunt the rogue agents from Relay Nine to Kernel Spire.";
+  $("mapType").textContent = second
+    ? d
+      ? "II    /    " + mapNumber(relativeZone(selectedMap)) + "   ·   " + d.boss
+      : "Chapter II   /   4 worlds"
+    : d
+      ? "Rooftop  /  " + mapNumber(selectedMap)
+      : "Route  /  " + districts.length + " rooftops";
+  $("mapName").textContent = d?.name ?? (second ? "Null Protocol" : "Full campaign");
+  $("mapInfo").textContent = second
+    ? d
+      ? d.objective + "   /   ♫ " + tracks[selectedMap].name
+      : "Hunt four rogue bosses across the fracture. Use stasis, phase dash and a tiled Omarchy desktop to stop the countdown."
+    : d
+      ? "Clear the roof and extract   /   ♫ " + tracks[selectedMap].name
+      : "Hunt the rogue agents from Relay Nine to Kernel Spire.";
   $("mapDifficulty").textContent = difficulty().name;
   $("agentCount").textContent = targetCount();
-  $("wardenCount").textContent = (d?.patrol ?? spawns.flat()).filter((p) => p[2]).length;
-  mapButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === selectedMap + 1)));
+  $("wardenCount").textContent = (d?.patrol ?? route.flatMap((r) => r.patrol)).filter(
+    (p) => p[2],
+  ).length;
+  mapButtons.forEach((button) =>
+    button.setAttribute("aria-pressed", String(button.mission === selectedMap)),
+  );
   refreshDifficulty();
 }
 
@@ -95,20 +130,29 @@ function initSetup() {
     pointer.set((e.clientX * 2) / innerWidth - 1, 1 - (e.clientY * 2) / innerHeight);
   });
   const campaign = $("campaign");
-  campaign.onclick = () => selectMap(CAMPAIGN);
-  $("campaignInfo").textContent = districts.length + " maps / " + total + " agents";
-  mapButtons.push(campaign);
-  districts.forEach(({ name, color }, i) => {
+  campaign.onclick = () => selectMap(campaign.mission);
+  $("newChapter").onclick = () => {
+    lastMap = PROTOCOL;
+    setPanel("maps");
+  };
+  $("changeChapter").onclick = () => selectMap(isProtocol(selectedMap) ? CAMPAIGN : PROTOCOL);
+  $("nextChapter").onclick = () => {
+    lastMap = PROTOCOL;
+    returnToMenu("maps");
+    $("mapDeploy").click();
+  };
+  zones.forEach(({ name, color }, i) => {
     const button = document.createElement("button");
     const number = document.createElement("span");
     const img = document.createElement("img");
     img.alt = "";
     img.src = thumbnails[i];
-    number.textContent = mapNumber(i);
+    number.textContent = mapNumber(isFrontier(i) ? relativeZone(i) : i);
+    button.mission = i;
     button.style.setProperty("--district", color);
     button.append(img, number, name);
     button.onclick = () => selectMap(i);
-    mapButtons.push(button);
+    allMaps.push(button);
     $("mapList").append(button);
   });
   $("openMaps").onclick = () => setPanel("maps");
@@ -157,6 +201,8 @@ function menuKey(e) {
   if (activate && e.target?.tagName === "BUTTON") return false;
   if (panel && (code === "Escape" || code === "KeyP")) {
     setPanel(panel === "settings" ? settingsParent : "");
+  } else if (code === "KeyB" && state === "title" && panel !== "settings") {
+    $(panel === "maps" ? "changeChapter" : "newChapter").click();
   } else if (code === "KeyO" && panel !== "settings") {
     setPanel("settings");
   } else if (code === "KeyL" && state === "title" && !panel) {
@@ -166,9 +212,10 @@ function menuKey(e) {
     else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(code)) {
       const delta = code === "ArrowLeft" || code === "ArrowUp" ? -1 : 1;
       const n = mapButtons.length;
-      selectMap(((selectedMap + 1 + delta + n) % n) - 1);
+      const next = mapButtons[(mapButtons.findIndex((b) => b.mission === selectedMap) + delta + n) % n];
+      next.click();
       document.activeElement?.blur();
-      mapButtons[selectedMap + 1].scrollIntoView?.({ block: "nearest" });
+      next.scrollIntoView?.({ block: "nearest" });
     } else return code === "Slash";
   } else if (panel === "settings") {
     if (code === "ArrowLeft" || code === "ArrowRight") {
@@ -183,7 +230,7 @@ function menuKey(e) {
     } else if (activate && e.target?.tagName !== "INPUT") setPanel(settingsParent);
     else return code === "Slash" || activate;
   } else if (state === "title" && (code === "ArrowDown" || code === "ArrowUp")) {
-    const buttons = ["deploy", "openMaps", "openSettings", "openControls"].map($);
+    const buttons = ["deploy", "newChapter", "openMaps", "openSettings", "openControls"].map($);
     const current = Math.max(0, buttons.indexOf(e.target));
     buttons[(current + (code === "ArrowDown" ? 1 : buttons.length - 1)) % buttons.length].focus();
   } else return false;

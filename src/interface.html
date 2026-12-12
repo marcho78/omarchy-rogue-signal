@@ -480,6 +480,7 @@ button[hidden]{display:none}
     <div id="runSummary" aria-live="polite"></div>
     <nav class="mainMenu" aria-label="Main menu">
       <button class="primary" id="deploy">Play campaign <kbd>Enter</kbd></button>
+      <button id="newChapter"><strong>Ⅱ</strong> Null Protocol <kbd>B</kbd></button>
       <button id="openMaps">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>
         Maps <kbd>L</kbd>
@@ -506,8 +507,9 @@ button[hidden]{display:none}
       <h1 id="mapsHeading">Maps</h1>
       <button class="menuBack" id="mapsBack"><kbd>Esc</kbd> Back</button>
     </header>
+    <button id="changeChapter" type="button"></button>
     <div id="mapList" role="group" aria-label="Select a mission">
-      <button id="campaign">Full campaign <small id="campaignInfo"></small></button>
+      <button id="campaign"><b id="campaignLabel">Full campaign</b> <small id="campaignInfo"></small></button>
     </div>
     <div class="atlasHelp"><kbd>↑</kbd> <kbd>↓</kbd> Browse &nbsp; <kbd>Enter</kbd> Deploy</div>
   </div>
@@ -517,7 +519,7 @@ button[hidden]{display:none}
     <p id="mapInfo"></p>
     <div class="missionData">
       <div>Agents <b id="agentCount"></b></div>
-      <div>Wardens <b id="wardenCount"></b></div>
+      <div><span id="heavyLabel">Wardens</span> <b id="wardenCount"></b></div>
       <div>Best <b id="mapBest"></b></div>
     </div>
     <div class="mapActions">
@@ -621,11 +623,12 @@ button[hidden]{display:none}
     <p class="desc" id="over-detail"></p>
     <p id="over-best"></p>
     <div class="line">
-      <button id="retry" class="primary">Retry roof <kbd>T</kbd></button>
+      <button id="retry" class="primary"><span id="retryLabel">Retry roof</span> <kbd>T</kbd></button>
       <button class="primary" id="again">
         Restart
         <kbd>↵</kbd>
       </button>
+      <button id="nextChapter" hidden>Continue to chapter II</button>
       <button id="reportMaps">Maps</button>
       <button data-home>Main menu</button>
     </div>
@@ -681,7 +684,7 @@ button[hidden]{display:none}
     <p class="dim">
       Walk over diamonds to collect gear. Switch with 1–4 or the mouse wheel.<br />Arrow keys turn and move. Page Up and Page Down adjust aim.
       <br />
-      Green crosses restore armor. Orange warnings signal incoming fire.
+      Chapter II &nbsp; [X] Interact &nbsp; [G] Stasis grenade &nbsp; [Q] Phase dash. Red Siphons repair bosses. Collect a dropped prism for 12 seconds of support.
     </p>
     <button class="primary" id="back">
       Back
@@ -689,6 +692,7 @@ button[hidden]{display:none}
     </button>
   </main>
 </section>
+<!-- protocol -->
 <div id="hud">
   <div class="corner tl">
     <svg id="radar" viewBox="-50 -50 100 100">

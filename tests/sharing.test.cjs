@@ -94,3 +94,22 @@ test("the hosted game equals the standalone file with its license notices intact
     assert.ok(game.includes(read(file).toString()), file);
   }
 });
+
+test("rs.devsecai.sh starts the same game directly with the portfolio preview", () => {
+  const web = read("dist/index.html").toString();
+  const scripts = [...game.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
+  assert.equal(read("dist/three.min.js").toString(), scripts[0]);
+  assert.equal(read("dist/game.js").toString(), scripts[1]);
+  assert.match(web, /<script src="\/three\.min\.js"><\/script>/);
+  assert.match(web, /<script type="module" src="\/game\.js"><\/script>/);
+  assert.match(web, /id="deploy">Play campaign/);
+  assert.ok(Buffer.byteLength(web) < 1_000_000);
+  assert.ok(web.includes('rel="canonical" href="https://rs.devsecai.sh/"'));
+  assert.ok(web.includes('property="og:url" content="https://rs.devsecai.sh/"'));
+  assert.ok(web.includes('name="twitter:card" content="summary_large_image"'));
+  const card = web.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.match(card, /^https:\/\/devsecai\.sh\/og\/rogue-signal\.jpg\?v=[0-9a-f]{10}$/);
+  assert.ok(web.includes('name="twitter:image" content="' + card + '"'));
+  assert.ok(read("dist/apple-touch-icon.png").equals(read("docs/social/apple-touch-icon.png")));
+  assert.ok(read("dist/icon.svg").equals(read("icon.svg")));
+});

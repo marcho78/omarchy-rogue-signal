@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const src = (f) => readFileSync("src/" + f, "utf8");
@@ -18,16 +18,7 @@ const thumbnails = readdirSync("src/maps")
     const data = readFileSync("src/maps/" + name).toString("base64");
     return [name.slice(0, -4), "data:image/jpeg;base64," + data];
   });
-const game = src("game.html")
-  .replace(
-    "</title>",
-    () =>
-      "</title>" +
-      meta[1].trimEnd() +
-      '\n<link rel="icon" href="data:image/svg+xml;base64,' +
-      icon +
-      '">',
-  )
+const template = src("game.html")
   .replace("<!-- interface -->", () => src("interface.html"))
   .replace("/* @menus */", () => src("menus.css"))
   .replace("// @game", () =>
@@ -50,10 +41,35 @@ const game = src("game.html")
       .map((f) => src(f + ".js"))
       .join("\n"),
   )
-  .replace("/* @thumbnails */ {}", () => JSON.stringify(Object.fromEntries(thumbnails)))
+  .replace("/* @thumbnails */ {}", () => JSON.stringify(Object.fromEntries(thumbnails)));
+
+const engine = "/*\n" + notices + "*/\n" + src("three.min.js");
+const engineTag = '<script src="../three.min.js"></script>';
+const game = template
   .replace(
-    '<script src="../three.min.js"></script>',
-    () => "<script>/*\n" + notices + "*/\n" + src("three.min.js") + "</script>",
-  );
+    "</title>",
+    () =>
+      "</title>" +
+      meta[1].trimEnd() +
+      '\n<link rel="icon" href="data:image/svg+xml;base64,' +
+      icon +
+      '">',
+  )
+  .replace(engineTag, () => "<script>" + engine + "</script>");
 writeFileSync("index.html", game);
 writeFileSync("docs/play.html", game);
+
+// Keep the web entry small for link previews. Both builds run the same game.
+const moduleTag = /<script type="module">([\s\S]*?)<\/script>/;
+const moduleSource = template.match(moduleTag)?.[1];
+if (!moduleSource || !template.includes(engineTag)) throw new Error("Missing game scripts");
+const hosted = template
+  .replace(/<title>.*?<\/title>/, () => src("web-head.html").trimEnd())
+  .replace(engineTag, '<script src="/three.min.js"></script>')
+  .replace(moduleTag, '<script type="module" src="/game.js"></script>');
+mkdirSync("dist", { recursive: true });
+writeFileSync("dist/index.html", hosted);
+writeFileSync("dist/game.js", moduleSource);
+writeFileSync("dist/three.min.js", engine);
+copyFileSync("icon.svg", "dist/icon.svg");
+copyFileSync("docs/social/apple-touch-icon.png", "dist/apple-touch-icon.png");

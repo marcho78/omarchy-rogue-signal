@@ -1,0 +1,7 @@
+.github/
+build/
+dist/
+previews/
+tests/
+*.zip
+*.bundle

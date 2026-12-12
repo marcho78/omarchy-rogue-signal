@@ -2,7 +2,7 @@
 
 [![Omarchy Rogue Signal. A neon android stands over the skyline at sunset.](docs/social/rogue-signal-x.jpg)](https://marcho78.github.io/omarchy-rogue-signal/)
 
-**[Play in your browser](https://marcho78.github.io/omarchy-rogue-signal/play.html) · [Player guide](PLAYING.md) · [Share the game](SHARING.md) · [Contribute](CONTRIBUTING.md)**
+**[Play in your browser](https://rs.devsecai.sh/) · [Screenshots](https://devsecai.sh/app/rogue-signal) · [Player guide](PLAYING.md) · [Share the game](SHARING.md) · [Contribute](CONTRIBUTING.md)**
 
 A single-player first-person shooter built for the Omarchy community by [DevSecAI](https://x.com/devsec_ai). Start on the rain-slick roof of Relay Nine, hunt 56 rogue androids and reach the extraction gate at Kernel Spire.
 
@@ -48,7 +48,7 @@ node build.mjs
 node --test
 ```
 
-Edit the files under [src](src) and rebuild to update the standalone game and the hosted copy. The [contributing guide](CONTRIBUTING.md) maps each feature to its source and explains how to reproduce a round, run focused tests and export the soundtrack.
+Edit the files under [src](src) and rebuild to update the offline game, GitHub Pages copy and Vercel site. The [contributing guide](CONTRIBUTING.md) maps each feature to its source and explains how to reproduce a round, run focused tests and export the soundtrack.
 
 ## Credits and license
 

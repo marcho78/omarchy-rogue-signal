@@ -1,6 +1,8 @@
 # Sharing Rogue Signal
 
-The share link is **[marcho78.github.io/omarchy-rogue-signal/](https://marcho78.github.io/omarchy-rogue-signal/)** once GitHub Pages has deployed. It opens a small page with a browser play button, an offline download, the source and artwork. The game itself requires desktop controls.
+- **[rs.devsecai.sh](https://rs.devsecai.sh/)** opens the full game menu. Use this link when players have a desktop browser, keyboard and mouse.
+- **[App Portfolio](https://devsecai.sh/app/rogue-signal)** has the game description, six screenshots and Play and Source links. Both the portfolio and the direct game link use the same DevSecAI preview card.
+- **[GitHub Pages](https://marcho78.github.io/omarchy-rogue-signal/)** offers the offline download, artwork and original illustrated link previews.
 
 ## Pick an image
 
@@ -11,11 +13,13 @@ The share link is **[marcho78.github.io/omarchy-rogue-signal/](https://marcho78.
 | Instagram feed | [1080 × 1350 JPEG](docs/social/rogue-signal-feed.jpg) | A 4:5 poster with the skyline and game title. |
 | TikTok photo or Instagram Story | [1080 × 1920 JPEG](docs/social/rogue-signal-story.jpg) | A 9:16 composition with space above the title and below the credit. |
 
-For X or Messages, paste the public share link. The page offers the system share sheet when supported and a copy action where clipboard access is available. On Instagram and TikTok, upload the appropriate JPEG directly for control over the composition. Add the share link wherever the posting interface allows it. Apps can crop images, reuse cached cards or omit previews.
+For the illustrated previews on X or Messages, paste the GitHub Pages link. That page offers the system share sheet when supported and a copy action where clipboard access is available. On Instagram and TikTok, upload the appropriate JPEG directly for control over the composition. Add the share link wherever the posting interface allows it. Apps can crop images, reuse cached cards or omit previews.
 
 Suggested alt text for the posters is “A rogue android with a glowing red visor stands over Omarchy's neon skyline at sunset. Rogue Signal by DevSecAI.”
 
 ## Publish and check
+
+Vercel builds the game with `node build.mjs` and serves `dist/` at `https://rs.devsecai.sh/`. The hosted entry uses [web-head.html](src/web-head.html) and separate game scripts. The Game Vibes and offline builds keep the scripts inline. When the App Portfolio card changes, use its new versioned image URL in both preview tags in the web head.
 
 [GitHub Pages](https://docs.github.com/en/rest/pages/pages) serves the `/docs` folder on `main`. After changing the game or its share metadata, run `node build.mjs` and `node --test`. Commit both HTML builds. Pushing to `main` updates the site.
 

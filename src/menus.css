@@ -1,0 +1,556 @@
+/* Main menu */
+#runSummary,
+#title footer,
+.atlasHelp,
+.missionData {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+#runSummary {
+  margin: 3vh 0 4.5vh;
+  color: #edf2ff;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+}
+#runSummary::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  background: var(--acid);
+  box-shadow: 0 0 14px #baff4580;
+}
+.mainMenu {
+  display: grid;
+  gap: 0.5vh;
+  width: min(100%, 41vh);
+  min-width: min(100%, 226px);
+}
+.mainMenu button {
+  padding: 0.8em 1.1em;
+  font-size: 1.14em;
+  min-width: 0;
+}
+.mainMenu .primary {
+  padding-block: 1em;
+  margin-bottom: 0.75vh;
+}
+.mainMenu button:not(.primary) {
+  background: linear-gradient(90deg, #0c1424bb, transparent);
+  border-left: 2px solid #acb8ca52;
+  transition: transform 0.16s;
+}
+.mainMenu button:not(.primary):is(:hover, :focus-visible) {
+  border-left-color: var(--acid);
+  transform: translateX(5px);
+}
+.mainMenu button svg {
+  width: 1.26em;
+  height: 1.26em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.mainMenu kbd,
+.menuPage kbd {
+  font-size: 0.8em;
+  border-color: currentColor;
+  opacity: 0.8;
+}
+.mainMenu kbd {
+  margin-left: auto;
+}
+#title footer span {
+  text-transform: none;
+}
+#menuBest {
+  color: var(--acid);
+}
+.menuPage {
+  pointer-events: auto;
+  font-size: clamp(12px, min(1.2vw, 1.92vh), 24px);
+  overflow: auto;
+  padding: 5vh 6vw;
+  background:
+    linear-gradient(90deg, #040919f5, #060a16d9 29%, transparent 68%),
+    linear-gradient(0deg, #030815ed, #030617aa 21%, transparent 53%);
+}
+.menuPage.show {
+  align-items: stretch;
+}
+.menuPage header,
+.settingsBar,
+.mapActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+.menuPage h1,
+#mapName {
+  font:
+    1000 italic min(8vh, 6vw)/1 "Arial Black",
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.menuBack {
+  color: #dde4f0;
+}
+.menuPage button:focus-visible,
+.menuPage input:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.56;
+}
+.menuPage.show > * {
+  animation: menuEnter 0.22s ease-out;
+}
+@keyframes menuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menuPage.show > * {
+    animation: none;
+  }
+}
+/* Map browser. The scene on the right runs on the game's regular camera. */
+#maps {
+  justify-content: space-between;
+  gap: 4vw;
+}
+.atlas {
+  width: clamp(310px, 32vw, 760px);
+  display: flex;
+  flex-direction: column;
+  gap: 2.4vh;
+  min-height: 460px;
+}
+#mapList {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  gap: max(3px, 0.6vh);
+}
+#mapList button {
+  height: 100%;
+  min-height: 0;
+  padding: 0 1em 0 0;
+  position: relative;
+  border: 1px solid #94a8cd3a;
+  background: linear-gradient(105deg, #162136f5, #0d1221e0);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  transition:
+    background-color 0.18s,
+    transform 0.18s;
+}
+#mapList button img {
+  height: 100%;
+  width: 26%;
+  object-fit: cover;
+  min-height: 0;
+  filter: saturate(0.8) brightness(0.8);
+}
+#mapList button span {
+  color: var(--district);
+  font-size: 0.87em;
+}
+#mapList #campaign {
+  justify-content: space-between;
+  padding-left: 1.3em;
+}
+#campaignInfo {
+  color: #c8d4e4;
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+}
+#mapList button:hover {
+  border-color: #e9ebf8;
+  transform: translateX(0.25em);
+}
+#mapList button[aria-pressed="true"] {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: linear-gradient(90deg, #263547, #0c111de8);
+}
+#mapList button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.27em;
+  background: var(--signal);
+  z-index: 1;
+}
+#mapList button[aria-pressed="true"] img,
+#mapList button:hover img {
+  filter: none;
+}
+.atlasHelp {
+  font-size: 0.85em;
+  color: #cfdbef;
+}
+#briefing {
+  align-self: flex-end;
+  width: min(46vw, 94vh);
+  margin-bottom: 2vh;
+  text-shadow:
+    0 2px 12px #020714,
+    0 1px 3px #020714;
+}
+#mapType {
+  color: var(--signal);
+  font-size: 0.94em;
+}
+#mapName {
+  font-size: min(5vw, 7.9vh);
+  margin: 0.18em 0;
+}
+#mapInfo {
+  font-size: 1.03em;
+  margin: 0.55em 0 1.55em;
+}
+.missionData {
+  display: flex;
+  gap: 3em;
+  font-size: 0.83em;
+  color: #cdd9eb;
+}
+.missionData b {
+  font-size: 1.7em;
+  display: block;
+  color: white;
+  letter-spacing: 0;
+}
+.mapActions {
+  margin-top: 2em;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.mapActions button {
+  font-size: 1.05em;
+}
+#mapSettings {
+  background: #10192ade;
+  border: 1px solid #abc6e450;
+  padding: 0.7em 1.3em;
+  display: grid;
+  text-align: left;
+  grid-template-columns: auto 1em;
+  line-height: 1.1;
+  gap: 0.2em 1em;
+}
+#mapSettings small {
+  font-size: 0.72em;
+  color: #bfccdc;
+}
+#mapSettings::after {
+  content: "›";
+  font-size: 1.45em;
+  grid-column: 2;
+  grid-row: 1/3;
+}
+#mapSettings span {
+  grid-column: 1;
+}
+/* Settings */
+#settings {
+  background: linear-gradient(100deg, #040917fa, #060c1ff2 38%, #0b112279);
+  backdrop-filter: blur(7px);
+}
+#settings main {
+  width: min(60vw, 104vh, 1100px);
+  min-width: min(100%, 550px);
+  margin-block: auto;
+}
+.tabs,
+.segments {
+  display: flex;
+}
+.tabs {
+  border-bottom: 1px solid #acb9d547;
+  gap: 3.2em;
+  margin: 3.5vh 0 1em;
+}
+.tabs button {
+  font-size: 1.12em;
+  padding: 1em 0.3em;
+  border-bottom: 0.22em solid transparent;
+  color: #c2cde2;
+}
+.tabs button[aria-pressed="true"],
+.tabs button:hover {
+  color: var(--acid);
+  border-color: currentColor;
+}
+.options {
+  min-height: max(40vh, 22em);
+}
+.option {
+  padding: 1.15em 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  border-bottom: 1px solid #d6e2ff24;
+  min-height: 4.3em;
+}
+.option label,
+.optLabel {
+  font:
+    700 1.25em/1.25 Arial,
+    sans-serif;
+  letter-spacing: 0.01em;
+}
+.option label kbd {
+  margin-left: 0.65em;
+  font-size: 0.65em;
+}
+.wide {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.wide small {
+  color: #cbd5e7;
+  font:
+    500 1.03em/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.01em;
+}
+.segments {
+  gap: 0.4em;
+}
+.segments button {
+  flex: 1;
+  border: 1px solid #cedaf73b;
+  justify-content: center;
+  background: #192338c9;
+  padding: 0.95em 0.3em;
+  font-weight: 700;
+}
+.segments button[aria-pressed="true"] {
+  color: #0b130b;
+  background: var(--acid);
+}
+.segments button:enabled:hover {
+  border-color: white;
+}
+.slide {
+  display: flex;
+  width: 48%;
+  align-items: center;
+  gap: 1.2em;
+}
+.slide output {
+  min-width: 5em;
+  text-align: right;
+  font-size: 1.12em;
+}
+input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  accent-color: var(--acid);
+  margin: 0;
+  height: 1.7em;
+}
+.switch {
+  gap: 1.1em;
+  padding: 0.5em 0.2em;
+  font-weight: 800;
+}
+.switch::after {
+  content: "";
+  width: 2.6em;
+  height: 1.35em;
+  border-radius: 1em;
+  background: radial-gradient(circle at 0.72em center, white 0 0.47em, transparent 0.51em), #454e64;
+}
+.switch[aria-pressed="true"]::after {
+  background:
+    radial-gradient(circle at 1.88em center, #091222 0 0.47em, transparent 0.51em), var(--acid);
+}
+#listen {
+  margin: 0.65em 0;
+  color: var(--acid);
+}
+.settingsBar {
+  margin-top: 3vh;
+}
+.settingsBar .primary {
+  min-width: 12em;
+}
+#restore {
+  color: #cad4e4;
+}
+#restore:hover {
+  color: white;
+}
+@media (max-aspect-ratio: 5/4) {
+  .atlas {
+    width: 40vw;
+  }
+  #mapList button {
+    gap: 0.7em;
+  }
+  #briefing {
+    width: 42vw;
+  }
+  .mapActions .primary {
+    min-width: 10em;
+  }
+  .mapActions button {
+    padding: 0.85em;
+    font-size: 0.94em;
+  }
+  #settings main {
+    width: 100%;
+  }
+}
+@media (max-width: 800px) {
+  .menuPage {
+    padding: 4vh 4vw;
+  }
+  .atlas {
+    width: 44vw;
+  }
+  #mapList button {
+    gap: 0.5em;
+    font-size: 0.94em;
+  }
+  #campaignInfo {
+    font-size: 0.68em;
+  }
+  .mapActions {
+    flex-wrap: wrap;
+  }
+  .missionData {
+    gap: 1em;
+  }
+}
+@media (max-width: 640px), (max-aspect-ratio: 4/5) {
+  #maps.show {
+    display: block;
+    background: linear-gradient(0deg, #030819ed 0%, transparent 70%), #04091970;
+  }
+  .atlas,
+  #briefing {
+    width: 100%;
+    min-height: 0;
+  }
+  .menuPage h1 {
+    font-size: 10vw;
+  }
+  #mapList {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, clamp(42px, 7.5vh, 75px));
+  }
+  #mapList #campaign {
+    grid-column: 1/-1;
+  }
+  #mapList button {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.18;
+    padding: 0 0.3em 0 0;
+  }
+  #mapList button span {
+    display: none;
+  }
+  .atlasHelp {
+    display: none;
+  }
+  #briefing {
+    margin: 10vh 0 0;
+  }
+  #mapName {
+    font-size: 8vw;
+  }
+  .mapActions {
+    margin: 1em 0;
+  }
+  .option label {
+    font-size: 1.1em;
+  }
+  .tabs {
+    gap: 0.9em;
+    justify-content: space-between;
+  }
+  .tabs button {
+    font-size: 1em;
+  }
+  .segments {
+    flex-wrap: wrap;
+  }
+  .segments button {
+    flex-basis: 38%;
+  }
+  .slide {
+    width: 53%;
+    gap: 0.5em;
+  }
+  .slide output {
+    min-width: 4.1em;
+  }
+  #title main {
+    width: 90vw;
+  }
+}
+@media (max-height: 550px) {
+  #title {
+    padding: 3vh 4vw 8vh;
+  }
+  #title .brand {
+    font-size: 12px;
+  }
+  #logo {
+    width: min(100%, 46vh);
+  }
+  .mainMenu button {
+    padding: 0.5em 1em;
+  }
+  #runSummary {
+    margin: 2vh 0;
+  }
+  footer {
+    bottom: 1.6vh;
+    left: 4vw;
+  }
+  #settings main {
+    padding-bottom: 1em;
+  }
+  #maps {
+    align-items: flex-start;
+  }
+  .atlas {
+    min-height: 400px;
+  }
+  #briefing {
+    align-self: flex-start;
+    margin-top: 16vh;
+  }
+}
+@media (max-height: 360px) {
+  #title {
+    overflow: auto;
+    align-items: flex-start;
+    display: none;
+  }
+  #title.show {
+    display: flex;
+  }
+  #title footer,
+  .brand {
+    display: none;
+  }
+}

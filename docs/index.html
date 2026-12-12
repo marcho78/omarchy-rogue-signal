@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rogue Signal · An open-source Omarchy FPS</title>
+  <!-- share:start -->
+  <meta name="description" content="Hunt 56 rogue androids across eight neon rooftops in this single-player Omarchy FPS by DevSecAI. Play in a desktop browser or take the game offline.">
+  <meta name="author" content="DevSecAI">
+  <meta name="theme-color" content="#080e1a">
+  <link rel="canonical" href="https://marcho78.github.io/omarchy-rogue-signal/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevSecAI">
+  <meta property="og:title" content="Rogue Signal · An open-source Omarchy FPS">
+  <meta property="og:description" content="Hunt 56 rogue androids across eight neon rooftops. Play in a desktop browser or download the entire game as a single HTML file.">
+  <meta property="og:url" content="https://marcho78.github.io/omarchy-rogue-signal/">
+  <meta property="og:image" content="https://marcho78.github.io/omarchy-rogue-signal/social/rogue-signal.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A red-visored android overlooks neon Omarchy rooftops at sunset.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@devsec_ai">
+  <meta name="twitter:creator" content="@devsec_ai">
+  <meta name="twitter:title" content="Rogue Signal · An open-source Omarchy FPS">
+  <meta name="twitter:description" content="Eight rooftops, 56 rogue androids and an original electronic score. Play in your desktop browser or take the game offline.">
+  <meta name="twitter:image" content="https://marcho78.github.io/omarchy-rogue-signal/social/rogue-signal-x.jpg">
+  <meta name="twitter:image:alt" content="Omarchy Rogue Signal title beside a neon-lit rogue android. Built by DevSecAI.">
+  <!-- share:end -->
+  <link rel="apple-touch-icon" sizes="180x180" href="social/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="social/apple-touch-icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <main>
+    <header>
+      <a class="author" href="https://x.com/devsec_ai">
+        <img src="social/apple-touch-icon.png" width="34" height="34" alt=""> DevSecAI
+      </a>
+      <nav aria-label="Project">
+        <a href="https://github.com/marcho78/omarchy-rogue-signal">Source code ↗</a>
+        <button type="button" id="share" hidden>Share</button>
+      </nav>
+    </header>
+    <h1><img class="cover" src="social/rogue-signal-x.jpg" width="1280" height="640" alt="Omarchy · Rogue Signal"></h1>
+    <section class="intro" aria-labelledby="intro">
+      <div>
+        <h2 id="intro">Eight rooftops. One extraction.</h2>
+        <p>Hunt 56 rogue androids from Relay Nine to Kernel Spire. Each rooftop has its own skyline, patrols and electronic score.</p>
+      </div>
+      <div class="launch">
+        <a class="action" href="play.html">Play in browser <span aria-hidden="true">→</span></a>
+        <a href="play.html" download="rogue-signal.html">Download for offline play ↓</a>
+      </div>
+    </section>
+    <p class="device">Single player <span> / </span> Desktop WebGL 2 <span> / </span> Mouse &amp; keyboard</p>
+    <footer>
+      <strong>Share artwork</strong>
+      <nav aria-label="Download artwork">
+        <a href="social/rogue-signal-x.jpg" download>Wide 2:1</a>
+        <a href="social/rogue-signal-feed.jpg" download>Feed 4:5</a>
+        <a href="social/rogue-signal-story.jpg" download>Story 9:16</a>
+      </nav>
+    </footer>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const button = document.getElementById("share");
+    const statusLine = document.getElementById("status");
+    const url = document.querySelector('link[rel="canonical"]').href;
+    if (navigator.share || navigator.clipboard?.writeText) {
+      button.hidden = false;
+      if (!navigator.share) button.textContent = "Copy link";
+      button.addEventListener("click", async () => {
+        statusLine.textContent = "";
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: document.title, url });
+          } else {
+            await navigator.clipboard.writeText(url);
+            statusLine.textContent = "Game link copied.";
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") statusLine.textContent = url;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

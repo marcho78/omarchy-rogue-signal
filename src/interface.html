@@ -1,0 +1,754 @@
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #070a11;
+  color: #f1f5f7;
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+  --acid: var(--green, #bbff43);
+  font:
+    600 clamp(11px, 1vw, 17px)/1.4 "JetBrainsMono Nerd Font",
+    "Liberation Mono",
+    monospace;
+  letter-spacing: 0.055em;
+}
+canvas {
+  display: block;
+}
+.screen,
+#hud {
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+.screen.show {
+  display: flex;
+  align-items: center;
+}
+#title {
+  padding: 5vh 5vw 9vh 7vw;
+  pointer-events: auto;
+  background:
+    linear-gradient(90deg, #050914f5, #060911cc 33%, transparent 68%),
+    linear-gradient(0deg, #060b16d6, transparent 25%);
+}
+#title main {
+  width: clamp(368px, min(43vw, 72vh), 820px);
+  max-width: 100%;
+  font-size: clamp(11px, min(1.15vw, 1.82vh), 21px);
+  pointer-events: auto;
+}
+.brand,
+button,
+.line,
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.brand {
+  letter-spacing: 0.38em;
+  font:
+    900 clamp(14px, 1.4vw, 26px) Arial,
+    sans-serif;
+  margin-bottom: 1.9vh;
+}
+.brand svg {
+  width: 1.78em;
+  height: 1.78em;
+  fill: var(--acid);
+}
+#logo {
+  width: min(100%, 68vh);
+  display: block;
+  filter: drop-shadow(0 5px 20px #080c162e);
+}
+.desc {
+  font:
+    500 clamp(14px, 1.26vw, 22px)/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.017em;
+  color: #e0e4ed;
+  margin: 3.2vh 0 4.4vh;
+}
+button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: 0.08em;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 0.65em 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+button:focus-visible,
+button:hover {
+  color: var(--acid);
+  outline: none;
+}
+.primary {
+  background: var(--acid);
+  color: #0b130b;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 95% 100%, 0 100%);
+  padding: 1em 1.55em;
+  min-width: 14em;
+  justify-content: space-between;
+  font-weight: 900;
+  font-size: clamp(14px, 1.15vw, 22px);
+  transition: transform 0.16s;
+}
+.primary:hover,
+.primary:focus-visible {
+  background: #fff;
+  color: #0b130b;
+  transform: translateX(5px);
+}
+.primary svg {
+  width: 1.55em;
+  height: 1em;
+}
+footer {
+  position: absolute;
+  left: 7vw;
+  right: 5vw;
+  bottom: 3.6vh;
+  display: flex;
+  align-items: center;
+  gap: 2.25em;
+  color: #c6cddd;
+  font-size: 0.9em;
+}
+footer span {
+  margin-left: auto;
+  color: #b8baca;
+  font-weight: 400;
+}
+kbd {
+  font: inherit;
+  border: 1px solid #dfeaff77;
+  letter-spacing: 0;
+  line-height: 1em;
+  min-width: 1.8em;
+  padding: 0.32em 0.45em;
+  border-radius: 3px;
+  text-align: center;
+  display: inline-block;
+}
+.sheet {
+  background: linear-gradient(100deg, #050a19f2, #0a1026bf);
+  padding-left: 10vw;
+  backdrop-filter: blur(7px);
+}
+.sheet h1 {
+  font:
+    1000 italic clamp(38px, 6vw, 130px)/0.98 "Arial Black",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+  margin: 0.35em 0;
+}
+.tag,
+#over-best {
+  color: var(--acid);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.tag:before {
+  content: "";
+  width: 2em;
+  height: 3px;
+  background: currentColor;
+}
+.dim,
+.leave {
+  color: #a6b1c4;
+}
+.sheet .line {
+  margin: 3.5vh 0;
+  gap: 2em;
+  flex-wrap: wrap;
+}
+#help dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5vw;
+  row-gap: 1.8vh;
+  font-size: clamp(12px, 1.16vw, 20px);
+}
+#help dt {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+}
+#help kbd {
+  width: 7em;
+  color: var(--acid);
+}
+#hud {
+  color: white;
+  text-shadow:
+    0 2px 6px #030714,
+    0 1px 2px #030714;
+  background: linear-gradient(0deg, #0408136b, transparent 18%, transparent 85%, #04081342);
+  font-size: clamp(11px, 0.94vw, 18px);
+}
+#hud.show {
+  display: block;
+}
+.corner {
+  position: absolute;
+  display: flex;
+  gap: 1.2em;
+  align-items: center;
+}
+.tl {
+  top: 4.6vh;
+  left: 3.4vw;
+}
+.tr {
+  top: 4.6vh;
+  right: 3.4vw;
+  text-align: right;
+}
+.bl {
+  bottom: 5.3vh;
+  left: 3.4vw;
+}
+.br {
+  bottom: 5.3vh;
+  right: 3.4vw;
+  text-align: right;
+}
+#radar {
+  display: block;
+  width: clamp(92px, 8.5vw, 168px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 2px 6px #060b198e);
+}
+#sector,
+#task,
+.number,
+.weapon {
+  font:
+    900 1.45em/1.08 Arial,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+#task,
+.weapon {
+  font:
+    700 1em "Liberation Mono",
+    monospace;
+  color: var(--acid);
+  margin: 0.54em 0;
+}
+#task {
+  color: #eff3ff;
+  font-size: 1.05em;
+}
+.number {
+  font-size: 3.36em;
+  font-style: italic;
+  letter-spacing: -0.05em;
+}
+#count {
+  color: var(--acid);
+}
+#ammo {
+  font-size: 4.12em;
+}
+#health {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+#health svg {
+  fill: var(--acid);
+  width: 1.89em;
+}
+.track {
+  height: 0.59em;
+  background: #0a1120b3;
+  transform: skew(-12deg);
+  overflow: hidden;
+}
+#life {
+  width: 13em;
+}
+#energy {
+  width: 7.8em;
+}
+#cells {
+  width: 11em;
+}
+.track div {
+  height: 100%;
+  background: var(--acid);
+  mask: repeating-linear-gradient(
+    90deg,
+    #000 0,
+    #000 calc(1.3em - 3px),
+    transparent calc(1.3em - 3px),
+    transparent 1.3em
+  );
+}
+#energy div {
+  background: var(--cyan);
+  mask: none;
+}
+#cells div {
+  mask: none;
+}
+#hint,
+#notice,
+#kill,
+#incoming,
+#reticle,
+#marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+#notice {
+  top: 18%;
+  font-size: 1.19em;
+  color: var(--acid);
+  letter-spacing: 0.17em;
+}
+#kill {
+  top: 58%;
+  font-size: 1.1em;
+  color: var(--acid);
+}
+#hint {
+  top: 68%;
+  font-size: 0.95em;
+}
+#incoming {
+  width: 13em;
+  height: 13em;
+  margin: -6.5em;
+  border: solid transparent 0.38em;
+  border-radius: 50%;
+  border-top-color: #ff4032;
+  filter: drop-shadow(0 0 6px #f23025);
+}
+#reticle {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 0 2px #02030a);
+}
+#marker {
+  color: var(--acid);
+  font-weight: 900;
+  white-space: nowrap;
+}
+.enemy {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -100%);
+  color: #ff6655;
+  text-align: center;
+  font-size: 0.86em;
+  letter-spacing: 0.08em;
+}
+.enemy b {
+  display: block;
+  width: 3.9em;
+  background: #080b16c9;
+  height: 4px;
+  margin: 0.35em auto;
+}
+.enemy i {
+  display: block;
+  background: #ff443c;
+  height: 100%;
+}
+.enemy:after {
+  content: "";
+  display: block;
+  border: solid 0.45em transparent;
+  border-top-color: currentColor;
+  width: 0;
+  margin: auto;
+}
+.enemy.alarm {
+  color: #ffab4e;
+}
+#score {
+  font-size: 1.38em;
+}
+@media (max-aspect-ratio: 5/4) {
+  #title main {
+    width: 58vw;
+  }
+  footer {
+    gap: 1em;
+  }
+  footer span {
+    font-size: 0.8em;
+  }
+}
+@media (max-width: 740px) {
+  .brand {
+    margin-bottom: 2vh;
+  }
+  .primary {
+    min-width: 10em;
+    padding: 0.7em;
+  }
+  .desc {
+    font-size: 12px;
+  }
+  .sheet .line {
+    gap: 1em;
+  }
+  footer span,
+  .tr .dim {
+    display: none;
+  }
+  .sheet {
+    padding-left: 5vw;
+  }
+  .sheet h1 {
+    font-size: 34px;
+  }
+  #help dl {
+    column-gap: 2em;
+    row-gap: 0.5em;
+  }
+  #help kbd {
+    width: 5em;
+  }
+  .corner {
+    font-size: 9px;
+  }
+}
+button[hidden]{display:none}
+#slots{display:flex;justify-content:flex-end;gap:.5em}
+#slots kbd{background:#070e20a8;border:1px solid currentColor;font-size:.95em}
+#slots .equipped{box-shadow:inset 0 -3px currentColor;background:#172a43d6}
+#trackName{font-size:.89em;margin:.6em 0 0;color:#e4efff;text-transform:uppercase}
+/* @menus */
+</style>
+</head>
+<body>
+<section class="screen show" id="title">
+  <main>
+    <div class="brand">
+      <svg viewBox="0 0 27 27">
+        <path
+          d="M0 0H27V27H17V25H25V2H14.5V6H6V21H21V6H18V4H23V23H14.5V27H0ZM2 2V12.5H4V4H12.5V2ZM2 14.5V25H12.5V23H4V14.5Z"
+          fill-rule="evenodd"
+        />
+      </svg>
+      OMARCHY
+    </div>
+    <svg id="logo" viewBox="0 0 499 184" aria-label="Rogue Signal" role="img">
+      <defs>
+        <path id="R" fill-rule="evenodd" d="M0 0H72L85 13V42L72 55 90 86H60L44 59H25V86H0ZM25 20V39H60V20Z" />
+        <path id="O" fill-rule="evenodd" d="M14 0H73L87 14V72L73 86H14L0 72V14ZM25 21V65H62V21Z" />
+        <path id="G" d="M14 0H86V21H25V65H62V52H44V34H87V86H14L0 72V14Z" />
+        <path id="U" d="M0 0H25V65H61V0H86V72L72 86H14L0 72Z" />
+        <path id="E" d="M0 0H82V21H25V33H71V52H25V65H82V86H0Z" />
+      </defs>
+      <g transform="translate(28 1) skewX(-9)" fill="#f4f6ef">
+        <use href="#R" />
+        <use href="#O" x="96" />
+        <use href="#G" x="191" />
+        <use href="#U" x="286" />
+        <use href="#E" x="380" />
+        <g fill="var(--acid)" transform="translate(0 96)">
+          <path d="M13 0H84V21H25V32H72L85 45V73L72 86H0V65H60V53H13L0 40V13Z" />
+          <path d="M93 0H118V86H93Z" />
+          <use href="#G" x="126" />
+          <path d="M221 0H246L283 47V0H307V86H282L245 40V86H221Z" />
+          <path fill-rule="evenodd" d="M313 86L340 0H380L407 86H381L377 71H343L339 86ZM349 52H371L360 17Z" />
+          <path d="M413 0H438V65H481L477 86H413Z" />
+        </g>
+      </g>
+    </svg>
+    <div id="runSummary" aria-live="polite"></div>
+    <nav class="mainMenu" aria-label="Main menu">
+      <button class="primary" id="deploy">Play campaign <kbd>Enter</kbd></button>
+      <button id="openMaps">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>
+        Maps <kbd>L</kbd>
+      </button>
+      <button id="openSettings">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg>
+        Settings <kbd>O</kbd>
+      </button>
+      <button id="openControls" data-help>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M4 9h2m2 0h2m2 0h2m2 0h4M4 12h3m2 0h2m2 0h2m2 0h3M7 15h10"/></svg>
+        Controls <kbd>/</kbd>
+      </button>
+    </nav>
+  </main>
+  <footer>
+    <div>Personal best &nbsp; <b id="menuBest">—</b></div>
+    <span>Built by DevSecAI &nbsp; / &nbsp; x.com/devsec_ai</span>
+  </footer>
+</section>
+
+<section id="maps" class="screen menuPage" aria-labelledby="mapsHeading">
+  <div class="atlas">
+    <header>
+      <h1 id="mapsHeading">Maps</h1>
+      <button class="menuBack" id="mapsBack"><kbd>Esc</kbd> Back</button>
+    </header>
+    <div id="mapList" role="group" aria-label="Select a mission">
+      <button id="campaign">Full campaign <small id="campaignInfo"></small></button>
+    </div>
+    <div class="atlasHelp"><kbd>↑</kbd> <kbd>↓</kbd> Browse &nbsp; <kbd>Enter</kbd> Deploy</div>
+  </div>
+  <aside id="briefing" aria-live="polite">
+    <div class="tag" id="mapType"></div>
+    <h2 id="mapName"></h2>
+    <p id="mapInfo"></p>
+    <div class="missionData">
+      <div>Agents <b id="agentCount"></b></div>
+      <div>Wardens <b id="wardenCount"></b></div>
+      <div>Best <b id="mapBest"></b></div>
+    </div>
+    <div class="mapActions">
+      <button id="mapDeploy" class="primary">Deploy <kbd>Enter</kbd></button>
+      <button id="mapSettings" aria-label="Change difficulty in settings"><small>Difficulty</small><span id="mapDifficulty"></span></button>
+    </div>
+  </aside>
+</section>
+
+<section id="settings" class="screen menuPage" aria-labelledby="settingsHeading">
+  <main>
+    <header>
+      <h1 id="settingsHeading">Settings</h1>
+      <button class="menuBack" id="settingsBack"><kbd>Esc</kbd> Back</button>
+    </header>
+    <nav class="tabs" aria-label="Settings categories">
+      <button id="gameplayTab" aria-controls="gameplayOptions">Gameplay</button>
+      <button id="displayTab" aria-controls="displayOptions">Display</button>
+      <button id="audioTab" aria-controls="audioOptions">Audio</button>
+    </nav>
+    <div class="options" id="gameplayOptions">
+      <div class="option wide">
+        <div class="optLabel" id="difficultyLabel">Difficulty</div>
+        <div id="difficultyList" class="segments" role="group" aria-labelledby="difficultyLabel"></div>
+        <small id="difficultyHint" aria-live="polite"></small>
+      </div>
+      <div class="option">
+        <label for="sensitivity">Mouse sensitivity</label>
+        <div class="slide"><input id="sensitivity" min=".5" max="2" step=".05" type="range"><output for="sensitivity" id="sensitivityValue"></output></div>
+      </div>
+      <div class="option">
+        <label for="invert">Invert vertical look</label>
+        <button class="switch" id="invert" aria-label="Invert vertical look"></button>
+      </div>
+    </div>
+    <div class="options" id="displayOptions" hidden>
+      <div class="option wide">
+        <div class="optLabel" id="qualityLabel">Graphics quality</div>
+        <div class="segments" id="qualityList" role="group" aria-labelledby="qualityLabel"></div>
+        <small id="qualityHint" aria-live="polite"></small>
+      </div>
+      <div class="option">
+        <label for="fov">Field of view</label>
+        <div class="slide"><input id="fov" type="range" min="55" max="95" step="1"><output for="fov" id="fovValue"></output></div>
+      </div>
+      <div class="option">
+        <label for="cameraShake">Camera shake</label>
+        <button class="switch" id="cameraShake" aria-label="Camera shake"></button>
+      </div>
+    </div>
+    <div class="options" id="audioOptions" hidden>
+      <div class="option">
+        <label for="master">Game audio <kbd>M</kbd></label>
+        <button class="switch" id="master" aria-label="Game audio"></button>
+      </div>
+      <div class="option">
+        <label for="effects">Effects volume</label>
+        <div class="slide"><input id="effects" type="range" min="0" max="100" step="1"><output for="effects" id="effectsValue"></output></div>
+      </div>
+      <div class="option">
+        <label for="music">Music <kbd>N</kbd></label>
+        <button class="switch" id="music" aria-label="Music"></button>
+      </div>
+      <div class="option">
+        <label for="musicVolume">Music volume</label>
+        <div class="slide"><input id="musicVolume" type="range" min="0" max="100" step="1"><output for="musicVolume" id="musicVolumeValue"></output></div>
+      </div>
+      <button id="listen"></button>
+    </div>
+    <div class="settingsBar">
+      <button id="restore">Reset tab</button>
+      <button id="done" class="primary">Done <span>✓</span></button>
+    </div>
+  </main>
+</section>
+<section id="paused" class="screen sheet">
+  <main>
+    <div class="tag" id="pauseSetup"></div>
+    <h1>PAUSED</h1>
+    <p>
+      Personal best &nbsp;
+      <span id="best">0</span>
+      pts
+    </p>
+    <div class="line">
+      <button class="primary" id="resume">
+        Resume
+        <kbd>P</kbd>
+      </button>
+      <button id="pauseSettings">Settings</button>
+      <button data-help>Controls</button>
+      <button data-home>Main menu</button>
+    </div>
+    <small class="leave">Q &nbsp; Back to Game Vibes</small>
+  </main>
+</section>
+<section id="over" class="screen sheet">
+  <main>
+    <div class="tag">MISSION REPORT <span id="reportSetup"></span></div>
+    <h1 id="over-title"></h1>
+    <p class="desc" id="over-detail"></p>
+    <p id="over-best"></p>
+    <div class="line">
+      <button id="retry" class="primary">Retry roof <kbd>T</kbd></button>
+      <button class="primary" id="again">
+        Restart
+        <kbd>↵</kbd>
+      </button>
+      <button id="reportMaps">Maps</button>
+      <button data-home>Main menu</button>
+    </div>
+  </main>
+</section>
+<section id="help" class="screen sheet">
+  <main>
+    <div class="tag">FIELD MANUAL</div>
+    <h1>CONTROLS</h1>
+    <p id="objective"></p>
+    <dl>
+      <dt>
+        <kbd>WASD</kbd>
+        Move
+      </dt>
+      <dt>
+        <kbd>Mouse</kbd>
+        Look
+      </dt>
+      <dt>
+        <kbd>Shift</kbd>
+        Sprint
+      </dt>
+      <dt>
+        <kbd>LMB / F</kbd>
+        Fire
+      </dt>
+      <dt>
+        <kbd>Space</kbd>
+        Jump
+      </dt>
+      <dt>
+        <kbd>RMB / C</kbd>
+        Aim
+      </dt>
+      <dt>
+        <kbd>E</kbd>
+        Scan agents
+      </dt>
+      <dt>
+        <kbd>R</kbd>
+        Recharge
+      </dt>
+      <dt>
+        <kbd>M / N</kbd>
+        Audio / Music
+      </dt>
+      <dt>
+        <kbd>Esc / P</kbd>
+        Pause
+      </dt>
+    </dl>
+    <p class="dim">
+      Walk over diamonds to collect gear. Switch with 1–4 or the mouse wheel.<br />Arrow keys turn and move. Page Up and Page Down adjust aim.
+      <br />
+      Green crosses restore armor. Orange warnings signal incoming fire.
+    </p>
+    <button class="primary" id="back">
+      Back
+      <kbd>↵</kbd>
+    </button>
+  </main>
+</section>
+<div id="hud">
+  <div class="corner tl">
+    <svg id="radar" viewBox="-50 -50 100 100">
+      <circle r="47" fill="#081021a6" stroke="#dcefff66" />
+      <circle r="26" stroke="#dcefff40" fill="none" />
+      <path d="M0 -46V46M-46 0H46" stroke="#dcefff2d" />
+      <path d="M0 0L-31 -35Q0 -60 31 -35Z" fill="#c5eeff20" />
+      <g id="blips"></g>
+      <path d="M0 -5L4 4L0 2L-4 4Z" fill="white" />
+    </svg>
+    <div>
+      <div id="sector"></div>
+      <div id="task"></div>
+      <span id="count"></span>
+      &nbsp;
+      <span id="time"></span>
+    </div>
+  </div>
+  <div class="corner tr">
+    <div>
+      <div class="dim">SCORE</div>
+      <strong id="score"></strong><div id="trackName"></div>
+    </div>
+  </div>
+  <div id="enemies"></div>
+  <div id="marker"></div>
+  <div class="corner bl">
+    <div>
+      <div id="health">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 1H22V15L12 23L2 15ZM6 5V13L12 18L18 13V5Z" fill-rule="evenodd" />
+        </svg>
+        <span class="number" id="hp"></span>
+      </div>
+      <div class="track" id="life"><div></div></div>
+    </div>
+    <div>
+      <div class="weapon">
+        <kbd>E</kbd>
+        <span id="scan"></span>
+      </div>
+      <div id="energy" class="track"><div></div></div>
+    </div>
+  </div>
+  <div class="corner br">
+    <div>
+      <div id="slots"><kbd id="slot0">1</kbd><kbd id="slot1">2</kbd><kbd id="slot2">3</kbd><kbd id="slot3">4</kbd></div>
+      <div class="weapon" id="loadout"></div>
+      <span class="number" id="ammo"></span>
+      &nbsp; / &nbsp; ∞
+      <div class="track" id="cells"><div></div></div>
+    </div>
+  </div>
+  <div id="notice"></div>
+  <div id="incoming"></div>
+  <div id="kill"></div>
+  <div id="hint"></div>
+  <svg id="reticle" viewBox="-26 -26 52 52" fill="none" stroke="white" stroke-width="2">
+    <path id="cross" d="M-15 0H-8M8 0H15M0 -15V-8M0 8V15" />
+    <circle r="1.7" fill="var(--acid)" stroke="none" />
+    <path id="hit" d="M-13 -13L-6 -6M6 6L13 13M-13 13L-6 6M6 -6L13 -13" />
+  </svg>
+</div>

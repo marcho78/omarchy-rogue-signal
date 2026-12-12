@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.wav binary
+/index.html linguist-generated=true -diff
+/docs/play.html linguist-generated=true -diff
+src/three.min.js linguist-vendored=true -diff

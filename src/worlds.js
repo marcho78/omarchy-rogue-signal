@@ -118,7 +118,7 @@ function heavens({ root, j, d }) {
         col=mix(vec3(.044,.15,.12),vec3(.95,.9,.55),smoothstep(-.02,.54,n.y))*(.8+cloud*.8);
         col+=vec3(1.,.84,.34)*pow(max(dot(n,normalize(vec3(.40,.53,-1.))),0.),19.)*2.;
       #elif WORLD == 6
-        // Own My Datacenter: crisp arctic polar sky with dancing Aurora Borealis ribbons
+        // My Own Datacenter: crisp arctic polar sky with dancing Aurora Borealis ribbons
         col*=.42+.62*cloud;
         float wave=sin(n.x*5.2+clock*.35+cloud*3.5)*.14+cos(n.x*2.8-clock*.22)*.09;
         float ribbon=exp(-abs(n.y-.34-wave)*15.)*smoothstep(.05,.32,n.y);
@@ -262,7 +262,7 @@ function realmFloor(r) {
     c*=.8+.42*clamp((10.-v.x)*.06,0.,1.);
 
       #elif WORLD == 6
-        // Own My Datacenter: translucent frozen glacial blue-white ice with crystalline frost cracks
+        // My Own Datacenter: translucent frozen glacial blue-white ice with crystalline frost cracks
         float crack=smoothstep(.93,.99,abs(sin(v.x*1.7+large*9.)*cos(v.y*1.5-large*7.)));
         c=mix(vec3(.16,.34,.48),vec3(.38,.58,.72),large)*(.78+grit.b*.28);
         c*=mix(.58,1.,seam);
@@ -1249,8 +1249,8 @@ function biodome(r) {
   }
 }
 
-// World 6 (III-03): Own My Datacenter — arctic sub-zero glacial ice & frosted titanium
-// cryo-datacenter featuring OWN MY DATACENTER (ownmydatacenter.com).
+// World 6 (III-03): My Own Datacenter — arctic sub-zero glacial ice & frosted titanium
+// cryo-datacenter featuring MY OWN DATACENTER (myowndatacenter.com).
 function cryo(r) {
   const { stone: g, wild: w, root, d, shine: m } = r;
   const hw = arenaHalfW(r.index),
@@ -1290,7 +1290,7 @@ function cryo(r) {
     }
   }
   box(w, deepIce, 0, 2.0, hd + 0.8, hw * 2 + 3, 4.0, 1.5);
-  // Hero OWN MY DATACENTER banner mounted right above the Room 1 -> Room 2 bulkhead doorway!
+  // Hero MY OWN DATACENTER banner mounted right above the Room 1 -> Room 2 bulkhead doorway!
   const dcHero = group(w, 0, 10.6, 15.2);
   box(dcHero, titanium, 0, 0, -0.22, 16.6, 5.8, 0.45);
   box(dcHero, frostWhite, 0, 2.95, 0.05, 16.6, 0.09, 0.09);

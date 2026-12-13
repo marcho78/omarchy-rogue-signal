@@ -39,7 +39,7 @@ const worldDesktops = {
     theme: "theme-nord",
     label: "omarchy · hyprland · nord-ice",
     apps: [
-      ["Cryo-Rack", "❄", "#7dcfff", "infra", "ownmydatacenter.com\nRACK-01: -14 C\nSOVEREIGN BARE\nZERO CLOUD TAX"],
+      ["Cryo-Rack", "❄", "#7dcfff", "infra", "myowndatacenter.com\nRACK-01: -14 C\nSOVEREIGN BARE\nZERO CLOUD TAX"],
       ["Btop", "≋", "#88c0d0", "sys", "CPU ██████░░ 52%\nTEMP -12.8 C\nCOOLANT: MAX\nUPS: 100%"],
       ["Docker", "◫", "#81a1c1", "ops", "CONTAINER  STATUS\nlocal-ai   UP 99d\nrouter     UP 99d\npostgres   UP 99d"],
       ["Systemd", "❯_", "#a3be8c", "term", "$ systemctl status\n● cryo-vault.svc\n● omarchy-hypr\nDEFUSE READY"],

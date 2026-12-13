@@ -269,7 +269,7 @@ function dressMinion(o, j, m) {
       cyl(spine, m, s * 0.16, 1.28, -0.26, 0.06, 0.32, "y", 8);
     }
   } else if (j === 6) {
-    // Own My Datacenter Frost-Guard Trooper: angular ice-crest helm & frosty shoulder shards
+    // My Own Datacenter Frost-Guard Trooper: angular ice-crest helm & frosty shoulder shards
     const iceMat = standard(0x88e4ff, 0.3, 0.15);
     mesh(head, gemGeo, m, 0, 0.28, 0, 0.06, 0.22, 0.12);
     for (const s of [-1, 1]) mesh(spine, gemGeo, iceMat, s * 0.44, 1.44, 0, 0.15, 0.32, 0.16).rotation.z = -s * 0.45;

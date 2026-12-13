@@ -31,13 +31,13 @@ Each Chapter II sector spans `60 × 64 m` with multi-lane cover, shootable **EMP
 
 ### Chapter III · Community Frontier
 
-Press **C** from the title screen (or use **#chapter=3**) to deploy into nine distinct biomes featuring community banners (**Nix FM Agentic Radio**, **SMF Works Labs**, **Own My Datacenter**, **Oma Launcher** / `@simonschubert`, **Chronara.ai**, **Sunday Builders Club**, **Wired Differently** / Lee Shand, **Pirate.Moo** / `@apiratemoo`, **DHH** / `@dhh`, `@timsonner`, `@ncfrontiersman` Wes Grimes, `@sublimecoder` Jared Smith, `@calledtocnstrct`, `@MichaelGannotti`, `@jasona`, `@dugs`, `@JamesTervit`, `@devsec_ai`), satire billboards, proximity blast mines, unique villains/bosses, and authentic **Omarchy Hyprland** laptop challenges on every map:
+Press **C** from the title screen (or use **#chapter=3**) to deploy into nine distinct biomes featuring community banners (**Nix FM Agentic Radio**, **SMF Works Labs**, **My Own Datacenter**, **Oma Launcher** / `@simonschubert`, **Chronara.ai**, **Sunday Builders Club**, **Wired Differently** / Lee Shand, **Pirate.Moo** / `@apiratemoo`, **DHH** / `@dhh`, `@timsonner`, `@ncfrontiersman` Wes Grimes, `@sublimecoder` Jared Smith, `@calledtocnstrct`, `@MichaelGannotti`, `@jasona`, `@dugs`, `@JamesTervit`, `@devsec_ai`), satire billboards, proximity blast mines, unique villains/bosses, and authentic **Omarchy Hyprland** laptop challenges on every map:
 
 | World | Boss & Enemies | Banner & Challenge | Music |
 | --- | --- | --- | --- |
 | Signal Canyon | Signal Warlord · Desert Scavengers | Nix FM Agentic Radio (`radio.nixfred.com`) · Blast Door Override | Nix FM Signal · 128 BPM |
 | SMF Labs Biodome | Dr. Spore · Hazmat Lab Drones | SMF Works Labs (`smfworks.com`) · Bio-Airlock Override | Agentic Bloom · 136 BPM |
-| Own My Datacenter | Cryo Warden · Frost-Guard Troopers | Own My Datacenter (`ownmydatacenter.com`) · Cryo Logic Bomb | Sub-Zero Rack · 148 BPM |
+| My Own Datacenter | Cryo Warden · Frost-Guard Troopers | My Own Datacenter (`myowndatacenter.com`) · Cryo Logic Bomb | Sub-Zero Rack · 148 BPM |
 | Oma Sky-Deck | Launcher Prime · Widget Drones | Oma Launcher (`@simonschubert`) · Sky-Dock Override | Oma Hyperlaunch · 140 BPM |
 | Chronara Quantum Vault | Quantum Arbiter · Algo-Sentinels | Chronara.ai (`chronara.io` · Bridging AI, Finance and Quantum) · Quantum Ledger Bomb | Quantum Arbitrage · 154 BPM |
 | Sunday Builders Club | Ship-It Sentinel · Maker Bots | Sunday Builders Club · `wireddifferently.dev` (Lee Shand) · Builders Roll Call · Sunday Deploy Gate | Sunday Sunrise · 124 BPM |

@@ -123,7 +123,7 @@ function refreshSetup() {
   $("mapInfo").textContent = third
     ? d
       ? d.objective + "   /   ♫ " + tracks[selectedMap].name
-      : "Battle unique bosses across Nix FM Canyon, SMF Labs Biodome, Own My Datacenter, Oma Sky-Deck, Chronara Quantum Vault, Sunday Builders Club, Red Team Fortress, DHH Omarchy Circuit and DevSec Citadel."
+      : "Battle unique bosses across Nix FM Canyon, SMF Labs Biodome, My Own Datacenter, Oma Sky-Deck, Chronara Quantum Vault, Sunday Builders Club, Red Team Fortress, DHH Omarchy Circuit and DevSec Citadel."
     : second
       ? d
         ? d.objective + "   /   ♫ " + tracks[selectedMap].name

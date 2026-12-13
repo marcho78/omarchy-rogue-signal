@@ -406,9 +406,9 @@ const communityPrints = [
   },
   {
     tag: "SOVEREIGN INFRA",
-    line1: "OWN MY",
+    line1: "MY OWN",
     line2: "DATACENTER",
-    sub: "OWNMYDATACENTER.COM",
+    sub: "MYOWNDATACENTER.COM",
     accent: 0x62e1ff,
     ink: 0x09162a,
     icon: "rack",

@@ -208,8 +208,15 @@ check(
   "campaign completion through both desktops and four portals on Normal",
 );
 check(
-  `returnToMenu();press("KeyC");draw(.016);panel==="maps"&&selectedMap===COMMUNITY&&level===12&&targetCount()===communityCount&&mapButtons.length===10&&communityPrints.length===24&&["NIXFRED","SMFWORKS.COM","OWNMYDATACENTER","OMA LAUNCHER","CHRONARA.IO","SUNDAY BUILDERS CLUB","WIREDDIFFERENTLY.DEV","LEE SHAND","@DHH","@APIRATEMOO","@TIMSONNER","@SIMONSCHUBERT","@NCFRONTIERSMAN","@SUBLIMECODER","@CALLEDTOCNSTRCT","@MICHAELGANNOTTI","@JASONA","@DUGS","@JAMESTERVIT","@DEVSEC_AI","@COMPILETHINGS","AGENTIC RABBIT","@MARK_K","MARK KRETSCHMANN","AI BREAKING NEWS","JOIN OMARCHY X CHAT"].every(k=>communityPrints.some(p=>(p.tag+" "+p.line1+" "+p.line2+" "+p.sub).includes(k)))`,
+  `returnToMenu();press("KeyC");draw(.016);panel==="maps"&&selectedMap===COMMUNITY&&level===12&&targetCount()===communityCount&&mapButtons.length===10&&communityPrints.length===24&&["NIXFRED","SMFWORKS.COM","MYOWNDATACENTER","OMA LAUNCHER","CHRONARA.IO","SUNDAY BUILDERS CLUB","WIREDDIFFERENTLY.DEV","LEE SHAND","@DHH","@APIRATEMOO","@TIMSONNER","@SIMONSCHUBERT","@NCFRONTIERSMAN","@SUBLIMECODER","@CALLEDTOCNSTRCT","@MICHAELGANNOTTI","@JASONA","@DUGS","@JAMESTERVIT","@DEVSEC_AI","@COMPILETHINGS","AGENTIC RABBIT","@MARK_K","MARK KRETSCHMANN","AI BREAKING NEWS","JOIN OMARCHY X CHAT"].every(k=>communityPrints.some(p=>(p.tag+" "+p.line1+" "+p.line2+" "+p.sub).includes(k)))`,
   "Chapter III Community Frontier exposes all 9 worlds and every community/builder poster",
+);
+check(
+  `zones[14].name === "My Own Datacenter" &&
+    communityPrints.some(p => p.line1 + " " + p.line2 === zones[14].name.toUpperCase() &&
+      p.sub === "MYOWNDATACENTER.COM") &&
+    worldDesktops.cryo.apps.some(app => app[4].startsWith("myowndatacenter.com\\n"))`,
+  "My Own Datacenter has the correct map name, billboard and laptop credit",
 );
 check(
   `returnToMenu();$("chapterThree").click();selectMap(12);$("mapDeploy").click();draw(.016);

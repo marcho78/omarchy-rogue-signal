@@ -457,7 +457,7 @@ const chapterThree = [
   },
   {
     // 50m × 88m 3-room indoor/outdoor sub-zero server facility separated by bulkhead walls + 2nd-floor steel mezzanine
-    name: "Own My Datacenter",
+    name: "My Own Datacenter",
     color: "#62e1ff",
     fog: 0x10283d,
     skyTop: 0x051124,

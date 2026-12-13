@@ -6,11 +6,19 @@
 
 A single-player first-person shooter built for the Omarchy community by [DevSecAI](https://x.com/devsec_ai). Start on the rain-slick roof of Relay Nine, hunt 56 rogue androids and reach the extraction gate at Kernel Spire.
 
-**Chapter II · Null Protocol** takes you beyond the city. Cross the desert under an eclipse, find a path through the Spore Choir, descend into Pelagic Vault and face the Null Sovereign beneath a black hole. Four new bosses lead a force of 26 rogues. Red Siphons heal their boss and drop a prism that can fight for you.
+**Chapter I · Rooftops** links eight districts in a continuous run. Look for the tickers under the Glass Exchange roof, the lanterns above the market, and the northern lights over Aurora Array.
 
-![Sunfall, Spore Choir, Pelagic Vault and Event Horizon in the game](previews/Null-Protocol.jpg)
+![Eight rooftop districts from Relay Nine to Kernel Spire](previews/Rooftops.jpg)
 
-All 12 maps have original soundtracks. Three.js renders the worlds, animated binary silhouettes and androids from code. Web Audio synthesizes the music and effects. The [Omarchy laptop puzzle](previews/Logic-Bomb.jpg) runs entirely inside the game.
+**Chapter II · Null Protocol** takes you deep into four larger corrupted Omarchy sectors (`60 × 64 m`). Fight through the sunken **Neon Undercity**, push across the overgrown **Bio-Server Grove**, breach the submerged **Cooling Vault** and face the Null Sovereign inside the **Null Mainframe**. Four bosses lead 26 spread-out rogues across dense multi-lane cover, shootable EMP power cores, boost vents, destructible shield pylons and flank weapon caches. Red Siphons tether and repair their boss, and drop a prism that fights alongside you.
+
+![Neon Undercity, Bio-Server Grove, Cooling Vault and Null Mainframe in the game](previews/Null-Protocol.jpg)
+
+**Chapter III · Community Frontier** adds nine radically distinct community worlds with unique villains, satire & community builder banners (**Nix FM Agentic Radio**, **SMF Works Labs**, **Own My Datacenter**, **Oma Launcher** / `@simonschubert`, **Chronara.ai**, **Sunday Builders Club**, **Wired Differently** / Lee Shand, **Pirate.Moo** / `@apiratemoo`, **DHH** / `@dhh`, `@timsonner`, `@ncfrontiersman`, `@sublimecoder`, `@calledtocnstrct`, `@MichaelGannotti`, `@jasona`, `@dugs`, `@JamesTervit`, `@devsec_ai`), proximity blast mines, throwable Frag Bombs (**V**), and an authentic **Tokyo Night Omarchy Hyprland** laptop desktop challenge.
+
+![The nine Community Frontier maps from Signal Canyon to DevSec Citadel](previews/Community-Frontier.jpg)
+
+[Compare all 21 maps](previews/All-Maps.jpg). Each has its own lighting, materials and synthesized soundtrack. Three.js renders the worlds, shaded binary androids and bespoke villains from code. Web Audio synthesizes the music and effects. The [Tokyo Night Omarchy laptop](previews/Logic-Bomb.jpg) runs entirely inside the game.
 
 ## Play
 
@@ -34,11 +42,12 @@ xdg-open index.html
 | --- | --- |
 | **Enter** · Play campaign | Start at Relay Nine and carry gear through all eight rooftops. |
 | **B** · Null Protocol | Start the second chapter or pick one of its four worlds. |
+| **C** · Community Frontier | Start Chapter III across Signal Canyon, SMF Labs Biodome, Own My Datacenter, Oma Sky-Deck, Chronara Quantum Vault, Sunday Builders Club, Red Team Fortress, DHH Omarchy Circuit and DevSec Citadel. |
 | **L** · Maps | Preview a district, select it with the arrow keys and press Enter to deploy. |
 | **O** · Settings | Choose Easy, Normal, Hard or Nightmare. Adjust graphics, camera motion and sound. |
 | **/** · Controls | Review bindings and keyboard alternatives. |
 
-Move with **WASD**, look with the mouse, and press **E** to scan. In Null Protocol, use **G** for stasis, **Q** to dash and **X** to interact. Clear the objectives and walk through the green portal. **Esc** pauses the run. See the [player guide](PLAYING.md) for controls, checkpoints, scoring and troubleshooting.
+Move with **WASD**, look with the mouse, and press **E** to scan. In Chapters II & III, use **G** for stasis, **V** for frag bombs, **Q** to dash and **X** to interact. Clear the objectives and walk through the green portal. **Esc** pauses the run. See the [player guide](PLAYING.md) for controls, checkpoints, scoring and troubleshooting.
 
 ![Relay Nine with the Installed in seconds banner, We can fix everything billboard and Omarchy gate](previews/Rooftop-Posters.png)
 

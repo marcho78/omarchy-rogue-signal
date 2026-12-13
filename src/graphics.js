@@ -281,11 +281,11 @@ void main(){
   { px: u(new T.Vector2()), source: u(null), cutoff: u(0) },
 );
 const grade = post(
-  `varying vec2 v;uniform sampler2D base,b1,b2,b3,b4;uniform float clock,hurt,scan,flash;
+  `varying vec2 v;uniform sampler2D base,b1,b2,b3,b4;uniform float clock,hurt,scan,flash,bloom;
 void main(){
  vec2 q=v-.5;float r=dot(q,q);
  vec3 c=texture2D(base,v).rgb;
- c+=.148*texture2D(b1,v).rgb+.183*texture2D(b2,v).rgb+.212*texture2D(b3,v).rgb+.252*texture2D(b4,v).rgb;
+ c+=bloom*(.148*texture2D(b1,v).rgb+.183*texture2D(b2,v).rgb+.212*texture2D(b3,v).rgb+.252*texture2D(b4,v).rgb);
  c*=1.02-.95*r;
  c+=flash*.03*vec3(1.,.4,.13);
  c+=r*r*vec3(5.,.018,.008)*hurt;
@@ -294,7 +294,7 @@ void main(){
  c=pow(clamp(c,0.,1.),vec3(.46));
  c+=vec3(.011,.018,.043)*(1.-c);
  float n=fract(52.982*fract(dot(gl_FragCoord.xy+clock,vec2(.06711056,.00583715))));
- gl_FragColor=vec4(c+(n-.5)*.03,1.);
+ gl_FragColor=vec4(c+(n-.5)*(.01+.02*bloom),1.);
 }`,
   {
     base: u(main.texture),
@@ -303,6 +303,7 @@ void main(){
     b3: u(low[2].texture),
     b4: u(low[3].texture),
     clock: tick,
+    bloom:u(1),
     hurt: u(0),
     scan: u(0),
     flash: u(0),
@@ -328,21 +329,28 @@ function resized() {
   lens.aspect = camera.aspect;
   lens.updateProjectionMatrix();
 }
+// Tiny surface details are visible to the main camera. The half-resolution
+// mirror only needs the larger pieces that establish an actor's silhouette.
+const actorDetailLayer = 1;
+camera.layers.enable(actorDetailLayer);
 renderer.autoClear = false;
 function renderGame() {
   const title = hero.visible;
-  if (!title && !chapter() && quality !== "Fast") {
+  if (!title && lightRig.gloss && quality !== "Fast") {
+    const floor = chapter() ? activeRealm()?.ground : deck;
+    const hadRain = rain.visible;
     reflected.copy(camera);
+    if (quality !== "Ultra") reflected.layers.disable(actorDetailLayer);
     reflected.position.y *= -1;
     reflected.rotation.set(-camera.rotation.x, camera.rotation.y, -camera.rotation.z, "YXZ");
-    deck.visible = false;
+    if (floor) floor.visible = false;
     rain.visible = false;
     renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(mirror);
     renderer.clear();
     renderer.render(scene, reflected);
-    deck.visible = true;
-    rain.visible = true;
+    if (floor) floor.visible = true;
+    rain.visible = hadRain;
   }
   renderer.shadowMap.autoUpdate = !title;
   renderer.setRenderTarget(main);
@@ -432,7 +440,14 @@ const echoMat = new T.ShaderMaterial({
 });
 function registerEcho(root) {
   root.traverse((part) => {
-    if (!part.isMesh || !part.material.isMeshStandardMaterial) return;
+    if (!part.isMesh) return;
+    const geometry = part.geometry;
+    if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+    if (geometry.boundingSphere.radius * Math.max(part.scale.x, part.scale.y, part.scale.z) < .255) {
+      part.layers.set(actorDetailLayer);
+      part.castShadow = false;
+    }
+    if (!part.material.isMeshStandardMaterial && !part.material.uniforms?.frost) return;
     const proxy = mesh(echoes, part.geometry, echoMat);
     proxy.matrixAutoUpdate = proxy.matrixWorldAutoUpdate = false;
     proxy.matrixWorld = part.matrixWorld;

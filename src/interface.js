@@ -1,6 +1,7 @@
 const clockText = (t) =>
   String(Math.floor(t / 60)).padStart(2, "0") + "∶" + String(Math.floor(t % 60)).padStart(2, "0");
-const pickups = [];
+const pickups = [],
+  coreBlips = [];
 let sensitivity = clamp(Number(saved.get("sensitivity", 1)) || 1, 0.5, 2),
   lastState = "",
   lastSound,
@@ -137,6 +138,19 @@ function initUI() {
     $("blips").append(plus);
     pickups.push({ plus, m });
   }
+  for (let i = 0; i < 4; i++) {
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    dot.setAttribute("x", "-2.2");
+    dot.setAttribute("y", "-2.2");
+    dot.setAttribute("width", "4.4");
+    dot.setAttribute("height", "4.4");
+    dot.setAttribute("fill", "#ff9d42");
+    dot.setAttribute("stroke", "#45f2ff");
+    dot.setAttribute("stroke-width", "0.9");
+    dot.style.display = "none";
+    $("blips").append(dot);
+    coreBlips.push(dot);
+  }
   for (let i = 0; i < maxAgents; i++) {
     const node = document.createElement("div");
     node.className = "enemy";
@@ -165,7 +179,7 @@ function hud() {
     a.style.background = c;
   }
   $("sector").textContent = chapter()
-    ? (singleRoof() ? "" : mapNumber(relativeZone(level)) + "   ") + sectors[level]
+    ? (singleRoof() ? "" : mapNumber(chapterLocalZone(level)) + "   ") + sectors[level]
     : singleRoof()
       ? sectors[level] + "  /  " + difficulty().name
       : mapNumber(level) + " / " + mapNumber(lastRoof) + "   " + sectors[level];
@@ -200,14 +214,33 @@ function hud() {
   $("hit").style.stroke = headHit ? orange : "#fff";
   let c = Math.cos(P.yaw),
     s = Math.sin(P.yaw);
+  const radarScale = chapter() ? 1.04 : 1.51,
+    radarMax = chapter() ? 42 : 28;
   for (const { plus, m } of pickups) {
     let v = m.position.clone().sub(P.pos);
-    plus.style.display = m.visible && P.hp < 100 && v.length() < 29 ? "" : "none";
+    plus.style.display = m.visible && P.hp < 100 && v.length() < radarMax + 1 ? "" : "none";
     plus.setAttribute(
       "transform",
-      "translate(" + 1.51 * (c * v.x - s * v.z) + " " + 1.51 * (c * v.z + s * v.x) + ")",
+      "translate(" + radarScale * (c * v.x - s * v.z) + " " + radarScale * (c * v.z + s * v.x) + ")",
     );
   }
+  const realmCores = chapter() ? activeRealm().cores : [];
+  coreBlips.forEach((dot, i) => {
+    const core = realmCores[i];
+    if (!core || !core.active) {
+      dot.style.display = "none";
+      return;
+    }
+    const dx = core.x - P.pos.x,
+      dz = core.z - P.pos.z,
+      dist = Math.hypot(dx, dz);
+    const factor = radarScale * Math.min(1, radarMax / Math.max(1, dist));
+    dot.style.display = "";
+    dot.setAttribute(
+      "transform",
+      "translate(" + factor * (c * dx - s * dz) + " " + factor * (c * dz + s * dx) + ") rotate(45)",
+    );
+  });
   marks.forEach(({ node, dot }, i) => {
     const a = agents[i],
       showMark = a && a.hp > 0;
@@ -215,8 +248,8 @@ function hud() {
     dot.style.display = "none";
     if (!showMark) return;
     const v = a.p.clone().sub(P.pos);
-    let factor = 1.51 * Math.min(1, 28 / v.length());
-    if (scanTime > 0 || a.seen || active <= 2 || v.length() < 9) {
+    let factor = radarScale * Math.min(1, radarMax / Math.max(1, v.length()));
+    if (scanTime > 0 || a.seen || active <= 2 || v.length() < (chapter() ? 13 : 9)) {
       dot.style.display = "";
       dot.setAttribute("cx", (c * v.x - s * v.z) * factor);
       dot.setAttribute("cy", (c * v.z + s * v.x) * factor);
@@ -284,23 +317,32 @@ function draw(dt) {
   }
   if (state === "playing" || title) tick.value += dt;
   const t = tick.value;
-  const preview = title && (singleRoof() || selectedMap === PROTOCOL) && browsingMaps();
+  const preview =
+    title && (singleRoof() || selectedMap === PROTOCOL || selectedMap === COMMUNITY) && browsingMaps();
   drawDischarges(title);
   if (chapter()) animateRealm(t, dt);
-  else animateDistrict(t);
+  else {
+    blendRooftops(dt);
+    animateDistrict(t);
+  }
   animateCaches(t, title);
   for (const a of agents) a.o.visible = !title && a.dead < 1.66;
   for (const a of medkits) if (title) a.visible = false;
   hero.visible = haloLight.visible = title && !preview;
   rig.visible = !title;
   world.visible = deck.visible = !chapter() && (!title || preview);
-  sky.visible = rain.visible = !chapter();
-  deck.material.uniforms.simple.value = quality === "Fast";
+  sky.visible = !chapter();
+  rain.visible = chapter() ? region().kind === "undercity" : roofDesigns[districts[level].label].rain;
+  deck.material.uniforms.simple.value = !lightRig.gloss || quality === "Fast";
   if (preview) {
     // Frame the selected landmark to the right of the menu as the camera drifts.
-    const x = Math.sin(t * 0.17) * 2.6;
+    const x = Math.sin(t * 0.17) * (chapter() ? 3.8 : 2.6);
     const height = zones[level].previewHeight ?? 5.25;
-    camera.position.set(x, height + 0.25 * Math.cos(t * 0.26), roofZ(level) + 16);
+    camera.position.set(
+      x,
+      height + 0.25 * Math.cos(t * 0.26),
+      roofZ(level) + (chapter() ? arenaHalfD(level) - 7 : 16),
+    );
     camera.rotation.set(
       zones[level].previewPitch ?? -0.03 * height,
       Math.atan2(x, 31) + Math.atan(0.175 * camera.aspect),
@@ -308,7 +350,7 @@ function draw(dt) {
       "YXZ",
     );
     camera.fov = zones[level].previewFov ?? 57;
-    sun.position.z = roofZ(level) - 27;
+    sun.position.z = roofZ(level) + lightRig.z;
     sun.target.position.z = roofZ(level);
   } else if (title) {
     camera.position.set(0, 10, 11);
@@ -333,9 +375,13 @@ function draw(dt) {
     camera.position.copy(eyes());
     camera.position.y += 0.026 * Math.cos(walk * 2) * bob * sway;
     camera.rotation.set(P.pitch + kick * 0.018, P.yaw, -0.007 * rock * sway - 0.007 * turn, "YXZ");
-    camera.fov = fieldOfView + 5 * run - (fieldOfView - arsenal[slot].zoom) * ads;
+    camera.fov =
+      fieldOfView +
+      5 * run +
+      (chapter() ? 7 * clamp(dashTime * 8 + ventBoost) : 0) -
+      (fieldOfView - arsenal[slot].zoom) * ads;
     lens.fov = 59;
-    sun.position.z = P.pos.z - 27;
+    sun.position.z = P.pos.z + lightRig.z;
     sun.target.position.z = P.pos.z;
     turn = damp(turn, 0, 11, dt);
     rig.position.set(
@@ -386,7 +432,7 @@ function draw(dt) {
 
 // A filtered stereo bed built once after a user gesture. Its gain follows the
 // game state so leaving a round or muting it also silences the background.
-let ambience;
+let ambience, ambienceEQ;
 function weatherAudio() {
   if (!_audio || _audio.state !== "running") return;
   if (!ambience) {
@@ -405,15 +451,30 @@ function weatherAudio() {
     let source = ctx.createBufferSource();
     source.buffer = buffer;
     source.loop = true;
-    const eq = ctx.createBiquadFilter();
-    eq.type = "lowpass";
-    eq.frequency.value = 3500;
+    ambienceEQ = ctx.createBiquadFilter();
+    ambienceEQ.type = "lowpass";
+    ambienceEQ.frequency.value = 3500;
     ambience = ctx.createGain();
     ambience.gain.value = 0;
-    source.connect(eq).connect(ambience).connect(effectsOutput());
+    source.connect(ambienceEQ).connect(ambience).connect(effectsOutput());
     source.start();
   }
-  const volume = _muted || state !== "playing" || chapter() ? 0 : level === 1 ? 0.107 : 0.185;
+  const rz = relativeZone(level);
+  const freq = chapter()
+    ? ([950, 620, 320, 460, 1450, 760, 1850, 1620, 540, 1180, 720, 1340, 420][rz] ?? 950)
+    : 3500;
+  if (ambienceEQ && ambienceEQ.lastFreq !== freq) {
+    ambienceEQ.lastFreq = freq;
+    ambienceEQ.frequency.setTargetAtTime(freq, _audio.currentTime, 0.18);
+  }
+  const volume =
+    _muted || state !== "playing"
+      ? 0
+      : chapter()
+        ? ([0.135, 0.095, 0.145, 0.115, 0.15, 0.09, 0.145, 0.115, 0.125, 0.105, 0.135, 0.14, 0.11][rz] ?? 0.12)
+        : level === 1
+          ? 0.107
+          : 0.185;
   if (ambience.lastVolume === volume) return;
   ambience.lastVolume = volume;
   ambience.gain.setTargetAtTime(volume, _audio.currentTime, 0.089);

@@ -5,48 +5,182 @@
     <span id="order"></span>
   </div>
   <div id="bombAlert" hidden></div>
+  <div id="worldMutator" hidden></div>
   <div id="abilities">
-    <span id="prismStatus" hidden></span><kbd>G</kbd> <b id="abilityG"></b> <kbd>Q</kbd>
-    <b id="abilityQ"></b>
+    <span id="prismStatus" hidden></span><kbd>G</kbd> <b id="abilityG"></b> <kbd>V</kbd>
+    <b id="abilityV"></b> <kbd>Q</kbd> <b id="abilityQ"></b>
   </div>
 </div>
-<section id="desktop" hidden aria-label="Omarchy desktop" role="dialog" aria-modal="true">
+<section id="desktop" hidden aria-label="Omarchy Hyprland Tokyo Night desktop" role="dialog" aria-modal="true">
   <div id="bezel">
-    <div class="waybar">
-      <span
-        ><svg viewBox="0 0 27 27" width="21" height="21" fill="currentColor">
-          <path
-            d="M0 0h27v27H17v-2h8V2H14.5v3h-2V2H2v10.5h2V4h10.5v2H6v15h15V6h-3V4h5v19h-8.5v4H0zm2 14.5V25h10.5v-2H4v-8.5Z"
-            fill-rule="evenodd"
-          />
-        </svg>
-        <b>1</b> 2　3　4　5</span
-      >
-      <strong>Omarchy　/　Hyprland</strong><span>◈　♬　▰ 100%</span>
-    </div>
-    <div id="deskGrid">
-      <aside id="deskTerminal">
-        <header>●　●　●　&nbsp; devsecai@omarchy</header>
-        <main>
-          <div class="prompt">❯ &nbsp; rogue-signal &nbsp; <span>~/vault</span></div>
-          <h2>Logic bomb</h2>
-          <div id="logicClock"></div>
-          <div>Match this window order</div>
-          <div id="pattern">
-            <b id="pattern0"></b><b id="pattern1"></b><b id="pattern2"></b><b id="pattern3"></b
-            ><b id="pattern4"></b><b id="pattern5"></b>
-          </div>
-          <p id="tileHelp"></p>
-          <div id="progressText"></div>
-        </main>
-      </aside>
-      <div id="tiling">
-        <button id="app0"></button><button id="app1"></button><button id="app2"></button>
-        <button id="app3"></button><button id="app4"></button><button id="app5"></button>
+    <div id="deskScreen">
+      <svg id="omarchyWall" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="omSky" x1="0.1" y1="0" x2="0.82" y2="0.62">
+            <stop offset="0%" stop-color="#3c1b7e" />
+            <stop offset="32%" stop-color="#7c2396" />
+            <stop offset="62%" stop-color="#d9388c" />
+            <stop offset="86%" stop-color="#ff6676" />
+            <stop offset="100%" stop-color="#ffb85c" />
+          </linearGradient>
+          <radialGradient id="omSun" cx="76%" cy="49%" r="36%">
+            <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.96" />
+            <stop offset="22%" stop-color="#ffba63" stop-opacity="0.82" />
+            <stop offset="52%" stop-color="#ff5a7d" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#7c2396" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="omFarHill" x1="0" y1="0" x2="1" y2="0.3">
+            <stop offset="0%" stop-color="#8b349e" />
+            <stop offset="55%" stop-color="#c64b99" />
+            <stop offset="100%" stop-color="#f26b8c" />
+          </linearGradient>
+          <linearGradient id="omMidLeft" x1="0" y1="0" x2="1" y2="0.8">
+            <stop offset="0%" stop-color="#692089" />
+            <stop offset="60%" stop-color="#8c2586" />
+            <stop offset="100%" stop-color="#3f1463" />
+          </linearGradient>
+          <linearGradient id="omNearLeft" x1="0" y1="0" x2="0.9" y2="1">
+            <stop offset="0%" stop-color="#7c1d7e" />
+            <stop offset="48%" stop-color="#471263" />
+            <stop offset="100%" stop-color="#1f0e3f" />
+          </linearGradient>
+          <linearGradient id="omNearRight" x1="0.1" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3d145f" />
+            <stop offset="55%" stop-color="#22104a" />
+            <stop offset="100%" stop-color="#140c30" />
+          </linearGradient>
+          <linearGradient id="omRoad" x1="0.65" y1="0" x2="0.35" y2="1">
+            <stop offset="0%" stop-color="#ffbb74" />
+            <stop offset="24%" stop-color="#f05a98" />
+            <stop offset="62%" stop-color="#8d248a" />
+            <stop offset="100%" stop-color="#33155c" />
+          </linearGradient>
+          <linearGradient id="omRoadEdge" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#fff0a8" />
+            <stop offset="55%" stop-color="#ffb664" />
+            <stop offset="100%" stop-color="#ff6e88" />
+          </linearGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#omSky)" />
+        <rect width="1600" height="580" fill="url(#omSun)" />
+        <!-- Sweeping sunset cloud ribbons -->
+        <path d="M160,-10 C320,165 560,255 860,275 C640,210 470,115 395,-10 Z" fill="#ff6b85" opacity="0.32" />
+        <path d="M510,-10 C600,155 815,245 1085,175 C945,145 780,82 700,-10 Z" fill="#ff5484" opacity="0.34" />
+        <path d="M960,18 C1050,150 1205,220 1440,145 C1290,140 1160,82 1085,0 Z" fill="#ff7684" opacity="0.36" />
+        <path d="M20,175 C280,255 610,315 1030,295 C720,335 350,310 0,245 Z" fill="#ff8482" opacity="0.22" />
+        <path d="M890,265 C1060,240 1290,255 1600,180 L1600,265 C1320,312 1080,305 890,265 Z" fill="#ffb86b" opacity="0.24" />
+        <!-- Distant misty mountain ranges -->
+        <path d="M0,415 Q165,365 315,370 Q485,392 655,442 Q780,416 905,436 Q1040,472 1190,454 Q1380,432 1600,355 L1600,620 L0,620 Z" fill="url(#omFarHill)" opacity="0.72" />
+        <path d="M0,455 Q190,425 385,468 Q575,512 780,534 Q900,520 1010,518 Q1190,468 1390,415 L1600,360 L1600,690 L0,690 Z" fill="url(#omMidLeft)" opacity="0.88" />
+        <!-- Rolling foreground hills -->
+        <path d="M0,512 Q215,542 440,602 Q675,658 910,676 L885,900 L0,900 Z" fill="url(#omNearLeft)" />
+        <path d="M0,655 Q235,692 490,775 Q680,825 790,900 L0,900 Z" fill="#2b104c" opacity="0.82" />
+        <path d="M1600,382 Q1445,455 1295,552 Q1155,638 1045,705 L1080,900 L1600,900 Z" fill="url(#omNearRight)" />
+        <!-- Glowing winding sunset highway -->
+        <path d="M975,495 C935,515 905,532 955,558 C1018,590 1068,612 970,655 C865,698 945,738 1110,795 C1240,840 1260,872 1215,900 L285,900 C595,826 835,786 985,738 C1065,712 910,685 895,650 C882,620 995,595 960,564 C925,534 915,516 960,494 Z" fill="url(#omRoad)" />
+        <!-- Radiant golden right road rim + dashed centerline -->
+        <path d="M978,496 C944,515 920,533 968,559 C1032,592 1082,616 988,658 C886,704 975,744 1142,802 C1222,830 1236,868 1196,900" fill="none" stroke="url(#omRoadEdge)" stroke-width="11" stroke-linecap="round" opacity="0.92" />
+        <path d="M962,496 C912,519 918,537 952,566 C985,594 872,620 886,652 C902,688 1042,714 962,740 C815,786 580,828 290,900" fill="none" stroke="#c868e8" stroke-width="5" opacity="0.62" />
+        <path d="M968,504 C928,524 926,540 960,564 C1002,594 940,624 934,654 C926,694 1068,730 1052,772 C1034,820 865,860 725,900" fill="none" stroke="#ffd882" stroke-width="4.5" stroke-dasharray="22 24" stroke-linecap="round" opacity="0.86" />
+        <!-- Silhouette stag on left ridge -->
+        <g fill="#1d0b3a" transform="translate(292,586) scale(0.85)">
+          <ellipse cx="14" cy="14" rx="11" ry="5.5" />
+          <path d="M6,16 L4,30 M10,16 L9,29 M19,16 L21,30 M23,15 L25,29 M21,12 L27,2 L31,3 M26,3 L24,-6 M26,2 L31,-5" stroke="#1d0b3a" stroke-width="2.4" stroke-linecap="round" />
+        </g>
+        <!-- Pine tree silhouettes on right slope -->
+        <g fill="#110829">
+          <polygon points="1185,688 1198,632 1211,688" />
+          <polygon points="1212,692 1228,618 1244,692" />
+          <polygon points="1240,685 1255,626 1270,685" />
+          <polygon points="1272,695 1290,602 1308,695" />
+          <polygon points="1312,684 1326,625 1340,684" />
+        </g>
+        <!-- Roadside chevron sign on right curve -->
+        <g transform="translate(1372,708)">
+          <rect x="7" y="24" width="3.5" height="62" fill="#120929" />
+          <rect x="0" y="0" width="18" height="26" rx="2" fill="#231246" stroke="#c88c96" stroke-width="1.2" />
+          <polyline points="12,6 6,13 12,20" fill="none" stroke="#ffcf82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </svg>
+      <div class="waybar">
+        <div class="wbLeft">
+          <svg class="wbLogo" viewBox="0 0 27 27" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path
+              d="M0 0h27v27H17v-2h8V2H14.5v3h-2V2H2v10.5h2V4h10.5v2H6v15h15V6h-3V4h5v19h-8.5v4H0zm2 14.5V25h10.5v-2H4v-8.5Z"
+              fill-rule="evenodd"
+            />
+          </svg>
+          <span class="wsList">
+            <b class="wsActive" title="Workspace 1">▲</b><span>2</span><span>3</span><span>4</span><span>5</span>
+          </span>
+        </div>
+        <div class="wbCenter">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M3 6h7v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6zm7 1h2a1.5 1.5 0 0 1 0 3h-2M5 3v1.5M8 3v1.5" />
+          </svg>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M8 2.5a4 4 0 0 0-4 4v2.8L2.8 11h10.4L12 9.3V6.5a4 4 0 0 0-4-4zm-1.4 10a1.5 1.5 0 0 0 2.8 0" />
+          </svg>
+          <strong id="deskClock">Saturday 16:57</strong>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M3 5V3h2M11 3h2v2M13 11v2h-2M5 13H3v-2" />
+            <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.7" />
+            <path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1" />
+          </svg>
+        </div>
+        <div class="wbRight">
+          <span class="wbDim">‹</span>
+          <span class="wbDim">!</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+            <path d="M5.2 5.4a3.8 3.8 0 0 0 0 5.2M10.8 5.4a3.8 3.8 0 0 1 0 5.2M3.2 3.6a6.4 6.4 0 0 0 0 8.8M12.8 3.6a6.4 6.4 0 0 1 0 8.8" />
+          </svg>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M5 3.5l5.5 4.5-3 2.5V2.5l3 2.5L5 9.5" />
+          </svg>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M2.5 6.2a8 8 0 0 1 11 0M4.8 8.7a4.8 4.8 0 0 1 6.4 0M7.2 11.3a1.3 1.3 0 0 1 1.6 0" />
+          </svg>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M3 6.5h2.6L9 3.8v8.4L5.6 9.5H3zM11.3 5.8a3.2 3.2 0 0 1 0 4.4" />
+          </svg>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="2" y="4.5" width="10.5" height="7" rx="1.4" />
+            <rect x="3.6" y="6.1" width="7.2" height="3.8" fill="currentColor" stroke="none" />
+            <path d="M13.8 6.8v2.4" />
+          </svg>
+        </div>
       </div>
-    </div>
-    <div id="deskFooter">
-      <span id="tileKeys"></span><button id="leaveDesk">Esc　Close laptop</button>
+      <div id="deskGrid">
+        <aside id="deskTerminal">
+          <header>
+            <span class="termTag">ghostty</span>
+            <span id="deskTheme" class="termMeta">omarchy · hyprland · tokyo-night</span>
+          </header>
+          <main>
+            <div class="prompt">❯ &nbsp; rogue-signal &nbsp; <span id="deskPath">~/vault</span></div>
+            <h2 id="deskTitle">Logic bomb</h2>
+            <div id="logicClock"></div>
+            <div id="deskPrompt">Match Hyprland tiling layout</div>
+            <div id="pattern">
+              <b id="pattern0"></b><b id="pattern1"></b><b id="pattern2"></b><b id="pattern3"></b
+              ><b id="pattern4"></b><b id="pattern5"></b>
+            </div>
+            <p id="tileHelp"></p>
+            <div id="progressText"></div>
+          </main>
+        </aside>
+        <div id="tiling">
+          <button id="app0"></button><button id="app1"></button><button id="app2"></button>
+          <button id="app3"></button><button id="app4"></button><button id="app5"></button>
+        </div>
+      </div>
+      <div id="deskFooter">
+        <span id="tileKeys"></span><button id="leaveDesk">Esc　Close laptop</button>
+      </div>
     </div>
   </div>
 </section>

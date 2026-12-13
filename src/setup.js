@@ -17,17 +17,31 @@ function savedChoice(key, min, max, fallback) {
   return Number.isInteger(n) && n >= min && n <= max ? n : fallback;
 }
 // Remember the Maps cursor separately from the mission that Play or Restart will launch.
-let lastMap = savedChoice("map", PROTOCOL, zones.length - 1, CAMPAIGN);
+let lastMap = savedChoice("map", COMMUNITY, zones.length - 1, CAMPAIGN);
 let selectedMap = CAMPAIGN;
 let difficultyIndex = savedChoice("difficulty", 0, difficulties.length - 1, 1);
 const difficulty = () => difficulties[difficultyIndex];
 const singleRoof = () => selectedMap >= 0;
-const extractionRoof = () => singleRoof() || level === (chapter() ? zones.length - 1 : lastRoof);
+const extractionRoof = () =>
+  singleRoof() ||
+  level === (isChapter3(level) ? lastCommunity : isChapter2(level) ? lastProtocol : lastRoof);
 const targetCount = () =>
-  singleRoof() ? spawns[selectedMap].length : selectedMap === PROTOCOL ? protocolCount : total;
+  singleRoof()
+    ? spawns[selectedMap].length
+    : selectedMap === COMMUNITY
+      ? communityCount
+      : selectedMap === PROTOCOL
+        ? protocolCount
+        : total;
 const mapNumber = (i) => String(i + 1).padStart(2, "0");
 const runName = () =>
-  (singleRoof() ? sectors[selectedMap] : selectedMap === PROTOCOL ? "Null Protocol" : "Campaign") +
+  (singleRoof()
+    ? sectors[selectedMap]
+    : selectedMap === COMMUNITY
+      ? "Community Frontier"
+      : selectedMap === PROTOCOL
+        ? "Null Protocol"
+        : "Campaign") +
   "  /  " +
   difficulty().name;
 
@@ -62,42 +76,61 @@ function refreshSetup() {
     $("pauseSetup").textContent =
     $("reportSetup").textContent =
       runName().toUpperCase();
-  const second = isProtocol(selectedMap),
-    route = second ? frontier : districts,
+  const ch = chapterOf(selectedMap),
+    second = ch === 2,
+    third = ch === 3,
+    route = third ? chapterThree : second ? chapterTwo : districts,
     d = zones[selectedMap];
-  $("objective").textContent = second
-    ? (d?.objective ?? "Clear four worlds and defuse the logic bombs.")
-    : singleRoof()
-      ? "Clear " + sectors[selectedMap] + " and step into the green exit."
-      : "Clear each rooftop, pass through its gate and extract at Kernel Spire.";
-  $("campaignLabel").textContent = second ? "Null Protocol" : "Full campaign";
+  $("objective").textContent = third
+    ? (d?.objective ?? "Conquer nine distinct community worlds, dodge blast mines and beat the Omarchy Hyprland laptops.")
+    : second
+      ? (d?.objective ?? "Clear four worlds and defuse the logic bombs.")
+      : singleRoof()
+        ? "Clear " + sectors[selectedMap] + " and step into the green exit."
+        : "Clear each rooftop, pass through its gate and extract at Kernel Spire.";
+  $("campaignLabel").textContent = third
+    ? "Community Frontier"
+    : second
+      ? "Null Protocol"
+      : "Full campaign";
   $("campaignInfo").textContent =
-    route.length + " maps / " + (second ? protocolCount : total) + " agents";
-  $("campaign").mission = second ? PROTOCOL : CAMPAIGN;
-  $("changeChapter").textContent = second ? "[B]   I    /   Rooftops" : "[B]   II    /   Null Protocol";
-  $("heavyLabel").textContent = second ? "Bosses" : "Wardens";
-  $("maps").classList.toggle("protocol", second);
+    route.length + " maps / " + (third ? communityCount : second ? protocolCount : total) + " agents";
+  $("campaign").mission = third ? COMMUNITY : second ? PROTOCOL : CAMPAIGN;
+  $("changeChapter").textContent = second ? "[B] I · Rooftops" : "[B] II · Null Protocol";
+  $("chapterThreeTab").textContent = third ? "[C] I · Rooftops" : "[C] III · Community";
+  $("heavyLabel").textContent = ch > 1 ? "Bosses" : "Wardens";
+  $("maps").classList.toggle("protocol", ch > 1);
+  $("maps").classList.toggle("community", third);
   mapButtons = [$("campaign")];
   allMaps.forEach((button, i) => {
-    button.hidden = isFrontier(i) !== second;
+    button.hidden = chapterOf(i) !== ch;
     if (!button.hidden) mapButtons.push(button);
   });
-  $("maps").style.setProperty("--signal", d?.color ?? lime);
-  $("mapType").textContent = second
+  $("maps").style.setProperty("--signal", d?.color ?? (third ? "#ffcf56" : lime));
+  $("mapType").textContent = third
     ? d
-      ? "II    /    " + mapNumber(relativeZone(selectedMap)) + "   ·   " + d.boss
-      : "Chapter II   /   4 worlds"
-    : d
-      ? "Rooftop  /  " + mapNumber(selectedMap)
-      : "Route  /  " + districts.length + " rooftops";
-  $("mapName").textContent = d?.name ?? (second ? "Null Protocol" : "Full campaign");
-  $("mapInfo").textContent = second
+      ? "III    /    " + mapNumber(chapterLocalZone(selectedMap)) + "   ·   " + d.boss
+      : "Chapter III   /   " + chapterThree.length + " community worlds"
+    : second
+      ? d
+        ? "II    /    " + mapNumber(chapterLocalZone(selectedMap)) + "   ·   " + d.boss
+        : "Chapter II   /   4 worlds"
+      : d
+        ? "Rooftop  /  " + mapNumber(selectedMap)
+        : "Route  /  " + districts.length + " rooftops";
+  $("mapName").textContent =
+    d?.name ?? (third ? "Community Frontier" : second ? "Null Protocol" : "Full campaign");
+  $("mapInfo").textContent = third
     ? d
       ? d.objective + "   /   ♫ " + tracks[selectedMap].name
-      : "Hunt four rogue bosses across the fracture. Use stasis, phase dash and a tiled Omarchy desktop to stop the countdown."
-    : d
-      ? "Clear the roof and extract   /   ♫ " + tracks[selectedMap].name
-      : "Hunt the rogue agents from Relay Nine to Kernel Spire.";
+      : "Battle unique bosses across Nix FM Canyon, SMF Labs Biodome, Own My Datacenter, Oma Sky-Deck, Chronara Quantum Vault, Sunday Builders Club, Red Team Fortress, DHH Omarchy Circuit and DevSec Citadel."
+    : second
+      ? d
+        ? d.objective + "   /   ♫ " + tracks[selectedMap].name
+        : "Hunt four rogue bosses across the fracture. Use stasis, frag bombs, phase dash and a Tokyo Night Omarchy desktop to stop the countdown."
+      : d
+        ? "Clear the roof and extract   /   ♫ " + tracks[selectedMap].name
+        : "Hunt the rogue agents from Relay Nine to Kernel Spire.";
   $("mapDifficulty").textContent = difficulty().name;
   $("agentCount").textContent = targetCount();
   $("wardenCount").textContent = (d?.patrol ?? route.flatMap((r) => r.patrol)).filter(
@@ -135,9 +168,14 @@ function initSetup() {
     lastMap = PROTOCOL;
     setPanel("maps");
   };
+  $("chapterThree").onclick = () => {
+    lastMap = COMMUNITY;
+    setPanel("maps");
+  };
   $("changeChapter").onclick = () => selectMap(isProtocol(selectedMap) ? CAMPAIGN : PROTOCOL);
+  $("chapterThreeTab").onclick = () => selectMap(isCommunity(selectedMap) ? CAMPAIGN : COMMUNITY);
   $("nextChapter").onclick = () => {
-    lastMap = PROTOCOL;
+    lastMap = selectedMap === PROTOCOL ? COMMUNITY : PROTOCOL;
     returnToMenu("maps");
     $("mapDeploy").click();
   };
@@ -147,7 +185,7 @@ function initSetup() {
     const img = document.createElement("img");
     img.alt = "";
     img.src = thumbnails[i];
-    number.textContent = mapNumber(isFrontier(i) ? relativeZone(i) : i);
+    number.textContent = mapNumber(chapterLocalZone(i));
     button.mission = i;
     button.style.setProperty("--district", color);
     button.append(img, number, name);
@@ -203,6 +241,8 @@ function menuKey(e) {
     setPanel(panel === "settings" ? settingsParent : "");
   } else if (code === "KeyB" && state === "title" && panel !== "settings") {
     $(panel === "maps" ? "changeChapter" : "newChapter").click();
+  } else if (code === "KeyC" && state === "title" && panel !== "settings") {
+    $(panel === "maps" ? "chapterThreeTab" : "chapterThree").click();
   } else if (code === "KeyO" && panel !== "settings") {
     setPanel("settings");
   } else if (code === "KeyL" && state === "title" && !panel) {
@@ -230,7 +270,7 @@ function menuKey(e) {
     } else if (activate && e.target?.tagName !== "INPUT") setPanel(settingsParent);
     else return code === "Slash" || activate;
   } else if (state === "title" && (code === "ArrowDown" || code === "ArrowUp")) {
-    const buttons = ["deploy", "newChapter", "openMaps", "openSettings", "openControls"].map($);
+    const buttons = ["deploy", "newChapter", "chapterThree", "openMaps", "openSettings", "openControls"].map($);
     const current = Math.max(0, buttons.indexOf(e.target));
     buttons[(current + (code === "ArrowDown" ? 1 : buttons.length - 1)) % buttons.length].focus();
   } else return false;

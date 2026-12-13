@@ -100,10 +100,10 @@ function atmosphere() {
     new T.ShaderMaterial({
       side: T.BackSide,
       depthWrite: false,
-      uniforms: { noiseTex: u(grain), clock: tick, night: u(0) },
+      uniforms: { ...roofUniforms, noiseTex: u(grain), clock: tick, night: u(0) },
       vertexShader: wvert,
       fragmentShader: `
-  varying vec3 p;uniform sampler2D noiseTex;uniform float clock,night;
+  varying vec3 p;uniform sampler2D noiseTex;uniform float clock,night;uniform int roofId;uniform vec3 lowSky,highSky;
   float cloud(vec2 a){
     float b=0.;float f=.52;
     for(int i=0;i<6;i++){vec2 t=fract(a);t=t*t*(3.-2.*t);b+=texture2D(noiseTex,(floor(a)+t+.5)/256.).r*f;f*=.5;a=a*2.13+15.72;}
@@ -124,16 +124,40 @@ function atmosphere() {
     vec3 dusk=mix(vec3(.17,.048,.27),vec3(.004,.009,.05),smoothstep(.02,.43,h));
     dusk+=vec3(.018,.085,.19)*b+vec3(.67,.84,1.3)*(1.-smoothstep(.065,.067,k));
     dusk+=max(0.,texture2D(noiseTex,d.xy*5.).r-.93)*3.*smoothstep(.14,.48,h);
-    gl_FragColor=vec4(mix(c,dusk,night),1.);
+    c=mix(c,dusk,night);
+    if(roofId!=0){
+      vec3 gradient=mix(lowSky,highSky,smoothstep(.015,.60,h));
+      float plume=smoothstep(.3,.78,b);
+      c=gradient*(.65+.46*plume);
+      if(roofId==1 || roofId==3 || roofId==5){
+        c=mix(c,vec3(1.08,.99,.94),plume*(roofId==3?.63:.38));
+        c+=vec3(1.,.74,.45)*.026/(.047+5.*k*k);
+      }else if(roofId==2){
+        c+=vec3(1.7,.51,.082)*exp(-5.*k);
+        c+=vec3(3.,1.2,.22)*(1.-smoothstep(.117,.119,k))*(.4+.7*plume);
+      }else if(roofId==7){
+        c+=vec3(1.39,.044,.008)*pow(plume,3.)*exp(-abs(h-.2)*5.);
+        c+=vec3(1.8,.11,.036)*exp(-abs(d.x)*25.);
+      }else{
+        c+=max(0.,texture2D(noiseTex,d.xy*5.).r-.939)*4.*smoothstep(.1,.43,h);
+        if(roofId==4){
+          float a=d.x*3.4+d.z+clock*.115+.28*b;
+          float band=h-.31-.135*sin(a)-.083*sin(2.83*a);
+          float curtain=exp(-abs(band)*(band>0.?5.:47.))*(.26+.51*b+.045*sin(34.*a)+.04*sin(52.*a));
+          c+=mix(vec3(.02,1.2,.6),vec3(.42,.1,1.),smoothstep(.01,.28,band))*curtain;
+        }
+      }
+    }
+    gl_FragColor=vec4(c,1.);
   }`,
     }),
   );
   const towers = group(scene);
   const facade = new T.ShaderMaterial({
-    uniforms: { noiseTex: u(grain) },
+    uniforms: { ...roofUniforms, noiseTex: u(grain) },
     vertexShader: `varying vec3 p,n;
     void main(){p=(modelMatrix*vec4(position,1.)).xyz;n=normal;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-    fragmentShader: `varying vec3 p,n;uniform sampler2D noiseTex;
+    fragmentShader: `varying vec3 p,n;uniform sampler2D noiseTex;uniform int roofId;uniform vec3 lowSky,highSky;
   void main(){
     vec2 a=vec2(p.x+p.z,p.y)*vec2(1.36,1.18);vec2 cell=floor(a);
     float l=length(p-cameraPosition);vec4 q=texture2D(noiseTex,(cell+.5)/256.);
@@ -151,6 +175,10 @@ function atmosphere() {
     c*=mix(.33,1.,smoothstep(.05,.1,fract(a.y/10.)));
     float haze=1.-exp(-max(l-24.,0.)*.009);
     vec3 smog=mix(vec3(.71,.25,.24),vec3(.15,.12,.28),smoothstep(2.,50.,p.y));
+    if(roofId!=0){
+      smog=mix(lowSky,highSky,smoothstep(2.,56.,p.y));
+      c+=highSky*.15*abs(n.x);
+    }
     c=mix(c,smog,haze*.83);
     gl_FragColor=vec4(c,1.);
   }`,
@@ -216,6 +244,8 @@ function pavement() {
   const mat = new T.ShaderMaterial({
     uniforms: {
       noiseTex: u(grain),
+      surfaces: u(districts.map(d => roofDesigns[d.label].surface)),
+      stripes: u(districts.map(d => roofDesigns[d.label].stripe)),
       reflection: u(mirror.texture),
       clock: tick,
       radius: pulseRadius,
@@ -223,9 +253,14 @@ function pavement() {
       simple: u(false),
     },
     vertexShader: wvert,
-    fragmentShader: `varying vec3 p;varying vec4 coord;uniform sampler2D noiseTex,reflection;uniform float clock,radius;uniform vec3 origin;uniform bool simple;
+    fragmentShader: `varying vec3 p;varying vec4 coord;uniform sampler2D noiseTex,reflection;uniform float clock,radius;uniform vec3 origin,surfaces[${districts.length}],stripes[${districts.length}];uniform bool simple;
   float hash(vec2 a){return texture2D(noiseTex,a/256.).g;}
   void main(){
+    // Sample the district at each point so a previous roof keeps its markings
+    // after the player crosses a gate, including when looking back.
+    int roofId=int(clamp(floor(.5-p.z/${roofDepth.toFixed(1)}),0.,${lastRoof.toFixed(1)}));
+    float deckCenter=-float(roofId)*${roofDepth.toFixed(1)};
+    vec3 stripe=stripes[roofId],floorTint=surfaces[roofId];
     vec2 v=p.xz;vec2 uv=coord.xy/coord.w*.5+.5;
     vec3 eye=normalize(cameraPosition-p);float f=1.-max(eye.y,0.);
     vec4 grit=texture2D(noiseTex,v*.31);
@@ -233,19 +268,46 @@ function pavement() {
     vec2 ripple=texture2D(noiseTex,v*.043+clock*.015).rg-.5;
     float h=hash(v*vec2(5.,57.))-.5;
     vec2 offset=(ripple*.026+vec2(grit.r-.5,h)*.067)*(1.-wet*.89);
-    vec3 reflectColor=simple?vec3(.18,.13,.19):texture2D(reflection,vec2(uv.x,1.-uv.y)+offset).rgb;
+    vec3 reflectColor=simple?floorTint*.65:texture2D(reflection,vec2(uv.x,1.-uv.y)+offset).rgb;
     vec2 tile=abs(fract(v/vec2(3.,2.))-.5)*vec2(3.,2.);
     float seam=min(1.5-tile.x,1.-tile.y);
     float bolt=length(tile-vec2(1.416,.917));
     float grate=abs(abs(p.x)-3.37);
-    vec3 c=vec3(.05,.061,.092)*(.46+grit.b*.73+hash(floor(v/vec2(3.,2.)))*.43);
+    vec3 c=floorTint*(.46+grit.b*.73+hash(floor(v/vec2(3.,2.)))*.43);
     c+=vec3(.024,.022,.018)*step(seam,.032);
     float band=abs(abs(v.x)-2.74);
     float line=max(step(band,.061),step(abs(band-.21),.018));
     line=max(line,step(abs(abs(v.x)-20.95),.48)*step(.5,fract((v.y+v.x)*1.2)));
     line=max(line,step(.84,fract(v.y*.25))*step(abs(abs(v.x)-2.25),.21));
-    c=mix(c,vec3(.81,.35,.043),line*smoothstep(.18,.55,grit.g));
-    c+=reflectColor*(.07+f*f*.25+wet*.23)*(.52+.48*grit.b);
+    if(roofId==1){
+      c+=vec3(.022,.11,.14)*step(.965,fract((v.x+v.y)*.5));
+      line=max(line,step(abs(abs(v.x)-8.),.045));
+    }else if(roofId==2 || roofId==5){
+      vec2 wood=v*vec2(2.5,.26);
+      wood.y+=floor(wood.x)*.37;
+      c*=.71+.35*hash(floor(wood))+.28*hash(wood*vec2(16.,.8));
+      seam=min(abs(fract(wood.x)-.5)*.44,abs(fract(wood.y)-.5)*3.);
+      line=step(abs(abs(v.x)-2.4),.064);
+      if(roofId==5){
+        vec2 petals=v*2.;
+        float density=hash(floor(petals));
+        vec2 seed=fract(petals)-.5;
+        c=mix(c,vec3(1.,.48,.61),step(.78,density)*step(length(seed*vec2(1.,2.)),.1));
+      }
+    }else if(roofId==3){
+      c*=.67+.6*hash(v*2.3);
+      line=max(line,step(abs(abs(v.x)-5.3),.39)*step(.51,fract(v.y+abs(v.x))));
+      c*=.58+.42*smoothstep(.0,.17,abs(abs(v.x)-1.7+.17*sin(v.y*.71)));
+    }else if(roofId==4 || roofId==7){
+      float circuit=abs(fract(length(v-vec2(0.,deckCenter))*.32)-.5);
+      c+=stripe*(.09+step(circuit,.009)*.93)*(.62+.38*grit.b);
+      line*=.36;
+    }else if(roofId==6){
+      line=step(abs(abs(v.x)-2.),.08);
+      c+=stripe*step(abs(abs(v.x)-2.34),.06)*step(.1,fract(v.y*.43-clock));
+    }
+    c=mix(c,stripe,line*smoothstep(.18,.55,grit.g));
+    if(roofId!=2 && roofId!=3 && roofId!=5)c+=reflectColor*(.07+f*f*.25+wet*.23)*(.52+.48*grit.b);
     c*=mix(.19,1.,smoothstep(.004,.018,seam));
     c*=.28+.72*smoothstep(.017,.029,bolt);
     c+=vec3(.064)*smoothstep(.029,.031,bolt)*(1.-smoothstep(.031,.038,bolt));
@@ -314,7 +376,7 @@ function contact(g, x, z, w, d) {
   a.rotation.x = -PI / 2;
   return a;
 }
-function obstacle(x, z, w, d, h, type) {
+function obstacle(x, z, w, d, h, type, finish) {
   const obj = { x, z, w, d, h };
   walls.push(obj);
   crates.push(obj);
@@ -322,7 +384,7 @@ function obstacle(x, z, w, d, h, type) {
   contact(g, 0, 0, w * 2.7, d * 2.7);
   let hv = type === 1,
     painted = type === 2,
-    skin = hv ? steel : painted ? paint : slate;
+    skin = hv ? finish.shell : painted ? finish.panel : slate;
   shell(g, carbon, 0, h * 0.5, 0, w, h, d, 0.12);
   shell(g, skin, 0, h * 0.5, 0, w + 0.018, h - 0.21, d + 0.012, 0.13);
   for (let s of [-1, 1]) {
@@ -402,8 +464,9 @@ function rooftop(i) {
     b = flat(district.color, 2.45),
     a = group(world, 0, 0, z),
     face = group(a, 0, 0, -4);
-  for (const [x, d, w, l, h, t] of district.cover) obstacle(x, z + d, w, l, h, t);
+  for (const [x, d, w, l, h, t] of district.cover) obstacle(x, z + d, w, l, h, t, roofDesigns[district.label]);
   landmark(i, a, b);
+  districtDetails(district, a, b);
   hangBanner(a, i, b);
   for (let s of [-1, 1]) {
     for (let j = -halfDepth; j < halfDepth; j += 4) {
@@ -422,7 +485,7 @@ function rooftop(i) {
       rod(lamp, steel, V(0, 5, 0), V(-s, 6, 0), 0.054);
     }
     let x = s * 9.7;
-    obstacle(s * 12.7, gateAt(i), 18.6, 2, 4.4, 1);
+    obstacle(s * 12.7, gateAt(i), 18.6, 2, 4.4, 1, roofDesigns[district.label]);
     if (s === 1) {
       gateDisplay(face, i, district.label === "TRANSIT" ? 10.9 : 11.65, b);
     } else {

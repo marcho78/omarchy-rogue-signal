@@ -481,6 +481,7 @@ button[hidden]{display:none}
     <nav class="mainMenu" aria-label="Main menu">
       <button class="primary" id="deploy">Play campaign <kbd>Enter</kbd></button>
       <button id="newChapter"><strong>Ⅱ</strong> Null Protocol <kbd>B</kbd></button>
+      <button id="chapterThree"><strong>Ⅲ</strong> Community Frontier <kbd>C</kbd></button>
       <button id="openMaps">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>
         Maps <kbd>L</kbd>
@@ -507,7 +508,10 @@ button[hidden]{display:none}
       <h1 id="mapsHeading">Maps</h1>
       <button class="menuBack" id="mapsBack"><kbd>Esc</kbd> Back</button>
     </header>
-    <button id="changeChapter" type="button"></button>
+    <div class="chapterSwitch">
+      <button id="changeChapter" type="button"></button>
+      <button id="chapterThreeTab" type="button"></button>
+    </div>
     <div id="mapList" role="group" aria-label="Select a mission">
       <button id="campaign"><b id="campaignLabel">Full campaign</b> <small id="campaignInfo"></small></button>
     </div>
@@ -684,7 +688,7 @@ button[hidden]{display:none}
     <p class="dim">
       Walk over diamonds to collect gear. Switch with 1–4 or the mouse wheel.<br />Arrow keys turn and move. Page Up and Page Down adjust aim.
       <br />
-      Chapter II &nbsp; [X] Interact &nbsp; [G] Stasis grenade &nbsp; [Q] Phase dash. Red Siphons repair bosses. Collect a dropped prism for 12 seconds of support.
+      Chapter II &amp; III &nbsp; [X] Interact &nbsp; [G] Stasis grenade &nbsp; [V] Frag bomb &nbsp; [Q] Phase dash. Shoot EMP cores &amp; proximity mines, ride boost vents, break shield pylons and solve Tokyo Night Omarchy laptop challenges.
     </p>
     <button class="primary" id="back">
       Back

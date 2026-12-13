@@ -16,26 +16,42 @@ A single mission starts with full armor and the VOLT-24. Collect local gear, cle
 
 Press **B** from the title to open the chapter briefing. Select **Null Protocol** to carry gear through all four worlds, or choose a world for a single mission. Press **B** inside Maps to switch chapters. You can also continue from the original campaign’s victory screen. Add `#chapter=2` to the game URL for a direct link to the briefing.
 
-![Four game views of the desert eclipse, mushroom forest, underwater vault and fractured horizon](previews/Null-Protocol.jpg)
+![Four game views of Neon Undercity, Bio-Server Grove, Cooling Vault and Null Mainframe](previews/Null-Protocol.jpg)
 
 | World | Boss | Objective and hazard | Music |
 | --- | --- | --- | --- |
-| Sunfall | The Exile | Activate both sun dials with **X**. Jump or dash past the expanding solar wave. | Second Sun · 132 BPM |
-| Spore Choir | Mother Bloom | Walk through three spores. Move out of the red circle before the surge. | Firefly Waltz · 122 BPM |
-| Pelagic Vault | Undertow | Leave the red lanes. Clear the vault, then open the laptop. | Crush Depth · 168 BPM |
-| Event Horizon | Null Sovereign | Align both mirrors with **X**. Watch for all three hazards and solve the final desktop. | Redshift · 180 BPM |
+| Neon Undercity | The Exile | Shoot or activate both relay pylons (**X**). Ride boost vents or dash over the solar wave. | Undercity Pulse · 132 BPM |
+| Bio-Server Grove | Mother Bloom | Shoot or walk through three spore cores. Move out of the red circle before the surge. | Bio-Static · 122 BPM |
+| Cooling Vault | Undertow | Leave the red lanes and detonate EMP cores across the reactor hall, then open the laptop. | Crush Depth · 168 BPM |
+| Null Mainframe | Null Sovereign | Break both kernel mirrors, survive all three hazards and solve the final desktop. | Redshift · 180 BPM |
 
-The marked dial, spore or mirror restores up to 12 armor and earns 175 points. The boss shield falls when all marked objects are active. Hazards come more often below half health. Defeat the remaining rogues to unlock the portal or start the laptop countdown.
+Each Chapter II sector spans `60 × 64 m` with multi-lane cover, shootable **EMP power cores** (blasting and freezing nearby rogues), **boost vents** for vertical mobility, and **destructible shield pylons** you can shatter from range or activate with **X**. Breaking a pylon restores up to 12 armor and earns 175 points. Defeat the remaining rogues to unlock the portal or start the laptop countdown.
 
-**Stasis** temporarily freezes nearby rogues and interrupts the red Siphons that repair a wounded boss. Each defeated Siphon drops a purple prism. Walk over it to summon a companion that pulses at nearby enemies for 12 seconds. A second prism adds another 12 seconds.
+**Stasis** temporarily freezes nearby rogues and interrupts the red Siphons that tether and repair a wounded boss. Each defeated Siphon drops a purple prism. Walk over it to summon a companion that pulses at nearby enemies for 12 seconds. A second prism adds another 12 seconds.
 
-### The Omarchy laptop
+### Chapter III · Community Frontier
+
+Press **C** from the title screen (or use **#chapter=3**) to deploy into nine distinct biomes featuring community banners (**Nix FM Agentic Radio**, **SMF Works Labs**, **Own My Datacenter**, **Oma Launcher** / `@simonschubert`, **Chronara.ai**, **Sunday Builders Club**, **Wired Differently** / Lee Shand, **Pirate.Moo** / `@apiratemoo`, **DHH** / `@dhh`, `@timsonner`, `@ncfrontiersman` Wes Grimes, `@sublimecoder` Jared Smith, `@calledtocnstrct`, `@MichaelGannotti`, `@jasona`, `@dugs`, `@JamesTervit`, `@devsec_ai`), satire billboards, proximity blast mines, unique villains/bosses, and authentic **Omarchy Hyprland** laptop challenges on every map:
+
+| World | Boss & Enemies | Banner & Challenge | Music |
+| --- | --- | --- | --- |
+| Signal Canyon | Signal Warlord · Desert Scavengers | Nix FM Agentic Radio (`radio.nixfred.com`) · Blast Door Override | Nix FM Signal · 128 BPM |
+| SMF Labs Biodome | Dr. Spore · Hazmat Lab Drones | SMF Works Labs (`smfworks.com`) · Bio-Airlock Override | Agentic Bloom · 136 BPM |
+| Own My Datacenter | Cryo Warden · Frost-Guard Troopers | Own My Datacenter (`ownmydatacenter.com`) · Cryo Logic Bomb | Sub-Zero Rack · 148 BPM |
+| Oma Sky-Deck | Launcher Prime · Widget Drones | Oma Launcher (`@simonschubert`) · Sky-Dock Override | Oma Hyperlaunch · 140 BPM |
+| Chronara Quantum Vault | Quantum Arbiter · Algo-Sentinels | Chronara.ai (`chronara.io` · Bridging AI, Finance and Quantum) · Quantum Ledger Bomb | Quantum Arbitrage · 154 BPM |
+| Sunday Builders Club | Ship-It Sentinel · Maker Bots | Sunday Builders Club · `wireddifferently.dev` (Lee Shand) · Builders Roll Call · Sunday Deploy Gate | Sunday Sunrise · 124 BPM |
+| Red Team Fortress | Zero-Day Corsair · Exploit Raiders | Pirate.Moo (`@apiratemoo` · Ethical Red Team Queen) · Red Team Root Shell | Red Team Queen · 160 BPM |
+| DHH Omarchy Circuit | Status-Quo Gatekeeper · Distro Snobs | DHH (`@dhh` · Omarchy Creator) · `@timsonner` Omarchy Tips & Tricks · Super+Enter Override | Apex Omarchy · 166 BPM |
+| DevSec Citadel | Obsidian Architect · Kernel Knights | Follow `@devsec_ai` · 6-Window Kernel Logic Bomb | DevSec Overdrive · 170 BPM |
+
+### The Tokyo Night Omarchy laptop
 
 ![An in-world laptop and its interactive Hyprland desktop](previews/Logic-Bomb.jpg)
 
 After the last rogue falls in either vault mission, follow the laptop marker and press **X**. On the simulated Hyprland desktop, match the window icons to the numbered target pattern in the terminal. Select a pair of windows to swap them. Click, press their numbers, or move with the arrow keys and press **Enter**. A check mark confirms a correct position. Completing the pattern automatically defuses the logic bomb and opens the portal.
 
-Pelagic Vault gives you 60 seconds for four windows. Event Horizon gives you 48 seconds for six. Easy adds 50% and Nightmare cuts 20%. **Esc** closes the laptop and keeps your arrangement while time continues. **P** pauses the run. On timeout you can retry the current world from its checkpoint in a chapter run. A successful puzzle earns 500 points plus five per second left, rounded up.
+Cooling Vault gives you 60 seconds for four windows. Null Mainframe gives you 48 seconds for six. Easy adds 50% and Nightmare cuts 20%. **Esc** closes the laptop and keeps your arrangement while time continues. **P** pauses the run. On timeout you can retry the current world from its checkpoint in a chapter run. A successful puzzle earns 500 points plus five per second left, rounded up.
 
 ## Settings
 
@@ -68,9 +84,10 @@ Normal preserves the original balance. Difficulty changes the wait before each w
 | Space | Jump |
 | E | Scan through cover |
 | R | Recharge current weapon |
-| G in Chapter II | Stasis grenade, 9-second cooldown |
-| Q in Chapter II | Phase dash in your movement direction or forward, 3.2-second cooldown |
-| X in Chapter II | Activate an objective or open the laptop |
+| G in Chapters II & III | Stasis grenade, 9-second cooldown |
+| V in Chapters II & III | Frag bomb, 6.5-second cooldown (chain-detonates mines & EMP cores) |
+| Q in Chapters II & III | Phase dash in your movement direction or forward, 3.2-second cooldown |
+| X in Chapters II & III | Activate an objective or open the Tokyo Night Omarchy laptop |
 | M / N | Toggle all sound / music only |
 | Esc or P | Pause or resume |
 | / | Open controls from a menu or while paused |

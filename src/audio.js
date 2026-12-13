@@ -1,196 +1,637 @@
 // Roots and lead notes are MIDI pitches. Grids are sixteenth-note positions.
-// The opening roof keeps the original Night Shift arrangement.
+// All 12 maps have distinct modern electronic arrangements synthesized offline
+// with resonant SVF filtering, stereo unison synths, kick sidechain pumping,
+// tempo-synced ping-pong delay and a seamless loop-wrapping stereo hall reverb.
 const tracks = [
-  { name: "Night Shift", bpm: 144 },
+  {
+    name: "Night Shift",
+    bpm: 144,
+    style: "synthwave",
+    roots: [30, 26, 33, 28],
+    minor: [true, false, false, false],
+    kicks: [0, 4, 8, 12],
+    snares: [4, 12],
+    claps: [4, 12],
+    bass: [0, 2, 3, 5, 6, 8, 10, 11, 13, 14],
+    bassVoice: "sub",
+    padVoice: "supersaw",
+    leadVoice: "lead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 73, 3],
+      [3, 69, 2],
+      [6, 66, 3],
+      [10, 69, 2],
+      [12, 73, 3.5],
+    ],
+    motifB: [
+      [0, 76, 3],
+      [4, 74, 2.5],
+      [7, 73, 4],
+      [12, 71, 3],
+    ],
+    cutBase: 1450,
+    reverb: 0.34,
+  },
   {
     name: "Refraction",
     bpm: 162,
+    style: "dnb",
     roots: [35, 31, 26, 33],
     minor: [true, false, false, false],
-    kicks: [0, 3, 7, 10, 14],
+    kicks: [0, 10],
     snares: [4, 12],
-    bass: [0, 3, 6, 8, 11, 14],
-    keys: [2, 5, 8, 10, 14],
-    riff: [71, 78, 74, 73, 69, 66, 69, 73, 74, 76],
-    voice: "bell",
-    chops: [0, 6, 11],
+    claps: [12],
+    bass: [0, 3, 6, 10, 14],
+    bassVoice: "reese",
+    padVoice: "pad",
+    leadVoice: "glass",
+    arpSteps: [0, 3, 6, 8, 11, 14],
+    motif: [
+      [0, 71, 4],
+      [6, 74, 3],
+      [10, 78, 3],
+      [14, 76, 2],
+    ],
+    motifB: [
+      [0, 73, 3.5],
+      [4, 71, 3],
+      [8, 69, 4],
+      [13, 74, 3],
+    ],
+    cutBase: 1700,
+    reverb: 0.42,
   },
   {
     name: "Paper Suns",
     bpm: 126,
+    style: "outrun",
     roots: [33, 29, 36, 31],
     minor: [true, false, false, false],
     kicks: [0, 4, 8, 12],
-    snares: [4, 11, 12],
-    bass: [0, 2, 5, 6, 10, 13],
-    keys: [0, 3, 6, 9, 11, 14],
-    riff: [69, 72, 76, 79, 81, 76, 77, 72, 69, 65, 64, 60],
-    voice: "pluck",
-    chops: [2, 7, 10, 14],
+    snares: [4, 12],
+    claps: [4, 12],
+    bass: [0, 2, 4, 6, 8, 10, 12, 14],
+    bassVoice: "sub",
+    padVoice: "pad",
+    leadVoice: "glass",
+    arpSteps: [0, 3, 6, 9, 12, 14],
+    motif: [
+      [0, 72, 3],
+      [3, 76, 3],
+      [7, 79, 4],
+      [12, 76, 3],
+    ],
+    motifB: [
+      [0, 77, 3.5],
+      [4, 76, 2.5],
+      [8, 72, 3.5],
+      [12, 69, 3.5],
+    ],
+    cutBase: 1550,
+    reverb: 0.4,
+    swing: 0.08,
   },
   {
     name: "Iron Rain",
     bpm: 138,
+    style: "industrial",
     roots: [28, 28, 29, 26],
     minor: [true, true, false, true],
-    kicks: [0, 3, 6, 8, 9, 14],
-    snares: [8, 15],
-    bass: [0, 1, 3, 6, 10, 11, 14],
-    keys: [0, 3, 7, 10],
-    riff: [52, 59, 58, 53, 52, 64, 62, 59],
-    voice: "grind",
-    chops: [0, 8],
+    kicks: [0, 3, 6, 8, 11, 14],
+    snares: [4, 12],
+    claps: [4, 12, 15],
+    bass: [0, 2, 3, 6, 8, 10, 11, 14],
+    bassVoice: "acid",
+    padVoice: "supersaw",
+    leadVoice: "darklead",
+    arpSteps: [0, 2, 5, 8, 10, 13],
+    motif: [
+      [0, 64, 3],
+      [4, 67, 2.5],
+      [7, 65, 3],
+      [11, 64, 4],
+    ],
+    motifB: [
+      [0, 71, 3],
+      [3, 69, 2.5],
+      [6, 67, 3.5],
+      [10, 64, 4.5],
+    ],
+    cutBase: 1280,
+    reverb: 0.3,
   },
   {
     name: "Polar Drift",
     bpm: 150,
+    style: "trance",
     roots: [25, 33, 28, 35],
     minor: [true, false, false, false],
     kicks: [0, 4, 8, 12],
     snares: [4, 12],
+    claps: [4, 12],
     bass: [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15],
-    keys: [0, 2, 5, 8, 10, 13],
-    riff: [73, 76, 80, 83, 85, 80, 81, 76, 73, 71, 68, 64],
-    voice: "air",
-    chops: [0, 7],
+    bassVoice: "sub",
+    padVoice: "pad",
+    leadVoice: "lead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 73, 4],
+      [4, 76, 3.5],
+      [8, 80, 4.5],
+      [13, 76, 3],
+    ],
+    motifB: [
+      [0, 81, 4],
+      [4, 80, 3],
+      [8, 76, 4],
+      [12, 73, 4],
+    ],
+    cutBase: 1850,
+    reverb: 0.48,
   },
   {
     name: "Petal Static",
     bpm: 118,
+    style: "garage",
     roots: [26, 29, 34, 33],
     minor: [true, false, false, true],
-    kicks: [0, 6, 9, 11],
+    kicks: [0, 6, 10],
     snares: [4, 12],
-    bass: [0, 3, 7, 9, 12, 14],
-    keys: [0, 3, 5, 10, 14],
-    riff: [74, 77, 81, 84, 81, 72, 69, 65, 72, 69],
-    voice: "pluck",
-    chops: [1, 5, 10, 13],
-    swing: 0.19,
+    claps: [4, 12, 14],
+    bass: [0, 3, 6, 10, 13],
+    bassVoice: "reese",
+    padVoice: "pad",
+    leadVoice: "glass",
+    arpSteps: [1, 4, 7, 10, 13],
+    motif: [
+      [0, 74, 3.5],
+      [4, 77, 3],
+      [8, 81, 4],
+      [13, 79, 2.5],
+    ],
+    motifB: [
+      [0, 77, 3.5],
+      [4, 74, 3],
+      [8, 72, 3.5],
+      [12, 69, 3.5],
+    ],
+    cutBase: 1480,
+    reverb: 0.45,
+    swing: 0.16,
   },
   {
     name: "Last Train",
     bpm: 174,
+    style: "neuro",
     roots: [31, 31, 27, 29],
     minor: [true, true, false, false],
-    kicks: [0, 6, 10, 13],
+    kicks: [0, 10],
     snares: [4, 12],
-    bass: [0, 2, 6, 7, 8, 10, 13, 15],
-    keys: [1, 3, 6, 10, 12, 15],
-    riff: [67, 70, 72, 74, 79, 74, 77, 75, 72, 67, 70, 65],
-    voice: "grind",
-    chops: [2, 6, 9, 15],
+    claps: [4, 12],
+    bass: [0, 2, 6, 8, 10, 13, 15],
+    bassVoice: "reese",
+    padVoice: "supersaw",
+    leadVoice: "darklead",
+    arpSteps: [0, 2, 6, 8, 10, 14],
+    motif: [
+      [0, 67, 3],
+      [4, 70, 2.5],
+      [8, 74, 3.5],
+      [12, 72, 3.5],
+    ],
+    motifB: [
+      [0, 75, 3],
+      [4, 74, 2.5],
+      [8, 70, 3.5],
+      [12, 67, 3.5],
+    ],
+    cutBase: 1620,
+    reverb: 0.32,
   },
   {
     name: "Root Access",
     bpm: 156,
+    style: "darksynth",
     roots: [30, 26, 23, 25],
     minor: [true, false, true, false],
-    kicks: [0, 2, 4, 8, 10, 12, 15],
-    snares: [4, 7, 12],
-    bass: [0, 3, 4, 6, 8, 11, 12, 14],
-    keys: [0, 3, 6, 8, 11, 14],
-    riff: [66, 73, 69, 78, 76, 73, 74, 69, 66, 68, 73, 77],
-    voice: "lead",
-    chops: [0, 3, 6, 10, 14],
+    kicks: [0, 4, 8, 12],
+    snares: [4, 12],
+    claps: [4, 12],
+    bass: [0, 2, 3, 4, 6, 8, 10, 11, 12, 14],
+    bassVoice: "acid",
+    padVoice: "supersaw",
+    leadVoice: "darklead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 66, 3],
+      [3, 73, 2.5],
+      [6, 71, 3],
+      [10, 69, 2.5],
+      [13, 73, 3],
+    ],
+    motifB: [
+      [0, 76, 3],
+      [4, 73, 2.5],
+      [7, 71, 3.5],
+      [11, 69, 2.5],
+      [14, 66, 2.5],
+    ],
+    cutBase: 1580,
+    reverb: 0.36,
   },
-];
-// Independent motifs for the four territories beyond Kernel Spire.
-tracks.push(
+  // Chapter II: Corrupted Omarchy sectors
   {
-    name: "Second Sun",
+    name: "Undercity Pulse",
     bpm: 132,
-    roots: [29, 30, 33, 28],
-    minor: [true, false, false, false],
-    kicks: [0, 3, 6, 10, 13],
+    style: "midtempo",
+    roots: [29, 29, 32, 27],
+    minor: [true, true, false, false],
+    kicks: [0, 4, 8, 12],
     snares: [4, 12],
-    bass: [0, 3, 6, 8, 10, 13],
-    keys: [0, 3, 7, 10, 14],
-    riff: [65, 66, 69, 70, 73, 69, 66, 64, 65],
-    voice: "pluck",
-    chops: [2, 8, 12],
-    swing: 0.13,
+    claps: [4, 12],
+    bass: [0, 2, 3, 6, 8, 10, 11, 14],
+    bassVoice: "reese",
+    padVoice: "supersaw",
+    leadVoice: "darklead",
+    arpSteps: [0, 3, 6, 8, 11, 14],
+    motif: [
+      [0, 65, 3.5],
+      [4, 68, 2.5],
+      [7, 70, 3.5],
+      [12, 68, 3.5],
+    ],
+    motifB: [
+      [0, 72, 3.5],
+      [4, 70, 2.5],
+      [8, 68, 3.5],
+      [12, 65, 4],
+    ],
+    cutBase: 1380,
+    reverb: 0.38,
+    swing: 0.06,
   },
   {
-    name: "Firefly Waltz",
+    name: "Bio-Static",
     bpm: 122,
-    roots: [26, 34, 29, 36],
-    minor: [true, false, false, false],
-    kicks: [0, 5, 8, 11, 14],
+    style: "techno",
+    roots: [26, 29, 31, 33],
+    minor: [true, false, true, true],
+    kicks: [0, 4, 8, 12],
     snares: [4, 12],
-    bass: [0, 3, 5, 8, 10, 14],
-    keys: [2, 5, 8, 11, 14],
-    riff: [74, 81, 86, 84, 77, 79, 81, 72, 77, 74],
-    voice: "bell",
-    chops: [0, 8],
-    swing: 0.22,
+    claps: [4, 12],
+    bass: [0, 2, 3, 5, 8, 10, 11, 14],
+    bassVoice: "acid",
+    padVoice: "pad",
+    leadVoice: "glass",
+    arpSteps: [2, 5, 8, 11, 14],
+    motif: [
+      [0, 69, 4],
+      [5, 74, 3],
+      [9, 77, 4],
+      [14, 76, 2.5],
+    ],
+    motifB: [
+      [0, 74, 3.5],
+      [4, 72, 3],
+      [8, 69, 4],
+      [12, 67, 3.5],
+    ],
+    cutBase: 1460,
+    reverb: 0.46,
+    swing: 0.1,
   },
   {
     name: "Crush Depth",
     bpm: 168,
+    style: "dnb",
     roots: [28, 23, 31, 26],
     minor: [true, true, false, false],
-    kicks: [0, 6, 10, 13],
-    snares: [4, 7, 12],
-    bass: [0, 2, 3, 7, 8, 11, 14],
-    keys: [1, 5, 7, 11, 15],
-    riff: [76, 71, 67, 64, 62, 66, 69, 74, 78, 71],
-    voice: "air",
-    chops: [3, 6, 11, 14],
+    kicks: [0, 10],
+    snares: [4, 12],
+    claps: [12],
+    bass: [0, 3, 6, 10, 13],
+    bassVoice: "reese",
+    padVoice: "pad",
+    leadVoice: "lead",
+    arpSteps: [0, 3, 6, 10, 12, 14],
+    motif: [
+      [0, 76, 4],
+      [5, 71, 3.5],
+      [9, 67, 4],
+      [14, 71, 2.5],
+    ],
+    motifB: [
+      [0, 74, 4],
+      [5, 71, 3],
+      [9, 69, 4],
+      [13, 64, 3.5],
+    ],
+    cutBase: 1660,
+    reverb: 0.48,
   },
   {
     name: "Redshift",
     bpm: 180,
+    style: "darksynth",
     roots: [25, 24, 28, 21],
     minor: [true, true, false, false],
-    kicks: [0, 2, 4, 6, 9, 10, 13, 15],
-    snares: [4, 11, 12],
-    bass: [0, 3, 5, 7, 8, 12, 14],
-    keys: [0, 4, 6, 10, 12, 15],
-    riff: [61, 73, 68, 64, 67, 72, 63, 60, 66, 67, 69, 75],
-    voice: "grind",
-    chops: [0, 4, 8, 10, 12],
+    kicks: [0, 4, 8, 12, 14],
+    snares: [4, 12],
+    claps: [4, 11, 12],
+    bass: [0, 2, 4, 6, 8, 10, 12, 14],
+    bassVoice: "reese",
+    padVoice: "supersaw",
+    leadVoice: "darklead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 73, 3],
+      [3, 72, 2.5],
+      [6, 68, 3],
+      [10, 70, 2.5],
+      [13, 73, 3],
+    ],
+    motifB: [
+      [0, 76, 3],
+      [4, 75, 2.5],
+      [7, 73, 3.5],
+      [11, 72, 2.5],
+      [14, 68, 2.5],
+    ],
+    cutBase: 1750,
+    reverb: 0.36,
   },
-);
-function arrangeTrack(track, index, place) {
-  for (let b = 0; b < musicBars; b++) {
-    const start = b * 16,
-      j = b % 4,
-      root = track.roots[j],
-      triad = [root, root + (track.minor[j] ? 3 : 4), root + 7];
-    const fill = j === 3,
-      drop = b === 7 || b === 15;
-    const pos = (step) => start + step + (step % 2 ? track.swing || 0 : 0);
-    for (let i = 0; i < 16; i++) {
-      const at = pos(i);
-      if (track.kicks.includes(i) && !(drop && i > 10)) place(at, "kick", 0.658, 0, 3);
-      if (track.snares.includes(i)) place(at, "snare", 0.493, 0, 2.6);
-      if (i % 2 === 0 || index === 6 || index === 7 || b % 4 === 2)
-        place(at, "hat", i % 2 ? 0.052 : 0.091, 0, 0.7, i % 4 ? 0.28 : -0.2);
-      if ((i + index) % 8 === 2) place(at, "open", 0.119, 0, 2.6, -0.25);
-      if (track.bass.includes(i) && !(drop && i > 12)) {
-        const note = root + (i === 14 || (b % 2 && i === 7) ? 12 : 0);
-        place(at, index === 3 || index === 6 ? "grind" : "bass", 0.322, note, index === 4 ? 0.88 : 1.56);
-      }
-      if (fill && i >= 13) place(at, "snare", 0.126 + 0.075 * (i - 13), 0, 1.36, i % 2 ? -0.38 : 0.38);
-    }
-    for (const at of track.chops)
-      triad.forEach((n, k) =>
-        place(pos(at), "chord", 0.121, n + 12, index === 4 ? 8 : 3.75, 0.51 * (k - 1)),
-      );
-    track.keys.forEach((step, n) => {
-      const note =
-        track.riff[(n + b * track.keys.length) % track.riff.length] + (b >= 8 && n === 0 ? 12 : 0);
-      const pan = n % 2 ? 0.19 : -0.19;
-      place(pos(step), track.voice, 0.242, note, index === 4 ? 4.7 : 2.42, pan);
-      place(pos(step) + 3, track.voice, 0.075, note, 2.42, -pan * 3);
-      if (b >= 4 && b < 12) place(pos(step) + 1, "arp", 0.104, triad[(j + n) % 3] + 24, 2, -pan);
-    });
-    if (fill) place(start + 8, "rise", 0.148, 0, 8);
-  }
-}
-// Night Shift — a 16-bar instrumental for Rogue Signal, rendered into a looping
-// stereo buffer. Musical time is measured in samples and never follows frame rate.
+  // Chapter III: Community Frontier (9 distinct BPMs & electronic subgenres)
+  {
+    name: "Nix FM Signal",
+    bpm: 128,
+    style: "outrun",
+    roots: [29, 32, 34, 27],
+    minor: [true, false, false, false],
+    kicks: [0, 4, 8, 12],
+    snares: [4, 12],
+    claps: [4, 10, 12],
+    bass: [0, 2, 3, 6, 8, 10, 11, 14],
+    bassVoice: "sub",
+    padVoice: "supersaw",
+    leadVoice: "lead",
+    arpSteps: [0, 3, 6, 9, 12, 14],
+    motif: [
+      [0, 69, 3],
+      [3, 72, 2.5],
+      [6, 74, 3.5],
+      [11, 72, 3.5],
+    ],
+    motifB: [
+      [0, 77, 3.5],
+      [4, 74, 2.5],
+      [8, 72, 3.5],
+      [12, 69, 3.5],
+    ],
+    cutBase: 1540,
+    reverb: 0.36,
+    swing: 0.09,
+  },
+  {
+    name: "Agentic Bloom",
+    bpm: 136,
+    style: "techno",
+    roots: [33, 29, 36, 31],
+    minor: [true, false, false, false],
+    kicks: [0, 4, 8, 12],
+    snares: [4, 12],
+    claps: [4, 12, 14],
+    bass: [0, 2, 4, 6, 8, 10, 12, 14],
+    bassVoice: "acid",
+    padVoice: "pad",
+    leadVoice: "glass",
+    arpSteps: [0, 2, 5, 8, 10, 13],
+    motif: [
+      [0, 76, 4],
+      [5, 79, 3],
+      [9, 81, 4],
+      [14, 79, 2.5],
+    ],
+    motifB: [
+      [0, 84, 3.5],
+      [4, 81, 3],
+      [8, 79, 4],
+      [12, 76, 3.5],
+    ],
+    cutBase: 1760,
+    reverb: 0.46,
+  },
+  {
+    name: "Sub-Zero Rack",
+    bpm: 148,
+    style: "trance",
+    roots: [26, 29, 31, 24],
+    minor: [true, false, true, false],
+    kicks: [0, 4, 8, 12],
+    snares: [4, 12],
+    claps: [4, 12],
+    bass: [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15],
+    bassVoice: "reese",
+    padVoice: "pad",
+    leadVoice: "lead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 74, 4],
+      [4, 77, 3.5],
+      [8, 81, 4],
+      [13, 77, 3],
+    ],
+    motifB: [
+      [0, 82, 4],
+      [4, 81, 3],
+      [8, 77, 4],
+      [12, 74, 4],
+    ],
+    cutBase: 1840,
+    reverb: 0.48,
+  },
+  {
+    name: "Oma Hyperlaunch",
+    bpm: 140,
+    style: "outrun",
+    roots: [29, 33, 36, 31],
+    minor: [false, true, false, false],
+    kicks: [0, 4, 8, 12],
+    snares: [4, 12],
+    claps: [4, 12, 14],
+    bass: [0, 2, 3, 6, 8, 10, 12, 14],
+    bassVoice: "sub",
+    padVoice: "supersaw",
+    leadVoice: "lead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 77, 3.5],
+      [4, 81, 3],
+      [8, 84, 4],
+      [13, 81, 3],
+    ],
+    motifB: [
+      [0, 86, 3.5],
+      [4, 84, 3],
+      [8, 81, 3.5],
+      [12, 77, 4],
+    ],
+    cutBase: 1820,
+    reverb: 0.42,
+    swing: 0.06,
+  },
+  {
+    name: "Quantum Arbitrage",
+    bpm: 154,
+    style: "trance",
+    roots: [25, 28, 30, 32],
+    minor: [true, false, true, true],
+    kicks: [0, 4, 8, 12],
+    snares: [4, 12],
+    claps: [4, 10, 12],
+    bass: [0, 2, 3, 5, 7, 8, 10, 11, 13, 15],
+    bassVoice: "reese",
+    padVoice: "pad",
+    leadVoice: "glass",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 73, 3.5],
+      [4, 76, 3],
+      [8, 80, 3.5],
+      [12, 78, 3.5],
+    ],
+    motifB: [
+      [0, 83, 3.5],
+      [4, 80, 3],
+      [8, 76, 3.5],
+      [12, 73, 4],
+    ],
+    cutBase: 1920,
+    reverb: 0.46,
+  },
+  {
+    name: "Sunday Sunrise",
+    bpm: 124,
+    style: "garage",
+    roots: [29, 33, 34, 36],
+    minor: [false, true, false, false],
+    kicks: [0, 4, 8, 12],
+    snares: [4, 12],
+    claps: [4, 10, 12],
+    bass: [0, 3, 6, 8, 11, 14],
+    bassVoice: "sub",
+    padVoice: "pad",
+    leadVoice: "glass",
+    arpSteps: [0, 3, 6, 9, 12, 14],
+    motif: [
+      [0, 77, 4],
+      [4, 81, 3.5],
+      [8, 84, 4],
+      [13, 81, 3],
+    ],
+    motifB: [
+      [0, 86, 4],
+      [4, 84, 3.5],
+      [8, 81, 3.5],
+      [12, 77, 4],
+    ],
+    cutBase: 1640,
+    reverb: 0.48,
+    swing: 0.12,
+  },
+  {
+    name: "Red Team Queen",
+    bpm: 160,
+    style: "darksynth",
+    roots: [24, 27, 29, 26],
+    minor: [true, false, true, true],
+    kicks: [0, 4, 8, 10, 12],
+    snares: [4, 12],
+    claps: [4, 12, 14],
+    bass: [0, 2, 4, 6, 8, 10, 12, 14],
+    bassVoice: "acid",
+    padVoice: "supersaw",
+    leadVoice: "darklead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 72, 3],
+      [3, 75, 2.5],
+      [6, 77, 3.5],
+      [11, 75, 3],
+    ],
+    motifB: [
+      [0, 79, 3],
+      [4, 77, 2.5],
+      [8, 75, 3],
+      [12, 72, 3.5],
+    ],
+    cutBase: 1860,
+    reverb: 0.36,
+  },
+  {
+    name: "Apex Omarchy",
+    bpm: 166,
+    style: "outrun",
+    roots: [31, 34, 36, 33],
+    minor: [true, false, false, true],
+    kicks: [0, 4, 8, 12, 14],
+    snares: [4, 12],
+    claps: [4, 11, 12],
+    bass: [0, 2, 3, 6, 8, 10, 11, 14],
+    bassVoice: "reese",
+    padVoice: "supersaw",
+    leadVoice: "lead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 74, 3],
+      [3, 77, 2.5],
+      [6, 79, 3.5],
+      [10, 81, 2.5],
+      [13, 79, 3],
+    ],
+    motifB: [
+      [0, 82, 3],
+      [4, 81, 2.5],
+      [8, 79, 3],
+      [12, 74, 3.5],
+    ],
+    cutBase: 1960,
+    reverb: 0.4,
+  },
+  {
+    name: "DevSec Overdrive",
+    bpm: 170,
+    style: "darksynth",
+    roots: [28, 26, 23, 25],
+    minor: [true, false, true, false],
+    kicks: [0, 4, 8, 12, 14],
+    snares: [4, 12],
+    claps: [4, 11, 12],
+    bass: [0, 2, 3, 6, 8, 10, 12, 14],
+    bassVoice: "reese",
+    padVoice: "supersaw",
+    leadVoice: "darklead",
+    arpSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+    motif: [
+      [0, 71, 3],
+      [3, 74, 2.5],
+      [6, 76, 3],
+      [10, 74, 2.5],
+      [13, 71, 3],
+    ],
+    motifB: [
+      [0, 78, 3],
+      [4, 76, 2.5],
+      [7, 74, 3.5],
+      [11, 71, 2.5],
+      [14, 69, 2.5],
+    ],
+    cutBase: 1780,
+    reverb: 0.38,
+  },
+];
+
+// Rendered into a 16-bar seamless stereo loop off the UI thread.
 const musicRate = 32000,
   musicTempo = 144,
   musicBars = 16;
@@ -200,222 +641,460 @@ let musicEnabled = saved.get("music", true),
   musicBuffer,
   shotBank,
   shotSamples;
+
 function noiseStream(seed) {
   return () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 2147483648 - 1;
   };
 }
+
 function composeScore(index = 0) {
-  const { sin, exp, tanh, floor, abs, round, min } = Math;
+  const { sin, exp, tanh, floor, abs, round, min, max } = Math;
+  const track = tracks[index];
   const rate = musicRate,
-    tickLength = (rate * 60) / tracks[index].bpm / 4,
+    tickLength = (rate * 60) / track.bpm / 4,
     length = round(tickLength * musicBars * 16);
-  const left = new Float32Array(length),
-    right = new Float32Array(length);
+  const dryL = new Float32Array(length),
+    dryR = new Float32Array(length);
+  const sideL = new Float32Array(length),
+    sideR = new Float32Array(length);
+  const delL = new Float32Array(length),
+    delR = new Float32Array(length);
+  const revL = new Float32Array(length),
+    revR = new Float32Array(length);
+  const duck = new Float32Array(length);
+  duck.fill(1);
+
   const rand = noiseStream(92813 + 331 * index);
   const cache = new Map();
-  // Each voice is synthesized once per pitch and articulation.
-  function voice(name, note, steps) {
-    const id = [name, note, steps].join("/");
+  const saw = (ph) => 2 * (ph - floor(ph + 0.5));
+  const sq = (ph, w = 0.5) => (ph - floor(ph) < w ? 1 : -1);
+
+  // Synthesize rich stereo filtered voices; cached per (name, note, steps, cutBucket).
+  function voice(name, note, steps, cut = 1400) {
+    const cutKey = round(cut / 220) * 220;
+    const id = name + "/" + note + "/" + steps + "/" + cutKey;
     if (cache.has(id)) return cache.get(id);
     const duration = (steps * tickLength) / rate;
-    const data = new Float32Array(round(rate * duration));
+    const n = max(16, round(rate * duration));
+    const L = new Float32Array(n),
+      R = new Float32Array(n);
     const freq = 440 * 2 ** ((note - 69) / 12);
-    let last = 0,
-      lp = 0;
-    for (let i = 0; i < data.length; i++) {
-      const t = i / rate,
-        unit = t / duration,
-        p = TAU * freq * t;
-      const white = rand(),
-        high = white - last;
-      last = white;
-      const end = min(1, (data.length - i - 1) / (rate * 0.013));
-      let v = 0;
-      switch (name) {
-        case "kick":
-          v =
-            tanh(2.4 * sin(TAU * (47 * t + 1.98 * (1 - exp(-t * 63)))) * exp(-t * 12)) +
-            0.24 * white * exp(-t * 490);
-          break;
-        case "snare": {
-          const crack =
-            exp(-t * 20) + 0.72 * exp(-abs(t - 0.012) * 180) + 0.46 * exp(-abs(t - 0.024) * 190);
-          lp += 0.68 * (white - lp);
-          v =
-            0.58 * sin(TAU * 181 * t + 2.1 * (1 - exp(-93 * t))) * exp(-t * 29) +
-            (0.72 * lp + 0.24 * high) * crack;
-          break;
-        }
-        case "hat":
-        case "open":
-          v = (high * 0.72 + sin(t * 46701) * 0.07) * exp(-t * (name === "hat" ? 88 : 19));
-          break;
-        case "bass":
-          v =
-            tanh(
-              1.55 * sin(p) +
-                0.72 * sin(p * 2 + 0.64 * sin(3 * p)) +
-                0.48 * sin(p * 3) +
-                0.27 * sin(p * 5),
-            ) *
-            min(1, t * 330) *
-            (0.73 + 0.27 * exp(-t * 36));
-          break;
-        case "bell":
-          v =
-            (sin(p + 2.7 * exp(-26 * t) * sin(p * 2.013)) + 0.36 * sin(p * 3.014)) *
-            min(1, t * 800) *
-            exp(-3.1 * unit);
-          break;
-        case "pluck":
-          v =
-            (sin(p) + 0.71 * sin(2 * p) + 0.29 * sin(3 * p) + 0.16 * high * exp(-150 * t)) *
-            0.86 *
-            min(1, t * 920) *
-            exp(-unit * 4);
-          break;
-        case "air":
-          v = (sin(p) + sin(p * 1.006) + 0.55 * sin(p * 1.5)) * 0.52 * min(1, t * 55) * exp(-unit * 2);
-          break;
-        case "grind":
-          v =
-            tanh(1.9 * sin(p + 0.82 * sin(p * 2.03)) + 0.48 * sin(p * 0.991) + 0.38 * sin(p * 3)) *
-            min(1, t * 360) *
-            exp(-unit * 0.86);
-          break;
-        case "chord":
-          v =
-            (sin(p) + 0.75 * sin(p * 1.008) + 0.35 * sin(p * 2.003) + 0.25 * sin(p * 3.01)) *
-            0.45 *
-            exp(-unit * 2.1) *
-            min(1, t * 107);
-          break;
-        case "arp":
-          v =
-            (sin(p + 1.65 * exp(-32 * t) * sin(p * 2)) + 0.35 * sin(p * 2.006)) *
-            0.78 *
-            exp(-unit * 4) *
-            min(1, t * 850);
-          break;
-        case "lead": {
-          let phase = p + 0.06 * sin(t * 35);
-          v =
-            tanh(
-              (sin(phase) + 0.83 * sin(phase * 0.995) + 0.75 * sin(phase * 1.005)) * 0.8 +
-                0.37 * sin(2 * phase) +
-                0.33 * sin(3 * phase),
-            ) *
-            min(1, t * 188) *
-            (0.65 + 0.35 * exp(-t * 20));
-          break;
-        }
-        case "rise":
-          lp += (0.012 + 0.92 * unit ** 3) * (white - lp);
-          v = lp * unit ** 2;
+    const invRate = 1 / rate;
+    const endFade = rate * 0.015;
+
+    // Two-channel Chamberlin SVF states
+    let lpL = 0,
+      bpL = 0,
+      lpR = 0,
+      bpR = 0;
+    let ph1 = 0,
+      ph2 = 0.17,
+      ph3 = 0.43,
+      ph4 = 0.71,
+      ph5 = 0.89;
+    let prevN = 0,
+      lpN = 0;
+
+    for (let i = 0; i < n; i++) {
+      const t = i * invRate,
+        u = i / n;
+      const envEnd = min(1, (n - 1 - i) / endFade);
+      const wn = rand(),
+        wn2 = rand();
+      const hpN = wn - prevN;
+      prevN = wn;
+      let sL = 0,
+        sR = 0;
+
+      if (name === "kick") {
+        const pitch = 44 + 125 * exp(-t * 48);
+        ph1 += pitch * invRate;
+        const body = sin(TAU * ph1) * exp(-t * 9.5);
+        const sub = sin(TAU * 46 * t) * exp(-t * 6.5) * 0.45;
+        const click = (hpN * 0.55 + sin(TAU * 1350 * t) * 0.45) * exp(-t * 210);
+        sL = sR = tanh(1.85 * (body + sub) + click * 0.65);
+      } else if (name === "snare") {
+        // Punchy snare body + wide stereo cyberpunk gated-reverb burst
+        const body = sin(TAU * (175 * t + 1.8 * (1 - exp(-t * 85)))) * exp(-t * 24);
+        const crack = (hpN * 0.65 + wn * 0.35) * exp(-t * 32);
+        const gate = t < 0.16 ? 0.52 * exp(-t * 4.5) : 0.52 * exp(-0.72 - (t - 0.16) * 32);
+        lpL += 0.34 * (wn - lpL);
+        lpR += 0.34 * (wn2 - lpR);
+        sL = tanh(body * 0.85 + crack * 0.95 + lpL * gate);
+        sR = tanh(body * 0.85 + crack * 0.95 + lpR * gate);
+      } else if (name === "clap") {
+        const burst =
+          exp(-abs(t - 0.0) * 190) +
+          0.85 * exp(-abs(t - 0.011) * 185) +
+          0.75 * exp(-abs(t - 0.023) * 180) +
+          0.65 * exp(-max(0, t - 0.032) * 26);
+        lpL += 0.28 * (wn - lpL);
+        lpR += 0.28 * (wn2 - lpR);
+        sL = (wn - lpL * 0.7) * burst * 0.72;
+        sR = (wn2 - lpR * 0.7) * burst * 0.72;
+      } else if (name === "hat" || name === "open" || name === "crash") {
+        // Authentic TR-808 6-oscillator metallic inharmonic cluster
+        const base = name === "crash" ? 265 : 318;
+        const m =
+          (sq(t * base) +
+            sq(t * base * 1.447) +
+            sq(t * base * 1.617) +
+            sq(t * base * 1.926) +
+            sq(t * base * 2.503) +
+            sq(t * base * 2.664)) *
+          0.16;
+        const decay = name === "crash" ? exp(-t * 2.4) : exp(-t * (name === "hat" ? 68 : 13));
+        const rawL = m * 0.55 + wn * 0.45;
+        const rawR = m * 0.55 + wn2 * 0.45;
+        lpL += 0.52 * (rawL - lpL);
+        lpR += 0.52 * (rawR - lpR);
+        sL = (rawL - lpL) * decay;
+        sR = (rawR - lpR) * decay;
+      } else if (name === "tom") {
+        const p = freq * (1 + 0.75 * exp(-t * 24));
+        ph1 += p * invRate;
+        sL = sR = tanh(1.4 * sin(TAU * ph1) + 0.18 * wn * exp(-t * 60)) * exp(-t * 10);
+      } else if (name === "sub") {
+        ph1 += freq * invRate;
+        ph2 += freq * 1.004 * invRate;
+        const raw = sin(TAU * ph1) * 0.85 + saw(ph2) * 0.48;
+        const f = min(0.75, (2 * sin(PI * min(cut * (0.28 + 1.15 * exp(-t * 18)), rate * 0.4) * invRate)));
+        lpL += f * (raw - lpL);
+        const env = min(1, t * 240) * (0.72 + 0.28 * exp(-t * 12));
+        sL = sR = tanh(lpL * 1.65) * env;
+      } else if (name === "reese") {
+        // Fat detuned cyberpunk / DnB Reese bass with mono sub + stereo growl
+        ph1 += freq * invRate;
+        ph2 += freq * 0.992 * invRate;
+        ph3 += freq * 1.008 * invRate;
+        ph4 += freq * 2.005 * invRate;
+        const sub = sin(TAU * ph1) * 0.65;
+        const inL = sub + (saw(ph2) + 0.7 * saw(ph3) + 0.35 * saw(ph4)) * 0.42;
+        const inR = sub + (saw(ph3) + 0.7 * saw(ph2) - 0.35 * saw(ph4)) * 0.42;
+        const fc = min(rate * 0.38, cut * (0.35 + 1.1 * exp(-t * 11) + 0.25 * sin(TAU * 2.5 * t)));
+        const f = 2 * sin(PI * fc * invRate);
+        const q = 0.58;
+        bpL += f * (inL - lpL - q * bpL);
+        lpL += f * bpL;
+        bpR += f * (inR - lpR - q * bpR);
+        lpR += f * bpR;
+        const env = min(1, t * 180) * (0.8 + 0.2 * exp(-t * 10));
+        sL = tanh(lpL * 1.65) * env;
+        sR = tanh(lpR * 1.65) * env;
+      } else if (name === "acid") {
+        ph1 += freq * invRate;
+        ph2 += freq * 0.5 * invRate;
+        const raw = saw(ph1) * 0.75 + sq(ph2, 0.35) * 0.38;
+        const fc = min(rate * 0.38, cut * (0.24 + 2.1 * exp(-t * 17)));
+        const f = 2 * sin(PI * fc * invRate);
+        const q = 0.32;
+        bpL += f * (raw - lpL - q * bpL);
+        lpL += f * bpL;
+        const env = min(1, t * 300) * exp(-u * 1.1);
+        sL = sR = tanh(lpL * 1.9) * env;
+      } else if (name === "pad") {
+        // Lush 5-voice stereo analog Juno string pad
+        const vib = 1 + 0.0025 * sin(TAU * 4.2 * t);
+        ph1 += freq * 0.991 * vib * invRate;
+        ph2 += freq * 0.997 * invRate;
+        ph3 += freq * 1.003 * invRate;
+        ph4 += freq * 1.009 * vib * invRate;
+        ph5 += freq * 0.5 * invRate;
+        const inL = (saw(ph1) + saw(ph2) * 0.8 + saw(ph3) * 0.5 + sin(TAU * ph5) * 0.55) * 0.36;
+        const inR = (saw(ph4) + saw(ph3) * 0.8 + saw(ph2) * 0.5 + sin(TAU * ph5) * 0.55) * 0.36;
+        const fc = min(rate * 0.36, cut * (0.55 + 0.45 * sin(PI * u)));
+        const f = 2 * sin(PI * fc * invRate);
+        lpL += f * (inL - lpL);
+        lpR += f * (inR - lpR);
+        const env = min(1, t / 0.24) * (1 - 0.35 * u);
+        sL = lpL * env;
+        sR = lpR * env;
+      } else if (name === "supersaw") {
+        // Wide detuned analog synthwave brass/chord stack
+        ph1 += freq * 0.988 * invRate;
+        ph2 += freq * 0.995 * invRate;
+        ph3 += freq * 1.0 * invRate;
+        ph4 += freq * 1.005 * invRate;
+        ph5 += freq * 1.012 * invRate;
+        const inL = (saw(ph1) + saw(ph2) + saw(ph3) * 0.7 + saw(ph4) * 0.5) * 0.3;
+        const inR = (saw(ph5) + saw(ph4) + saw(ph3) * 0.7 + saw(ph2) * 0.5) * 0.3;
+        const fc = min(rate * 0.38, cut * (0.42 + 1.45 * exp(-t * 5.2)));
+        const f = 2 * sin(PI * fc * invRate);
+        const q = 0.65;
+        bpL += f * (inL - lpL - q * bpL);
+        lpL += f * bpL;
+        bpR += f * (inR - lpR - q * bpR);
+        lpR += f * bpR;
+        const env = min(1, t * 45) * exp(-u * 1.35);
+        sL = tanh(lpL * 1.25) * env;
+        sR = tanh(lpR * 1.25) * env;
+      } else if (name === "pluck") {
+        // Warm Moog-style filtered analog pluck (zero chiptune harshness)
+        ph1 += freq * 0.996 * invRate;
+        ph2 += freq * 1.004 * invRate;
+        const inL = (saw(ph1) + 0.6 * sq(ph2, 0.35)) * 0.5;
+        const inR = (saw(ph2) + 0.6 * sq(ph1, 0.35)) * 0.5;
+        const fc = min(rate * 0.38, cut * (0.2 + 2.3 * exp(-t * 22)));
+        const f = 2 * sin(PI * fc * invRate);
+        const q = 0.55;
+        bpL += f * (inL - lpL - q * bpL);
+        lpL += f * bpL;
+        bpR += f * (inR - lpR - q * bpR);
+        lpR += f * bpR;
+        const env = min(1, t * 420) * exp(-t * 7.5);
+        sL = lpL * env;
+        sR = lpR * env;
+      } else if (name === "lead" || name === "darklead") {
+        const dark = name === "darklead";
+        const vib = 1 + (dark ? 0.004 : 0.0055) * sin(TAU * 5.4 * t) * min(1, t * 3.5);
+        ph1 += freq * 0.994 * vib * invRate;
+        ph2 += freq * 1.006 * vib * invRate;
+        ph3 += freq * 0.5 * invRate;
+        const inL = (saw(ph1) + 0.75 * sq(ph2, dark ? 0.28 : 0.44) + (dark ? 0.55 * saw(ph3) : 0.25 * sin(TAU * ph3))) * 0.42;
+        const inR = (saw(ph2) + 0.75 * sq(ph1, dark ? 0.28 : 0.44) + (dark ? 0.55 * saw(ph3) : 0.25 * sin(TAU * ph3))) * 0.42;
+        const fc = min(rate * 0.4, cut * (dark ? 0.55 + 1.8 * exp(-t * 10) : 0.48 + 1.55 * exp(-t * 7.5)));
+        const f = 2 * sin(PI * fc * invRate);
+        const q = dark ? 0.4 : 0.56;
+        bpL += f * (inL - lpL - q * bpL);
+        lpL += f * bpL;
+        bpR += f * (inR - lpR - q * bpR);
+        lpR += f * bpR;
+        const env = min(1, t * 140) * (0.78 + 0.22 * exp(-t * 9)) * exp(-u * 0.85);
+        const drive = dark ? 2.1 : 1.3;
+        sL = tanh(lpL * drive) * env;
+        sR = tanh(lpR * drive) * env;
+      } else if (name === "glass") {
+        // Warm cinematic chorus electric-piano / synth keys
+        const fm = 0.95 * exp(-t * 14) * sin(TAU * freq * 2 * t);
+        ph1 += freq * 0.998 * invRate;
+        ph2 += freq * 1.002 * invRate;
+        const inL = sin(TAU * ph1 + fm) * 0.75 + sin(TAU * ph1 * 2) * 0.2 * exp(-t * 8);
+        const inR = sin(TAU * ph2 + fm) * 0.75 + sin(TAU * ph2 * 2) * 0.2 * exp(-t * 8);
+        const env = min(1, t * 280) * exp(-u * 2.1);
+        sL = inL * env;
+        sR = inR * env;
+      } else if (name === "riser") {
+        const fc = 180 + 4600 * u ** 2.6;
+        const f = min(0.85, 2 * sin(PI * fc * invRate));
+        lpN += f * (wn - lpN);
+        ph1 += (110 + 420 * u * u) * invRate;
+        const sweep = (lpN * 0.75 + saw(ph1) * 0.28) * u * u;
+        sL = sweep * (0.85 + 0.15 * sin(TAU * 3 * t));
+        sR = sweep * (0.85 - 0.15 * sin(TAU * 3 * t));
       }
-      data[i] = v * end;
+      L[i] = sL * envEnd;
+      R[i] = sR * envEnd;
     }
-    cache.set(id, data);
-    return data;
+    const pair = [L, R];
+    cache.set(id, pair);
+    return pair;
   }
-  // Wrap tails around bar one so the delay and cymbals survive the loop seam.
-  function place(at, type, level, note = 0, span = 2, pan = 0) {
-    const samples = voice(type, note, span);
-    const l = level * (1 - pan),
-      r = level * (1 + pan);
-    let k = round(at * tickLength) % length;
-    for (let i = 0; i < samples.length; i++) {
-      left[k] += l * samples[i];
-      right[k] += r * samples[i];
+
+  // Stamp onto dry or sidechained bus + optional delay & reverb sends (loop-wrapped).
+  function place(at, type, level, note = 0, span = 2, pan = 0, bus = "side", cut = 1400, delSend = 0, revSend = 0) {
+    const [L, R] = voice(type, note, span, cut);
+    const gl = level * (1 - pan * 0.5),
+      gr = level * (1 + pan * 0.5);
+    const outL = bus === "dry" ? dryL : sideL,
+      outR = bus === "dry" ? dryR : sideR;
+    let k = ((round(at * tickLength) % length) + length) % length;
+    for (let i = 0; i < L.length; i++) {
+      const vl = gl * L[i],
+        vr = gr * R[i];
+      outL[k] += vl;
+      outR[k] += vr;
+      if (delSend) {
+        delL[k] += vl * delSend;
+        delR[k] += vr * delSend;
+      }
+      if (revSend) {
+        revL[k] += vl * revSend;
+        revR[k] += vr * revSend;
+      }
       if (++k === length) k = 0;
     }
-  }
-  if (index !== 0) arrangeTrack(tracks[index], index, place);
-  else {
-    const progression = [
-      [30, 33, 37],
-      [26, 30, 33],
-      [33, 37, 40],
-      [28, 32, 35],
-    ];
-    // F# minor, D, A, E. A call and response comes forward in the second half.
-    const hook = [
-      [
-        [0, 73, 2.4],
-        [3, 69, 1.6],
-        [6, 66, 3],
-        [10, 69, 1.6],
-        [12, 73, 3],
-      ],
-      [
-        [0, 76, 3],
-        [4, 74, 2],
-        [7, 73, 4],
-        [13, 69, 2],
-      ],
-      [
-        [0, 69, 2.5],
-        [3, 73, 1.8],
-        [6, 76, 3],
-        [10, 81, 2],
-        [13, 80, 2.5],
-      ],
-      [
-        [0, 76, 3],
-        [4, 71, 2.5],
-        [7, 68, 2],
-        [10, 71, 2.6],
-        [14, 73, 1.8],
-      ],
-    ];
-    for (let bar = 0; bar < musicBars; bar++) {
-      const start = bar * 16,
-        chord = progression[bar % 4],
-        root = chord[0],
-        fill = bar % 4 === 3;
-      const breakBar = bar === 7 || bar === 15;
-      for (let i = 0; i < 16; i++) {
-        const at = start + i;
-        if (i % 4 === 0 && (!breakBar || i < 10)) place(at, "kick", 0.66, 0, 3);
-        if (i === 4 || i === 12) place(at, "snare", 0.51, 0, 2.5);
-        if (fill && i >= 13) place(at, "snare", 0.14 + (i - 13) * 0.082, 0, 1.4, i % 2 ? 0.28 : -0.28);
-        if (i % 4 === 2) place(at, "open", 0.133, 0, 1.65, 0.17);
-        else if (i % 2 === 0 || bar % 8 >= 4)
-          place(at, "hat", 0.092 + (i % 2 ? -0.041 : 0), 0, 0.68, i % 2 ? 0.3 : -0.3);
-        if ([1, 2, 5, 7, 9, 10, 13, 15].includes(i) && (!breakBar || i < 13))
-          place(
-            at,
-            "bass",
-            i % 4 === 2 ? 0.37 : 0.275,
-            root + (i === 7 || i === 15 ? 12 : 0),
-            i === 2 || i === 10 ? 1.87 : 0.88,
-          );
-        if (i % 2 === 0 || (bar >= 4 && bar < 8)) {
-          const arp = [0, 2, 1, 2, 0, 1, 2, 1];
-          const key = chord[arp[i >> 1]] + 24 + (i % 2 === 1 || i === 6 ? 12 : 0);
-          place(at, "arp", bar < 8 ? 0.174 : 0.108, key, 2.1, i % 4 ? 0.36 : -0.36);
-          place(at + 3, "arp", 0.045, key, 2.1, i % 4 ? -0.65 : 0.65);
-        }
+    // Kick triggers tight modern sidechain compression on synth & bass bus
+    if (type === "kick") {
+      const duckLen = round(rate * 0.185);
+      let d = ((round(at * tickLength) % length) + length) % length;
+      for (let i = 0; i < duckLen; i++) {
+        const u = i / duckLen;
+        const g = 0.36 + 0.64 * (u * u * (3 - 2 * u));
+        if (g < duck[d]) duck[d] = g;
+        if (++d === length) d = 0;
       }
-      for (const at of [0, 6, 11])
-        chord.forEach((key, i) =>
-          place(start + at, "chord", 0.125, key + 12, at === 0 ? 5 : 3.7, (i - 1) * 0.57),
-        );
-      if (bar >= 8)
-        for (const [offset, n, d] of hook[bar % 4]) {
-          const pitch = bar >= 12 && offset === 0 ? n + 12 : n;
-          place(start + offset, "lead", 0.187, pitch, d);
-          place(start + offset + 3, "lead", 0.047, pitch, d, -0.62);
-          place(start + offset + 6, "lead", 0.029, pitch, d, 0.62);
-        }
-      if (fill) place(start + 8, "rise", 0.16, 0, 8);
     }
   }
+
+  // 16-bar studio electronic song arc: Intro (0-3) -> Build (4-7) -> Drop (8-11) -> Peak (12-15)
+  for (let b = 0; b < musicBars; b++) {
+    const start = b * 16,
+      j = b % 4,
+      root = track.roots[j],
+      minor = track.minor[j];
+    const triad = [root + 24, root + 24 + (minor ? 3 : 4), root + 31];
+    const seventh = root + 24 + (minor ? 10 : 11);
+    const fill = j === 3,
+      dropBar = b === 0 || b === 8,
+      breakBar = b === 7 || b === 15;
+    // Four-stage macro filter curve keeps voice cache compact while evolving across sections
+    const barBright = b < 4 ? 0.78 : b < 8 ? 0.96 : b < 12 ? 1.16 : 1.32;
+    const cut = track.cutBase * barBright;
+    const pos = (step) => start + step + (step % 2 ? track.swing || 0 : 0);
+
+    // Crash cymbal marks bar 1 & bar 9 chorus drop
+    if (dropBar) place(start, "crash", 0.24, 0, 12, 0.15, "dry", cut, 0, 0.55);
+
+    // Warm stereo pad / supersaw harmony sustained across each bar
+    const padGain = b >= 8 ? 0.155 : 0.125;
+    const padNotes = b >= 4 ? [...triad, seventh] : triad;
+    padNotes.forEach((n, k) =>
+      place(
+        start,
+        track.padVoice,
+        padGain,
+        n,
+        track.padVoice === "pad" ? 16 : 8,
+        (k - 1.5) * 0.35,
+        "side",
+        cut * 0.85,
+        0,
+        0.48,
+      ),
+    );
+    if (track.padVoice === "supersaw" && b >= 4 && !breakBar)
+      triad.forEach((n, k) => place(pos(6), "supersaw", 0.11, n, 4.5, (k - 1) * 0.4, "side", cut, 0.25, 0.35));
+
+    // Drums & bass groove
+    for (let i = 0; i < 16; i++) {
+      const at = pos(i);
+      if (track.kicks.includes(i) && !(breakBar && i >= 10))
+        place(at, "kick", 0.64, 0, 3.2, 0, "dry");
+      if (track.snares.includes(i) && !(breakBar && i === 12 && b === 7))
+        place(at, "snare", 0.44, 0, 3.5, 0, "dry", 2000, 0, 0.45);
+      if (track.claps.includes(i) && b >= 4)
+        place(at, "clap", 0.22, 0, 2.2, i % 8 ? -0.2 : 0.2, "dry", 2000, 0, 0.38);
+      // Shimmering 808 hi-hat groove with ghost accents
+      if (i % 4 === 2) place(at, "open", 0.125, 0, 2.8, -0.22, "dry", 2000, 0, 0.18);
+      else if (i % 2 === 0 || b >= 4)
+        place(at, "hat", i % 2 ? 0.058 : 0.095, 0, 0.9, i % 4 ? 0.28 : -0.24, "dry");
+      // Ghost DnB snare rolls for breakbeat tracks
+      if ((track.style === "dnb" || track.style === "neuro") && (i === 7 || i === 9) && b >= 2)
+        place(at, "snare", 0.14, 0, 1.5, i === 7 ? -0.3 : 0.3, "dry", 1800, 0, 0.2);
+
+      // Driving filtered bassline
+      if (track.bass.includes(i) && !(breakBar && i >= 12)) {
+        const oct = i === 14 || (b % 2 && i === 7) ? 12 : 0;
+        place(at, track.bassVoice, 0.36, root + oct, track.bassVoice === "reese" ? 2.4 : 1.7, 0, "side", cut * 0.92);
+      }
+
+      // Analog Moog pluck arpeggio enters on build & chorus
+      if (b >= 4 && track.arpSteps.includes(i) && !(breakBar && i >= 12)) {
+        const arpNote = triad[(i + b) % 3] + (i % 4 === 2 ? 12 : 0);
+        place(at, "pluck", b >= 8 ? 0.145 : 0.115, arpNote, 1.8, i % 4 ? 0.42 : -0.42, "side", cut * 1.15, 0.42, 0.26);
+      }
+
+      // Resonant synth tom fills at phrase endings
+      if (fill && i >= 12) {
+        const tomPitch = 52 - (i - 12) * 3;
+        place(at, "tom", 0.22 + (i - 12) * 0.04, tomPitch, 2.2, ((i - 12) / 3 - 0.5) * 0.85, "dry", 2000, 0, 0.35);
+      }
+    }
+
+    // Expressive stereo synth lead enters in chorus drop (bars 8-15) + teaser on bars 4-7
+    const phrase = j % 2 === 0 ? track.motif : track.motifB;
+    if (b >= 4) {
+      const fullLead = b >= 8;
+      for (const [step, pitch, dur] of phrase) {
+        if (!fullLead && step > 7) continue;
+        const boost = b >= 12 && step === 0 ? 12 : 0;
+        place(
+          pos(step),
+          track.leadVoice,
+          fullLead ? 0.245 : 0.155,
+          pitch + boost,
+          dur,
+          step % 4 ? 0.22 : -0.22,
+          "side",
+          cut * (fullLead ? 1.25 : 0.9),
+          0.45,
+          0.42,
+        );
+        // High octave counter-harmony in the final 4 peak bars
+        if (b >= 12 && step === 0)
+          place(pos(step), "glass", 0.12, pitch + 12, dur + 1, -0.35, "side", cut * 1.2, 0.38, 0.52);
+      }
+    }
+    if (fill) place(start + 8, "riser", breakBar ? 0.22 : 0.13, 0, 8, 0, "side", 2400, 0, 0.35);
+  }
+
+  // Tempo-synced dotted-eighth stereo ping-pong tape delay (loop-wrapped)
+  const delaySamples = round(tickLength * 3);
+  let dFiltL = 0,
+    dFiltR = 0;
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < length; i++) {
+      const prev = (i - delaySamples + length) % length;
+      dFiltL += 0.35 * (delR[prev] - dFiltL);
+      dFiltR += 0.35 * (delL[prev] - dFiltR);
+      if (pass === 1) {
+        delL[i] += dFiltL * 0.42;
+        delR[i] += dFiltR * 0.42;
+      }
+    }
+  }
+
+  // Lush 4-comb stereo hall reverb with HF damping (2-pass seamless loop wrap)
+  const wetL = new Float32Array(length),
+    wetR = new Float32Array(length);
+  const combsL = [1187, 1453, 1741, 2089],
+    combsR = [1229, 1499, 1787, 2131];
+  for (let c = 0; c < 4; c++) {
+    const dL = combsL[c],
+      dR = combsR[c],
+      fb = 0.72 - c * 0.025;
+    const bufL = new Float32Array(dL),
+      bufR = new Float32Array(dR);
+    let idxL = 0,
+      idxR = 0,
+      lpL = 0,
+      lpR = 0;
+    // Prime delay lines with last 0.4s of loop so reverb tails cross bar 0 seamlessly
+    const prime = min(length, round(rate * 0.42));
+    for (let p = length - prime; p < length; p++) {
+      lpL += 0.42 * (bufL[idxL] - lpL);
+      bufL[idxL] = revL[p] + lpL * fb;
+      if (++idxL === dL) idxL = 0;
+      lpR += 0.42 * (bufR[idxR] - lpR);
+      bufR[idxR] = revR[p] + lpR * fb;
+      if (++idxR === dR) idxR = 0;
+    }
+    for (let i = 0; i < length; i++) {
+      const oL = bufL[idxL];
+      lpL += 0.42 * (oL - lpL);
+      bufL[idxL] = revL[i] + lpL * fb;
+      wetL[i] += oL * 0.26;
+      if (++idxL === dL) idxL = 0;
+      const oR = bufR[idxR];
+      lpR += 0.42 * (oR - lpR);
+      bufR[idxR] = revR[i] + lpR * fb;
+      wetR[i] += oR * 0.26;
+      if (++idxR === dR) idxR = 0;
+    }
+  }
+
+  // Combine dry drums, kick-sidechained synths/bass, ping-pong delay and hall reverb
+  const left = new Float32Array(length),
+    right = new Float32Array(length);
+  const revMix = track.reverb ?? 0.36;
   for (let i = 0; i < length; i++) {
-    left[i] = tanh(left[i] * 1.28);
-    right[i] = tanh(right[i] * 1.28);
+    const g = duck[i];
+    const l = dryL[i] + sideL[i] * g + delL[i] * 0.52 + wetL[i] * revMix;
+    const r = dryR[i] + sideR[i] * g + delR[i] * 0.52 + wetR[i] * revMix;
+    left[i] = tanh(l * 1.18) * 0.96;
+    right[i] = tanh(r * 1.18) * 0.96;
   }
   return [left, right];
 }
@@ -502,13 +1181,12 @@ function prepareNextTrack(index) {
     const code = [
       "const tracks=" +
         JSON.stringify(tracks) +
-        ",TAU=2*Math.PI,musicRate=" +
+        ",TAU=2*Math.PI,PI=Math.PI,musicRate=" +
         musicRate +
         ",musicBars=" +
         musicBars +
         ";",
       noiseStream.toString(),
-      arrangeTrack.toString(),
       composeScore.toString(),
       "const audio=composeScore(" + index + ");postMessage(audio,audio.map(c=>c.buffer));",
     ].join(";");

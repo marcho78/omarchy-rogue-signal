@@ -15,8 +15,9 @@ Fork the project or work on a local branch. Use a desktop browser with WebGL 2 f
 | --- | --- |
 | Input, timing, pause and theme | [game.html](src/game.html) contains the adapted Game Vibes frame. Its `NAME` value preserves the existing save namespace. |
 | Map layout | [districts.js](src/districts.js) defines local positions for cover, patrols and pickups. [city.js](src/city.js) and [landmarks.js](src/landmarks.js) build each district. |
-| Chapter II | [protocol.js](src/protocol.js) defines the four worlds. [worlds.js](src/worlds.js) builds their landscapes on first entry. [encounters.js](src/encounters.js) runs boss attacks, shields, stasis and prisms. |
+| Chapters II and III | [protocol.js](src/protocol.js) defines the 13 worlds. [worlds.js](src/worlds.js) builds their landscapes on first entry. [encounters.js](src/encounters.js) runs boss attacks, shields, stasis and prisms. |
 | Laptop | [desktop.js](src/desktop.js) handles the lid, countdown and window swaps. [protocol.html](src/protocol.html) and [protocol.css](src/protocol.css) contain the overlay and chapter HUD. |
+| Environment design | [lighting.js](src/lighting.js) sets the sun, fog, bounce light and reflections for each map. [scenery.js](src/scenery.js) and [landscapes.js](src/landscapes.js) add details and moving landmarks. Keep decorative geometry clear of playable paths. |
 | Sky, materials and lights | [graphics.js](src/graphics.js) handles batching, reflections, bloom and the scan effect. |
 | Banners and posters | [posters.js](src/posters.js) draws the lettering and illustrations into a shared texture for signs and fabric. |
 | Animation and models | [models.js](src/models.js) constructs the androids. [movement.js](src/movement.js) solves their gait. |
@@ -39,7 +40,7 @@ node tests/audio.test.cjs --preview
 node tests/posters.test.cjs --preview
 ```
 
-The preview commands write to `previews/`. The soundtrack sampler and poster sheet are included in the project. Extra WAV exports are ignored. The chapter screenshots show the game HUD and simulated desktop. The city previews use offscreen renders with the HUD hidden.
+The preview commands write to `previews/`. The soundtrack sampler and poster sheet are included in the project. Extra WAV exports are ignored. The map galleries show in-engine renders with the HUD hidden. The laptop preview shows the simulated desktop. Run `node tests/environments.test.cjs` after changing a lighting profile or a patrol roster.
 
 Before submitting a visual or input change, check the game in a real browser. Try entering and leaving a single map, starting the campaign, pausing, resuming and listening through a map transition. Automated tests cannot confirm pointer capture, graphics driver output or speaker playback.
 

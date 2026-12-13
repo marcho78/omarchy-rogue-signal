@@ -40,27 +40,43 @@ check(
   "switch back to the city",
 );
 check(
-  `deployMap(8);P.pos.z===roofZ(level)+15&&(!world.visible)&&!sky.visible&&agents[0].boss&&agents[0].o.crown&&agents[1].o.skin`,
+  `deployMap(8);P.pos.z===realmSpawnZ(level)&&(!world.visible)&&!sky.visible&&agents[0].boss&&agents[0].o.crown&&agents[1].o.skin`,
   "frontier art and characters replace the city",
 );
 check(
-  `frontier.every(d=>[...d.patrol,...d.nodes,...d.aid,...d.drops,...(d.laptop?[d.laptop]:[])].every(([x,z])=>!d.cover.some(([a,b,w,l])=>Math.abs(a-x)<w*.5+.48&&Math.abs(b-z)<l*.5+.48)))`,
-  "all spawns, objectives and pickups clear cover",
+  `frontier.every(d=>d.cover.length>=16&&d.cores.length>=3&&d.vents.length>=2&&[...d.patrol,...d.nodes,...d.cores,...d.vents,...d.aid,...d.drops,...(d.laptop?[d.laptop]:[])].every(([x,z])=>!d.cover.some(([a,b,w,l])=>Math.abs(a-x)<w*.5+.48&&Math.abs(b-z)<l*.5+.48)))`,
+  "all spawns, objectives, EMP cores, vents and pickups clear cover",
+);
+check(
+  `frontier.every(d=>d.patrol.every((p,i)=>d.patrol.every((q,j)=>i===j||Math.hypot(p[0]-q[0],p[1]-q[1])>=9)))`,
+  "robots spawn well separated across pockets",
 );
 check(
   `const boss=agents[0];impact(boss,boss.p,false,200);boss.hp===boss.max&&!opened&&shielded()`,
-  "sun dials protect the Exile",
+  "relay pylons protect the Exile",
 );
 check(
-  `press("KeyQ");tickMany(1);const dashZ=P.pos.z;press("KeyQ");tickMany(1);dashZ===P.pos.z&&dashCD>3&&dashZ<roofZ(level)+11`,
-  "dash moves the player once per cooldown",
+  `const rune=activeRealm().runes[0];const from=V(rune.x,1.65,rune.z+4);hitRealmProp(from,V(0,0,-1),10,95);!rune.base.visible`,
+  "shield pylons can be destroyed by shooting from range",
 );
 check(
-  `P.pos.set(-7,0,roofZ(level)+12);press("KeyQ");dashCD=0;tickMany(1);P.pos.z>=roofZ(level)+10.84`,
-  "dash stops at solid cover",
+  `const core=activeRealm().cores[0];const bot=agents[1];bot.p.set(core.x+3,0,core.z);const prevHp=bot.hp;hitRealmProp(V(core.x,1,core.z+3),V(0,0,-1),10,60);!core.active&&bot.hp<prevHp&&bot.frozen>2`,
+  "shooting an EMP core blasts and stuns nearby bots",
 );
 check(
-  `P.pos.set(-4,0,roofZ(level)+8);press('KeyG');tickMany(80);field.visible&&stasisCD>8&&agents.some(a=>a.frozen>0)`,
+  `deployMap(8);const vent=activeRealm().vents[0];P.pos.set(vent.x,0,vent.z);tickMany(1);P.vy>8`,
+  "boost vents launch the player vertically",
+);
+check(
+  `deployMap(8);press("KeyQ");tickMany(18);const dashZ=P.pos.z;P.vel.set(0,0,0);press("KeyQ");tickMany(1);dashZ===P.pos.z&&dashCD>2.8&&dashZ<realmSpawnZ(level)-4`,
+  "smooth phase dash moves the player once per cooldown",
+);
+check(
+  `P.pos.set(0,0,roofZ(level)+19.5);press("KeyQ");dashCD=0;tickMany(18);P.pos.z>=roofZ(level)+17.84`,
+  "dash stops cleanly at solid cover",
+);
+check(
+  `deployMap(8);P.pos.set(-17,0,roofZ(level)+12);press('KeyG');tickMany(80);field.visible&&stasisCD>8&&agents.some(a=>a.frozen>0)`,
   "stasis grenade temporarily interrupts enemies",
 );
 check(
@@ -73,10 +89,10 @@ check(
 );
 check(
   `for(const n of activeRealm().runes){P.pos.set(n.x,0,n.z);tickMany(1)}!shielded()`,
-  "walking through the three spores breaks Mother Bloom's shield",
+  "walking through the three spore cores breaks Mother Bloom's shield",
 );
 check(
-  `deployMap(10);P.pos.set(0,0,roofZ(level)-7);press("KeyX");tickMany(1);!computerOpen&&!opened`,
+  `deployMap(10);P.pos.set(0,0,roofZ(level)-15);press("KeyX");tickMany(1);!computerOpen&&!opened`,
   "laptop stays sealed until the arena is clear",
 );
 check(
@@ -108,7 +124,7 @@ check(
 check(
   `deployMap(PROTOCOL);enter(11);for(const n of activeRealm().runes){P.pos.set(n.x,0,n.z);press("KeyX");tickMany(1)}
 for(const a of agents)impact(a,a.p,false,9999);
-P.pos.set(0,0,roofZ(level)-10);press("KeyX");tickMany(1);computerOpen&&tiles.length===6&&bombTime===48`,
+P.pos.set(0,0,roofZ(level)-19);press("KeyX");tickMany(1);computerOpen&&tiles.length===6&&bombTime===48`,
   "final world uses a six-window puzzle",
 );
 check(
@@ -129,7 +145,7 @@ check(
 );
 check(
   `startHazard(agents[0]);const solar=hazard;
-stepHazards(solar.delay+(rangeFrom(solar.root.position,P.pos)-1)/10);
+stepHazards(solar.delay+(rangeFrom(solar.root.position,P.pos)-1)/11);
 solar.hit&&P.hp===100`,
   "a dash or spawn grace can absorb a solar wave",
 );
@@ -156,7 +172,7 @@ run('returnToMenu();$("newChapter").click();$("mapDeploy").click()');
 run(`
 function playFrontier(){
  let path=[],goalID='',last=level;
- for(let i=0;i<120*220&&state==="playing";i++){
+ for(let i=0;i<120*340&&state==="playing";i++){
    _held.clear();trigger=false;
    if(computerOpen){solve();continue;}
    if(last!==level){path=[];last=level;}
@@ -164,20 +180,21 @@ function playFrontier(){
    const active=agents.filter(a=>a.hp>0&&(!a.boss||!shielded())).sort((a,b)=>a.p.distanceTo(P.pos)-b.p.distanceTo(P.pos));
    const target=active.find(a=>a.seen);
    if(target){
-     const dir=target.p.clone().add(V(0,(1.77+target.spine.position.y)*target.o.scale.y,0)).sub(eyes()).normalize();
+     const aimH=target.archetype==="humanoid"||target.archetype==="monolith"?1.77:1.34;
+     const dir=target.p.clone().add(V(0,(aimH+target.spine.position.y)*target.o.scale.y,0)).sub(eyes()).normalize();
      P.yaw=Math.atan2(-dir.x,-dir.z);P.pitch=Math.asin(dir.y)-kick*.018;
      trigger=true;path=[];
      if(stasisCD<=0)press("KeyG");
    }else{
      const waypoint=realmGoal();
-     const dest=opened?V(0,0,gateZ-.3):waypoint?V(waypoint.x,0,waypoint.z):active[0]?.p;
+     const dest=opened?V(0,0,gateZ-.3):waypoint?V(waypoint.x,waypoint.y||0,waypoint.z):active[0]?.p;
      if(!dest)throw Error("missing objective");
-     const id=Math.round(dest.x)+"/"+Math.round(dest.z);
-     if(waypoint&&rangeFrom(dest,P.pos)<2.45)press("KeyX");
+     const id=Math.round(dest.x)+"/"+Math.round(dest.y)+"/"+Math.round(dest.z);
+     if(waypoint&&rangeFrom(dest,P.pos)<2.6&&Math.abs(P.pos.y-dest.y)<2.1)press("KeyX");
      if(!path.length||id!==goalID||i%240===0){path=route(dest);goalID=id;}
      if(path.length){
         const v=path[0].clone().sub(P.pos);P.yaw=Math.atan2(-v.x,-v.z);P.pitch=0;
-        if(v.length()<.47)path.shift();else {_held.add("KeyW");_held.add("ShiftLeft");}
+        if(Math.hypot(v.x,v.z)<.48&&Math.abs(v.y)<.58)path.shift();else {_held.add("KeyW");_held.add("ShiftLeft");}
      }
    }
    tickMany(1);
@@ -190,10 +207,75 @@ check(
   `playFrontier();state==="won"&&level===11&&down===26&&best===score`,
   "campaign completion through both desktops and four portals on Normal",
 );
+check(
+  `returnToMenu();press("KeyC");draw(.016);panel==="maps"&&selectedMap===COMMUNITY&&level===12&&targetCount()===communityCount&&mapButtons.length===10&&communityPrints.length===24&&["NIXFRED","SMFWORKS.COM","OWNMYDATACENTER","OMA LAUNCHER","CHRONARA.IO","SUNDAY BUILDERS CLUB","WIREDDIFFERENTLY.DEV","LEE SHAND","@DHH","@APIRATEMOO","@TIMSONNER","@SIMONSCHUBERT","@NCFRONTIERSMAN","@SUBLIMECODER","@CALLEDTOCNSTRCT","@MICHAELGANNOTTI","@JASONA","@DUGS","@JAMESTERVIT","@DEVSEC_AI","@COMPILETHINGS","AGENTIC RABBIT","@MARK_K","MARK KRETSCHMANN","AI BREAKING NEWS","JOIN OMARCHY X CHAT"].every(k=>communityPrints.some(p=>(p.tag+" "+p.line1+" "+p.line2+" "+p.sub).includes(k)))`,
+  "Chapter III Community Frontier exposes all 9 worlds and every community/builder poster",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(12);$("mapDeploy").click();draw(.016);
+const mine=activeRealm().mines[0];const mineBot=agents[1];mineBot.p.set(mine.x+2,0,mine.z);const prevMineHp=mineBot.hp;
+hitRealmProp(V(mine.x,0.35,mine.z+3),V(0,0,-1),10,40);!mine.active&&mineBot.hp<prevMineHp`,
+  "shooting a proximity blast mine damages nearby enemies",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(12);$("mapDeploy").click();draw(.016);
+const bombVictim=agents[1];bombVictim.p.set(P.pos.x,0,P.pos.z-6);P.yaw=0;P.pitch=0;const bombHp0=bombVictim.hp;
+press("KeyV");tickMany(80);bombCD>5&&bombVictim.hp<bombHp0`,
+  "frag bomb (V) blasts enemies in range",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(15);$("mapDeploy").click();draw(.016);
+const ring=activeRealm().rings[0];P.pos.set(ring.x,2.2,ring.z);tickMany(2);worldGrav<10&&worldBoost>5&&worldSpeedMul>1.4`,
+  "Oma Sky-Deck has low gravity and aerial Hyperlaunch speed rings",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(16);$("mapDeploy").click();draw(.016);
+const w0=activeRealm().warps[0],w1=activeRealm().warps[1];P.pos.set(w0.x,0,w0.z);tickMany(1);Math.hypot(P.pos.x-w1.x,P.pos.z-w1.z)<1&&worldSlowMo>2`,
+  "Chronara Quantum Vault teleports across Q-Gates and triggers slow-mo arbitrage",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(17);$("mapDeploy").click();draw(.016);
+const n0=activeRealm().runes[0];P.pos.set(n0.x,n0.y||0,n0.z);tickMany(1);
+const c0=activeRealm().cafes[0];P.pos.set(c0.x,0,c0.z);tickMany(1);activeRealm().turrets.some(t=>t.active)&&worldBoost>8`,
+  "Sunday Builders Club compiles friendly CRT turrets and brews Espresso flow boosts",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(18);$("mapDeploy").click();draw(.016);
+const l0=activeRealm().lasers[0];hitRealmProp(V(l0.ex,1.55,l0.ez+3),V(0,0,-1),10,50);!l0.active`,
+  "Red Team Fortress laser tripwire emitters can be short-circuited by shooting",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(19);$("mapDeploy").click();draw(.016);
+P.pos.set(0,0,roofZ(level));tickMany(1);const slip=worldSpeedMul;
+dashCD=3;P.hp=70;const bay=activeRealm().pitBay;P.pos.set(bay.x,0,bay.z);tickMany(1);slip>1.4&&dashCD===0&&P.hp===95`,
+  "DHH Omarchy Circuit provides Le Mans slipstream turbo and an instant Pit-Stop bay",
+);
+check(
+  `const bosses=[];for(let id=12;id<=20;id++){returnToMenu();$("chapterThree").click();selectMap(id);$("mapDeploy").click();draw(.016);bosses.push(agents[0].archetype);}
+new Set(bosses).size===9&&bosses.every(a=>a.startsWith("boss_"))&&activeRealm().movers.length>=2&&activeRealm().targets.length>=2`,
+  "all 9 Chapter III worlds have distinct non-humanoid 3D bosses, moving obstacles and interactive targets",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(12);$("mapDeploy").click();draw(.016);
+const jm=activeRealm().targets[0];hitRealmProp(V(jm.x,jm.y+1.65,jm.z+3),V(0,0,-1),10,50);!jm.active&&worldBoost>7`,
+  "interactive world targets (NIX FM Jammer) trigger global EMP and overclock when shot",
+);
+check(
+  `returnToMenu();$("chapterThree").click();selectMap(16);$("mapDeploy").click();draw(.016);
+startHazard(agents[0]);const sweep=hazard.type;disposeHazard();
+returnToMenu();$("chapterThree").click();selectMap(19);$("mapDeploy").click();draw(.016);
+startHazard(agents[0]);const blitz=hazard.type;disposeHazard();
+sweep===4&&blitz===5`,
+  "Chapter III bosses execute bespoke special attacks (sweeping beam & turbo blitz charge)",
+);
+check(
+  `returnToMenu();$("chapterThree").click();$("mapDeploy").click();playFrontier();state==="won"&&level===20&&down===communityCount&&best===score`,
+  "Chapter III full campaign clears all nine community worlds and Omarchy Hyprland laptops",
+);
 for (let d = 0; d < 4; d++) {
-  for (let i = 8; i < 12; i++) {
+  for (let i = 8; i < 21; i++) {
     check(
-      `returnToMenu();selectDifficulty(${d});deployMap(${i});playFrontier();difficultyIndex===${d}&&state==="won"&&level===${i}&&down===spawns[level].length&&best===score`,
+      `returnToMenu();selectDifficulty(${d});$(${i >= 12 ? '"chapterThree"' : '"newChapter"'}).click();selectMap(${i});$("mapDeploy").click();draw(.016);playFrontier();difficultyIndex===${d}&&state==="won"&&level===${i}&&down===spawns[level].length&&best===score`,
       "standalone extraction on " +
         run("sectors[" + i + "]") +
         " / " +

@@ -7,7 +7,7 @@ function check(src, label) {
 run(`
 startRound();
 function nearObstacle(p,r){
- return walls.some(a=> Math.abs(p.x-a.x)<a.w*.5+r&&Math.abs(p.z-a.z)<a.d*.5+r)
+ return walls.some(a=> (a.y0||0)<p.y+1.6&&a.h>p.y&&Math.abs(p.x-a.x)<a.w*.5+r&&Math.abs(p.z-a.z)<a.d*.5+r)
 }
 function reach(id){
  const entry=weaponCaches.find(c=>c.id===id&&c.roof===level);
